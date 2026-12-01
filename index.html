@@ -1,714 +1,383 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Tijara Store — Admin Dashboard (Jimma, Ethiopia)</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: {
-                        darkbg: '#030B20',
-                        secondarybg: '#07152F',
-                        cardbg: '#0B1B38',
-                        primaryblue: '#087BFF',
-                        electricblue: '#087CFF',
-                        cyanaccent: '#00D5FF',
-                        secondarytext: '#AAB9D1',
-                        warm: '#FFB84D'
-                    },
-                    fontFamily: {
-                        hand: ['"Caveat"', 'cursive']
-                    }
-                }
-            }
-        }
-    </script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #030B20;
-            color: #FFFFFF;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-        .glow-border {
-            box-shadow: 0 0 20px rgba(8, 123, 255, 0.12);
-            border: 1px solid rgba(0, 213, 255, 0.15);
-        }
-        .transition-smooth { transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1); }
-        .line-clamp-1 { display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
-        .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-        .tilt { transform: rotate(-2deg); }
-        .tilt-r { transform: rotate(2deg); }
-        .paper-grain {
-            background-image:
-                radial-gradient(circle at 20% 30%, rgba(0,213,255,0.04) 0%, transparent 40%),
-                radial-gradient(circle at 80% 70%, rgba(8,123,255,0.05) 0%, transparent 45%);
-        }
-        .spin { animation: spin 1s linear infinite; }
-        @keyframes spin { to { transform: rotate(360deg); } }
-        .float-in { animation: floatIn 0.35s ease-out; }
-        @keyframes floatIn { from { opacity:0; transform: translateY(6px);} to {opacity:1; transform:translateY(0);} }
-    </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>TIJARA ADMIN</title>
+<meta name="robots" content="noindex,nofollow" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+:root{--bg:#030B20;--bg2:#07152F;--card:#0B1B38;--elev:#10244A;--blue:#087CFF;--cyan:#00D5FF;--text:#AAB9D1;--muted:#6F82A3;--line:rgba(0,213,255,.16);--ok:#34D399;--warn:#FBBF24;--bad:#F87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;line-height:1.5;min-height:100vh}
+.hidden{display:none!important}
+header{position:sticky;top:0;z-index:30;background:rgba(3,11,32,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap;padding:8px 0}
+.brand{font-weight:900;letter-spacing:.03em}.brand span{color:var(--cyan);font-size:.75rem;font-weight:700;margin-left:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
+.tab{flex-shrink:0;padding:9px 16px;border-radius:999px;font-weight:800;font-size:.82rem;background:var(--card);color:var(--text);border:1px solid var(--line);cursor:pointer}
+.tab.on{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#030B20;border-color:transparent}
+.tab b{margin-left:6px;background:#EF4444;color:#fff;border-radius:99px;padding:1px 7px;font-size:.7rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat small{color:var(--muted);font-weight:700;font-size:.7rem;text-transform:uppercase}.stat div{font-size:1.3rem;font-weight:900;color:var(--cyan)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.grow{flex:1;min-width:230px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer;background:var(--bg2)}
+h3{font-size:1rem;font-weight:800}h2{font-size:1.15rem;font-weight:900;margin:6px 0 12px}
+.meta{font-size:.8rem;color:var(--text);margin-top:4px}.meta b{color:#fff}
+.id{font-size:.72rem;color:var(--muted)}.id b{color:var(--cyan)}
+.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.72rem;font-weight:800;border:1px solid}
+.b-ok{color:var(--ok);border-color:rgba(52,211,153,.4);background:rgba(16,185,129,.12)}
+.b-warn{color:var(--warn);border-color:rgba(251,191,36,.4);background:rgba(245,158,11,.12)}
+.b-bad{color:var(--bad);border-color:rgba(248,113,113,.4);background:rgba(239,68,68,.12)}
+.b-blue{color:var(--cyan);border-color:rgba(0,213,255,.4);background:rgba(8,124,255,.15)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--elev);color:#fff;font:700 .8rem Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:var(--cyan)}.btn:disabled{opacity:.5;cursor:not-allowed}
+.p{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#030B20;border:none;font-weight:800}
+.d{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.4);color:var(--bad)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
+.chip{flex-shrink:0;padding:6px 13px;border-radius:99px;font-size:.76rem;font-weight:700;background:var(--bg2);color:var(--text);border:1px solid var(--line);cursor:pointer}
+.chip.on{background:var(--elev);color:#fff;border-color:var(--cyan)}
+label{display:block;font-size:.76rem;font-weight:700;color:var(--text);margin-bottom:5px}
+input,select,textarea{width:100%;background:var(--bg2);color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
+.empty{text-align:center;color:var(--muted);padding:34px 12px;font-size:.88rem}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.pcard img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--bg2);margin-bottom:8px}
+.bar2{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s}
+#toasts{position:fixed;top:70px;right:12px;left:12px;max-width:340px;margin-left:auto;z-index:80;display:flex;flex-direction:column;gap:8px}
+.toast{background:var(--elev);border:1px solid var(--cyan);border-radius:12px;padding:11px 14px;font-size:.82rem;font-weight:600}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+.lb img{max-width:100%;max-height:92vh;border-radius:12px}
+</style>
 </head>
-<body class="bg-darkbg text-white min-h-screen flex flex-col paper-grain">
+<body>
+<div id="toasts"></div>
+<div id="lightbox" class="lb hidden" onclick="this.classList.add('hidden')"><img id="lb-img" alt="" /></div>
 
-    <!-- CONFIGURATION -->
-    <script>
-        const FIREBASE_CONFIG = {
-            apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
-            authDomain: "my-tiktok-cbd6f.firebaseapp.com",
-            databaseURL: "https://my-tiktok-cbd6f-default-rtdb.firebaseio.com",
-            projectId: "my-tiktok-cbd6f",
-            storageBucket: "my-tiktok-cbd6f.firebasestorage.app",
-            messagingSenderId: "964441294320",
-            appId: "1:964441294320:web:4c8da74a0cee8ed2644935"
-        };
-        // Real Supabase storage config — same project/key HAWME uses successfully
-        const SUPABASE_CONFIG = {
-            storageUrl: "https://akoddbuemubeorwfwonv.supabase.co/storage/v1",
-            publishableKey: "sb_publishable_e433Ao5lccy9spSTVpMqOw_hw25ae_f",
-            bucket: "campaign-images"
-        };
-    </script>
-
-    <!-- ADMIN HEADER -->
-    <header class="sticky top-0 z-40 bg-secondarybg/90 backdrop-blur-xl border-b border-primaryblue/20 px-4 py-3">
-        <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primaryblue to-cyanaccent flex items-center justify-center shadow-md shadow-primaryblue/25 tilt">
-                    <span class="font-bold text-white text-lg tracking-wider">T</span>
-                </div>
-                <div>
-                    <h1 class="font-bold text-base tracking-wide text-white">TIJARA ADMIN</h1>
-                    <p class="text-[11px] text-cyanaccent flex items-center gap-1 font-medium">
-                        <i class="fa-solid fa-shield-halved text-[10px]"></i> Management Portal — Jimma
-                    </p>
-                </div>
-            </div>
-            <div class="flex items-center space-x-3">
-                <a href="tijara_user.html" target="_blank" class="bg-cardbg hover:bg-primaryblue/15 border border-primaryblue/30 text-secondarytext hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-2 transition-smooth">
-                    <i class="fa-solid fa-store text-[11px]"></i> View Store
-                </a>
-                <button id="adminAuthBtn" onclick="openAdminAuthModal()" class="bg-primaryblue/20 border border-primaryblue/40 text-cyanaccent px-3.5 py-1.5 rounded-xl text-xs font-medium flex items-center gap-2 transition-smooth">
-                    <i class="fa-solid fa-user-shield text-[11px]"></i>
-                    <span id="adminAuthText">Admin Sign In</span>
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <!-- ADMIN NAV TABS -->
-    <nav class="bg-secondarybg/50 border-b border-primaryblue/15 px-4 sticky top-[61px] z-30">
-        <div class="max-w-7xl mx-auto flex space-x-4 overflow-x-auto no-scrollbar">
-            <button onclick="switchAdminTab('products')" id="admTabBtn-products" class="py-3 px-3 text-xs font-semibold text-cyanaccent border-b-2 border-cyanaccent whitespace-nowrap transition-smooth flex items-center gap-2">
-                <i class="fa-solid fa-box"></i> Manage Products
-            </button>
-            <button onclick="switchAdminTab('submissions')" id="admTabBtn-submissions" class="py-3 px-3 text-xs font-semibold text-secondarytext whitespace-nowrap transition-smooth flex items-center gap-2">
-                <i class="fa-solid fa-clipboard-check"></i> Selling Submissions
-            </button>
-            <button onclick="switchAdminTab('orders')" id="admTabBtn-orders" class="py-3 px-3 text-xs font-semibold text-secondarytext whitespace-nowrap transition-smooth flex items-center gap-2">
-                <i class="fa-solid fa-receipt"></i> Customer Orders & Payments
-            </button>
-        </div>
-    </nav>
-
-    <!-- MAIN -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
-
-        <!-- PRODUCTS -->
-        <section id="admSection-products" class="space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-secondarybg p-4 rounded-2xl border border-primaryblue/20">
-                <div>
-                    <h2 class="text-base font-bold text-white">Store Inventory & Products</h2>
-                    <p class="text-xs text-secondarytext mt-0.5">Add, edit, or remove marketplace products visible to Jimma customers.</p>
-                </div>
-                <button onclick="openProductEditModal()" class="bg-gradient-to-r from-primaryblue to-electricblue text-white font-semibold px-4 py-2 rounded-xl text-xs shadow-lg hover:opacity-95 transition-smooth flex items-center gap-2">
-                    <i class="fa-solid fa-plus"></i> Add New Product
-                </button>
-            </div>
-            <div id="adminProductsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div class="bg-cardbg p-4 rounded-xl border border-primaryblue/15 animate-pulse h-40"></div>
-                <div class="bg-cardbg p-4 rounded-xl border border-primaryblue/15 animate-pulse h-40"></div>
-            </div>
-        </section>
-
-        <!-- SUBMISSIONS -->
-        <section id="admSection-submissions" class="space-y-4 hidden">
-            <div class="bg-secondarybg p-4 rounded-2xl border border-primaryblue/20">
-                <h2 class="text-base font-bold text-white">Customer Selling Submissions</h2>
-                <p class="text-xs text-secondarytext mt-0.5">Review items submitted by Jimma sellers. Approve to list them directly on Tijara Store.</p>
-            </div>
-            <div id="adminSubmissionsContainer" class="space-y-3">
-                <div class="text-center py-10 text-secondarytext text-xs">Loading selling submissions...</div>
-            </div>
-        </section>
-
-        <!-- ORDERS -->
-        <section id="admSection-orders" class="space-y-4 hidden">
-            <div class="bg-secondarybg p-4 rounded-2xl border border-primaryblue/20">
-                <h2 class="text-base font-bold text-white">Customer Orders & Payment Verification</h2>
-                <p class="text-xs text-secondarytext mt-0.5">Verify Telebirr/CBE payment screenshots, update delivery statuses, and mark orders as delivered.</p>
-            </div>
-            <div id="adminOrdersContainer" class="space-y-3">
-                <div class="text-center py-10 text-secondarytext text-xs">Loading customer orders...</div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- ================= MODALS ================= -->
-
-    <!-- Product Edit Modal -->
-    <div id="productEditModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl space-y-4 my-8">
-            <button onclick="closeProductEditModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <h3 id="productModalTitle" class="text-base font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-box-open text-cyanaccent text-sm"></i> Add New Product
-            </h3>
-            <form id="productEditForm" onsubmit="saveProductData(event)" class="space-y-3">
-                <input type="hidden" id="editProductId">
-                <input type="hidden" id="editExistingImageUrl">
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Product Title</label>
-                    <input type="text" id="editTitle" required placeholder="e.g. Dell Core i5 Laptop" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-[11px] text-secondarytext mb-1">Category</label>
-                        <select id="editCategory" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                            <option value="Phones">📱 Phones</option>
-                            <option value="Computers">💻 Computers</option>
-                            <option value="Electronics">📺 Electronics</option>
-                            <option value="Groceries">🥬 Groceries</option>
-                            <option value="Clothes">👕 Clothes</option>
-                            <option value="Accessories">🎧 Accessories</option>
-                            <option value="Home & Living">🛋️ Home & Living</option>
-                            <option value="Beauty">💄 Beauty</option>
-                            <option value="Sports">⚽ Sports</option>
-                            <option value="Books">📚 Books</option>
-                            <option value="Other">📦 Other</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-secondarytext mb-1">Status</label>
-                        <select id="editStatus" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                            <option value="active">Active (Visible)</option>
-                            <option value="inactive">Inactive (Hidden)</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="grid grid-cols-3 gap-2.5">
-                    <div>
-                        <label class="block text-[11px] text-secondarytext mb-1">Current Price (ETB)</label>
-                        <input type="number" id="editPrice" required placeholder="18500" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-secondarytext mb-1">Old Price (ETB)</label>
-                        <input type="number" id="editOldPrice" placeholder="22000" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] text-secondarytext mb-1">Discount %</label>
-                        <input type="number" id="editDiscount" placeholder="15" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
-                    </div>
-                </div>
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Product Description</label>
-                    <textarea id="editDescription" rows="2" required placeholder="Detailed specs, condition..." class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white"></textarea>
-                </div>
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Product Image (Choose from file)</label>
-                    <input type="file" id="editImageFile" accept="image/*" class="w-full text-xs text-secondarytext file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-[11px] file:font-semibold file:bg-primaryblue/15 file:text-cyanaccent hover:file:bg-primaryblue/25">
-                    <div id="currentImagePreview" class="mt-2 hidden">
-                        <img id="currentImageThumb" src="" class="w-16 h-16 rounded-lg object-cover border border-primaryblue/25">
-                        <p class="text-[10px] text-secondarytext mt-1">Current image (leave file empty to keep)</p>
-                    </div>
-                </div>
-                <button type="submit" id="saveProductBtn" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg hover:opacity-95 transition-smooth">
-                    Save Product
-                </button>
-            </form>
-        </div>
+<header>
+  <div class="wrap">
+    <div class="bar">
+      <div class="brand">TIJARA ADMIN<span>Jimma</span></div>
+      <div id="conn" class="badge b-warn">Connecting...</div>
     </div>
-
-    <!-- Payment Screenshot Modal -->
-    <div id="screenshotModal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden items-center justify-center p-4">
-        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full p-5 relative shadow-2xl space-y-3 text-center">
-            <button onclick="closeScreenshotModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <h3 class="text-sm font-bold text-white">Payment Proof Screenshot</h3>
-            <div class="w-full h-80 rounded-xl overflow-hidden bg-secondarybg flex items-center justify-center">
-                <img id="screenshotImage" src="" alt="Payment Proof" class="w-full h-full object-contain">
-            </div>
-        </div>
+    <div class="tabs">
+      <button class="tab on" data-tab="orders" onclick="showTab('orders')">Orders<b id="n-orders" class="hidden">0</b></button>
+      <button class="tab" data-tab="offers" onclick="showTab('offers')">Selling Offers<b id="n-offers" class="hidden">0</b></button>
+      <button class="tab" data-tab="products" onclick="showTab('products')">Products</button>
     </div>
+  </div>
+</header>
 
-    <!-- Admin Auth Modal -->
-    <div id="adminAuthModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
-        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-sm w-full p-6 relative shadow-2xl space-y-4">
-            <button onclick="closeAdminAuthModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-            <div class="text-center">
-                <div class="w-12 h-12 mx-auto rounded-xl bg-primaryblue/15 flex items-center justify-center text-cyanaccent mb-2.5 tilt">
-                    <i class="fa-solid fa-shield-halved text-lg"></i>
-                </div>
-                <h3 class="text-base font-bold text-white">Admin Authentication</h3>
-                <p class="text-[11px] text-secondarytext mt-0.5">Sign in with administrator credentials.</p>
-            </div>
-            <div class="space-y-3">
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Phone Number</label>
-                    <input type="tel" id="adminPhone" placeholder="09xxxxxxxx" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3.5 py-2 text-xs text-white">
-                </div>
-                <div>
-                    <label class="block text-[11px] text-secondarytext mb-1">Admin Password</label>
-                    <input type="password" id="adminPassword" placeholder="••••••••" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3.5 py-2 text-xs text-white">
-                </div>
-                <button onclick="loginAdmin()" class="w-full bg-gradient-to-r from-primaryblue to-electricblue text-white font-semibold py-2.5 rounded-xl text-xs shadow-lg shadow-primaryblue/25 hover:opacity-95">
-                    Sign In as Admin
-                </button>
-            </div>
+<main class="wrap" style="padding-bottom:60px">
+  <div class="stats" id="stats"></div>
+
+  <!-- ORDERS -->
+  <section id="tab-orders">
+    <div class="chips" id="order-chips"></div>
+    <div id="orders-list"></div>
+  </section>
+
+  <!-- OFFERS -->
+  <section id="tab-offers" class="hidden">
+    <div class="chips" id="offer-chips"></div>
+    <div id="offers-list"></div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="tab-products" class="hidden">
+    <div class="card">
+      <h2>Post a New Product</h2>
+      <form id="product-form" onsubmit="addProduct(event)">
+        <div class="grid">
+          <div><label>Product Title *</label><input id="p-title" required maxlength="140" placeholder="Samsung Galaxy A54 128GB" /></div>
+          <div><label>Category *</label>
+            <select id="p-category">
+              <option>Phones</option><option>Computers</option><option>Electronics</option><option>Clothes</option><option>Accessories</option><option>Home &amp; Living</option><option>Other</option>
+            </select>
+          </div>
+          <div><label>Price (ETB) *</label><input id="p-price" type="number" min="1" step="any" required placeholder="15000" /></div>
+          <div><label>Old Price (ETB, optional)</label><input id="p-old" type="number" min="0" step="any" placeholder="18000" /></div>
+          <div><label>Stock Status</label>
+            <select id="p-stock"><option>In Stock</option><option>Out of Stock</option></select>
+          </div>
         </div>
-    </div>
-
-    <!-- Toast -->
-    <div id="toastNotification" class="fixed bottom-6 right-4 z-50 bg-secondarybg border border-cyanaccent/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-20 opacity-0 transition-all duration-300">
-        <div id="toastIcon" class="text-cyanaccent text-base"><i class="fa-solid fa-circle-check"></i></div>
-        <div>
-            <h5 id="toastTitle" class="text-xs font-bold">Success</h5>
-            <p id="toastMessage" class="text-[11px] text-secondarytext">Action completed.</p>
+        <div style="margin-bottom:12px"><label>Description *</label><textarea id="p-desc" rows="3" required placeholder="Product details..."></textarea></div>
+        <div class="grid">
+          <div><label>Specifications</label><textarea id="p-specs" rows="2" placeholder="RAM: 8GB&#10;Storage: 128GB"></textarea></div>
+          <div><label>Delivery Information</label><textarea id="p-delivery" rows="2" placeholder="Free delivery in Jimma, 1-2 days"></textarea></div>
         </div>
+        <div style="margin-bottom:12px"><label>Product Images * (JPG/PNG/WebP, max 5 MB each)</label>
+          <input id="p-images" type="file" accept="image/jpeg,image/png,image/webp" multiple required onchange="previewFiles(this)" />
+          <div id="p-previews" class="thumbs" style="margin-top:8px"></div>
+        </div>
+        <div id="p-prog" class="hidden" style="margin-bottom:12px"><div class="meta" id="p-prog-t">Uploading...</div><div class="bar2"><i id="p-prog-b"></i></div></div>
+        <button class="btn p" id="p-submit" type="submit">PUBLISH PRODUCT</button>
+      </form>
     </div>
+    <h2>All Products</h2>
+    <div id="products-list" class="pgrid"></div>
+  </section>
+</main>
 
-    <!-- FIREBASE SDK -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
-        import { getFirestore, collection, addDoc, doc, getDoc, updateDoc, deleteDoc, setDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp }
+  from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const app = initializeApp(FIREBASE_CONFIG);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+const firebaseConfig = {
+  apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
+  authDomain: "my-tiktok-cbd6f.firebaseapp.com",
+  projectId: "my-tiktok-cbd6f",
+  storageBucket: "my-tiktok-cbd6f.firebasestorage.app",
+  messagingSenderId: "964441294320",
+  appId: "1:964441294320:web:4c8da74a0cee8ed2644935"
+};
+const SUPABASE_URL = "https://akoddbuemubeorwfwonv.supabase.co";
+const SUPABASE_KEY = "sb_publishable_e433Ao5lccy9spSTVpMqOw_hw25ae_f";
+const SUPABASE_BUCKET = "campaign-images";
 
-        window.__auth = auth;
-        window.__db = db;
-        window.__fb = { collection, addDoc, doc, getDoc, updateDoc, deleteDoc, setDoc, onSnapshot, serverTimestamp, signInAnonymously, onAuthStateChanged, signOut };
-        window.__ready = true;
-        document.dispatchEvent(new Event('backend-ready'));
-    </script>
+const ORDER_FLOW = ["Pending","Accepted","Preparing","Out for Delivery","Delivered"];
+const db = getFirestore(initializeApp(firebaseConfig));
 
-    <!-- ADMIN LOGIC -->
-    <script>
-        let adminUser = null;
-        let adminProducts = [];
-        let adminSubmissions = [];
-        let adminOrders = [];
+const S = { orders: [], offers: [], products: [], orderFilter: "All", offerFilter: "All", files: [], busy: false };
 
-        /* ============================================================
-           REAL SUPABASE UPLOAD — same working pattern as HAWME/user page
-           POSTs the actual file, returns real public URL.
-           ============================================================ */
-        async function uploadToSupabase(file, folder = 'tijara') {
-            if (!file) throw new Error('No file selected');
-            const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
-            const clean = `img_${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;
-            const path = `${folder}/${clean}`;
-            const url = `${SUPABASE_CONFIG.storageUrl}/object/${SUPABASE_CONFIG.bucket}/${path}`;
+const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+const etb = n => `${(Number(n)||0).toLocaleString("en-US",{maximumFractionDigits:2})} ETB`;
+const $ = id => document.getElementById(id);
+const gid = p => `${p}-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
+const ms = t => (t && typeof t.toMillis === "function") ? t.toMillis() : 0;
+const when = t => { if(!t) return "Just now"; const d = typeof t.toDate==="function"?t.toDate():new Date(t); return isNaN(d)?"Just now":d.toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"}); };
 
-            const res = await fetch(url, {
-                method: 'POST',
-                headers: {
-                    'apikey': SUPABASE_CONFIG.publishableKey,
-                    'Authorization': `Bearer ${SUPABASE_CONFIG.publishableKey}`,
-                    'Content-Type': file.type || 'image/jpeg',
-                    'x-upsert': 'true'
-                },
-                body: file
-            });
+function toast(msg){ const e=document.createElement("div"); e.className="toast"; e.textContent=msg; $("toasts").appendChild(e); setTimeout(()=>e.remove(),3400); }
+function badge(text,kind){ return `<span class="badge b-${kind}">${esc(text)}</span>`; }
+async function guard(fn){ try{ await fn(); }catch(e){ console.error(e); toast(e.code==="permission-denied" ? "Permission denied: update Firestore rules for admin." : (e.message||"Something went wrong")); } }
+async function notify(userId, title, message, type, relatedId){
+  if(!userId) return;
+  try{ await addDoc(collection(db,"notifications"),{notificationId:gid("NOTIF"),userId,title,message,type,relatedId:relatedId||"",isRead:false,createdAt:serverTimestamp()}); }catch(_){}
+}
 
-            if (!res.ok) {
-                const txt = await res.text();
-                throw new Error(`Upload failed (${res.status}): ${txt.slice(0,140)}`);
-            }
-            return `${SUPABASE_CONFIG.storageUrl}/object/public/${SUPABASE_CONFIG.bucket}/${path}`;
-        }
+// ===== Supabase upload (same REST method as HAWME) =====
+async function uploadImage(file){
+  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
+  const path=`offers/tijara-products_admin_${Date.now()}_${Math.random().toString(36).slice(2,7)}.${ext}`;
+  let r;
+  try{
+    r=await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${path}`,{method:"POST",headers:{apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,"Content-Type":file.type||"image/jpeg","x-upsert":"true"},body:file});
+  }catch(_){ throw new Error("Network error while uploading image."); }
+  if(!r.ok){ throw new Error(`Image upload failed (${r.status}). ${(await r.text()).slice(0,100)}`); }
+  return `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/${path}`;
+}
 
-        document.addEventListener('backend-ready', () => {
-            initAdmin();
-        });
+// ===== Tabs =====
+window.showTab = t => {
+  ["orders","offers","products"].forEach(x=>{ $("tab-"+x).classList.toggle("hidden",x!==t); });
+  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+};
+window.zoom = u => { $("lb-img").src=u; $("lightbox").classList.remove("hidden"); };
 
-        function initAdmin() {
-            if (window.__auth) {
-                window.__fb.onAuthStateChanged(window.__auth, (user) => {
-                    if (user) {
-                        adminUser = user;
-                        document.getElementById('adminAuthText').innerText = "Admin Active";
-                    }
-                });
-            }
-            loadAdminData();
-        }
+// ===== Stats / counts =====
+function renderStats(){
+  const pendO=S.orders.filter(o=>(o.orderStatus||"Pending")==="Pending").length;
+  const pendS=S.offers.filter(o=>(o.status||"pending_review")==="pending_review").length;
+  const revenue=S.orders.filter(o=>o.orderStatus==="Delivered").reduce((a,o)=>a+(Number(o.totalPrice)||0),0);
+  const active=S.products.filter(p=>p.status==="active").length;
+  $("stats").innerHTML=[["Total Orders",S.orders.length],["Pending Orders",pendO],["Delivered Revenue",etb(revenue)],["Selling Offers",S.offers.length],["Active Products",active]]
+    .map(([k,v])=>`<div class="stat"><small>${k}</small><div>${v}</div></div>`).join("");
+  const a=$("n-orders"); a.textContent=pendO; a.classList.toggle("hidden",!pendO);
+  const b=$("n-offers"); b.textContent=pendS; b.classList.toggle("hidden",!pendS);
+}
 
-        window.switchAdminTab = function(tab) {
-            ['products', 'submissions', 'orders'].forEach(t => {
-                const section = document.getElementById(`admSection-${t}`);
-                const btn = document.getElementById(`admTabBtn-${t}`);
-                if (t === tab) {
-                    section.classList.remove('hidden');
-                    btn.className = "py-3 px-3 text-xs font-semibold text-cyanaccent border-b-2 border-cyanaccent whitespace-nowrap transition-smooth flex items-center gap-2";
-                } else {
-                    section.classList.add('hidden');
-                    btn.className = "py-3 px-3 text-xs font-semibold text-secondarytext whitespace-nowrap transition-smooth flex items-center gap-2";
-                }
-            });
-        }
+// ===== ORDERS =====
+function orderBadge(s){ s=s||"Pending"; return badge(s, s==="Delivered"?"ok":s==="Cancelled"?"bad":s==="Pending"?"warn":"blue"); }
+function payBadge(s){ s=s||"Pending Verification"; const l=s.toLowerCase(); return badge(s,(l.includes("verified")||l.includes("paid"))&&!l.includes("unpaid")?"ok":"warn"); }
 
-        function loadAdminData() {
-            if (!window.__db) return;
+function renderOrders(){
+  const statuses=["All",...ORDER_FLOW,"Cancelled"];
+  $("order-chips").innerHTML=statuses.map(s=>`<button class="chip ${S.orderFilter===s?"on":""}" onclick="setOrderFilter('${s}')">${s}</button>`).join("");
+  const list=S.orders.filter(o=>S.orderFilter==="All"||(o.orderStatus||"Pending")===S.orderFilter);
+  if(!list.length){ $("orders-list").innerHTML=`<div class="empty">No orders here yet.</div>`; return; }
+  $("orders-list").innerHTML=list.map(o=>{
+    const st=o.orderStatus||"Pending", idx=ORDER_FLOW.indexOf(st), next=ORDER_FLOW[idx+1];
+    const map=(o.latitude!=null&&o.longitude!=null)?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${o.latitude},${o.longitude}">Open GPS Map</a>`:"";
+    const proof=o.paymentProofUrl?`<a class="btn" target="_blank" rel="noopener" href="${esc(o.paymentProofUrl)}">View Payment Proof</a>`:"";
+    const verify=(o.paymentMethod&&o.paymentMethod!=="COD"&&!String(o.paymentStatus||"").toLowerCase().includes("verified"))?`<button class="btn p" onclick="setPay('${o.id}','Verified')">Verify Payment</button>`:"";
+    const finalAct = (st==="Cancelled"||st==="Delivered") ? "" :
+      `${next?`<button class="btn p" onclick="setOrder('${o.id}','${next}')">${st==="Pending"?"Accept Order":"Mark "+next}</button>`:""}<button class="btn d" onclick="setOrder('${o.id}','Cancelled')">Cancel Order</button>`;
+    return `<div class="card"><div class="row">
+      <img src="${esc(o.productImage||"")}" alt="" style="width:76px;height:76px;object-fit:cover;border-radius:12px;background:var(--bg2);cursor:pointer" onclick="zoom('${esc(o.productImage||"")}')"/>
+      <div class="grow">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>${esc(o.productTitle)}</h3><span>${orderBadge(st)} ${payBadge(o.paymentStatus)}</span></div>
+        <div class="id">Order <b>${esc(o.orderId||o.id)}</b> · ${esc(when(o.createdAt))}</div>
+        <div class="meta">Qty <b>${esc(o.quantity||1)}</b> × ${esc(etb(o.unitPrice))} = <b>${esc(etb(o.totalPrice))}</b> · Payment <b>${esc(o.paymentMethod||"COD")}</b></div>
+        <div class="meta">Customer: <b>${esc(o.customerName)}</b> · Phone: <b><a style="color:var(--cyan)" href="tel:${esc(o.customerPhone)}">${esc(o.customerPhone)}</a></b></div>
+        <div class="meta">Delivery: <b>${esc(o.deliveryLocation)}</b></div>
+        ${o.paymentPhone?`<div class="meta">Payer phone: <b>${esc(o.paymentPhone)}</b>${o.transactionReference?` · Ref: <b>${esc(o.transactionReference)}</b>`:""}</div>`:""}
+      </div></div>
+      <div class="acts">${finalAct}${verify}${map}${proof}<a class="btn" href="tel:${esc(o.customerPhone)}">Call</a></div></div>`;
+  }).join("");
+}
+window.setOrderFilter=f=>{S.orderFilter=f;renderOrders();};
+window.setOrder=(id,status)=>guard(async()=>{
+  const o=S.orders.find(x=>x.id===id); if(!o) return;
+  if(status==="Cancelled" && !confirm("Cancel this order?")) return;
+  await updateDoc(doc(db,"orders",id),{orderStatus:status,updatedAt:serverTimestamp()});
+  await notify(o.userId,"Order "+status,`Your order ${o.orderId||id} for ${o.productTitle} is now ${status}.`,"order",o.orderId||id);
+  toast(`Order marked ${status}`);
+});
+window.setPay=(id,status)=>guard(async()=>{
+  const o=S.orders.find(x=>x.id===id); if(!o) return;
+  await updateDoc(doc(db,"orders",id),{paymentStatus:status,updatedAt:serverTimestamp()});
+  await notify(o.userId,"Payment Verified",`Your payment for order ${o.orderId||id} was verified.`,"order",o.orderId||id);
+  toast("Payment verified");
+});
 
-            window.__fb.onSnapshot(window.__fb.collection(window.__db, 'products'), (snapshot) => {
-                adminProducts = [];
-                snapshot.forEach(doc => adminProducts.push({ id: doc.id, ...doc.data() }));
-                renderAdminProducts();
-            });
+// ===== SELLING OFFERS =====
+function offerBadge(s){ s=(s||"pending_review").toLowerCase(); const m={pending_review:["Under Review","warn"],approved:["Approved","blue"],listed:["Listed","blue"],sold:["Sold","ok"],rejected:["Rejected","bad"]}[s]||[s,"warn"]; return badge(m[0],m[1]); }
+function renderOffers(){
+  const fl=["All","pending_review","listed","sold","rejected"];
+  const label={All:"All",pending_review:"Under Review",listed:"Listed",sold:"Sold",rejected:"Rejected"};
+  $("offer-chips").innerHTML=fl.map(s=>`<button class="chip ${S.offerFilter===s?"on":""}" onclick="setOfferFilter('${s}')">${label[s]}</button>`).join("");
+  const list=S.offers.filter(o=>S.offerFilter==="All"||(o.status||"pending_review")===S.offerFilter||(S.offerFilter==="listed"&&o.status==="approved"));
+  if(!list.length){ $("offers-list").innerHTML=`<div class="empty">No selling offers here yet.</div>`; return; }
+  $("offers-list").innerHTML=list.map(o=>{
+    const st=(o.status||"pending_review").toLowerCase();
+    const imgs=(o.images||[]).map(u=>`<img src="${esc(u)}" alt="" onclick="zoom('${esc(u)}')"/>`).join("");
+    const acts=[];
+    if(st==="pending_review") acts.push(`<button class="btn p" onclick="offerList('${o.id}')">Accept &amp; List Product</button>`,`<button class="btn" onclick="offerStatus('${o.id}','approved')">Approve Only</button>`,`<button class="btn d" onclick="offerStatus('${o.id}','rejected')">Reject</button>`);
+    if(st==="approved"||st==="listed") acts.push(`<button class="btn p" onclick="offerSold('${o.id}')">Mark as Sold</button>`);
+    if(st==="approved") acts.push(`<button class="btn" onclick="offerList('${o.id}')">List Product</button>`);
+    acts.push(`<button class="btn" onclick="offerNote('${o.id}')">Add Note</button>`,`<a class="btn" href="tel:${esc(o.sellerPhone)}">Call Seller</a>`,`<button class="btn d" onclick="offerDelete('${o.id}')">Delete</button>`);
+    return `<div class="card"><div class="row"><div class="grow">
+      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>${esc(o.productName)}</h3>${offerBadge(st)}</div>
+      <div class="id">Offer <b>${esc(o.offerId||o.id)}</b> · ${esc(when(o.createdAt))}</div>
+      <div class="meta">Expected price <b>${esc(etb(o.expectedPrice))}</b> · ${esc(o.category)} · ${esc(o.condition)}</div>
+      <div class="meta">Seller: <b>${esc(o.sellerName)}</b> · Phone: <b><a style="color:var(--cyan)" href="tel:${esc(o.sellerPhone)}">${esc(o.sellerPhone)}</a></b></div>
+      <div class="meta">${esc(o.description)}</div>
+      ${o.additionalInfo?`<div class="meta">Extra: ${esc(o.additionalInfo)}</div>`:""}
+      ${o.adminNotes?`<div class="meta">Admin note: <b>${esc(o.adminNotes)}</b></div>`:""}
+      </div></div><div class="thumbs" style="margin-top:10px">${imgs}</div><div class="acts">${acts.join("")}</div></div>`;
+  }).join("");
+}
+window.setOfferFilter=f=>{S.offerFilter=f;renderOffers();};
+window.offerStatus=(id,status)=>guard(async()=>{
+  const o=S.offers.find(x=>x.id===id); if(!o) return;
+  await updateDoc(doc(db,"selling_submissions",id),{status,updatedAt:serverTimestamp()});
+  await notify(o.userId,status==="rejected"?"Offer Rejected":"Offer Approved",`Your offer ${o.offerId||id} for ${o.productName} was ${status}.`,"selling",o.offerId||id);
+  toast(`Offer ${status}`);
+});
+window.offerList=id=>guard(async()=>{
+  const o=S.offers.find(x=>x.id===id); if(!o) return;
+  const pid=gid("PROD");
+  await setDoc(doc(db,"products",pid),{
+    productId:pid,title:o.productName,description:o.description||"",category:o.category||"Other",
+    price:Number(o.expectedPrice)||0,oldPrice:null,discount:0,images:o.images||[],
+    specifications:`Condition: ${o.condition||"Used"}`,deliveryInfo:"",stockStatus:"In Stock",
+    status:"active",approvalStatus:"approved",sourceOfferId:o.offerId||id,createdAt:serverTimestamp()
+  });
+  await updateDoc(doc(db,"selling_submissions",id),{status:"listed",listedProductId:pid,updatedAt:serverTimestamp()});
+  await notify(o.userId,"Product Listed",`Your product ${o.productName} has been approved and listed on Tijara Store!`,"selling",o.offerId||id);
+  toast("Offer accepted and product listed");
+});
+window.offerSold=id=>guard(async()=>{
+  const o=S.offers.find(x=>x.id===id); if(!o) return;
+  if(!confirm("Mark this item as sold?")) return;
+  await updateDoc(doc(db,"selling_submissions",id),{status:"sold",soldAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  if(o.listedProductId){ try{ await updateDoc(doc(db,"products",o.listedProductId),{stockStatus:"Out of Stock"}); }catch(_){} }
+  await notify(o.userId,"Product Sold",`Congratulations! Your product ${o.productName} has been sold.`,"selling",o.offerId||id);
+  toast("Marked as sold");
+});
+window.offerNote=id=>guard(async()=>{
+  const o=S.offers.find(x=>x.id===id); const n=prompt("Note shown to the seller:",o?.adminNotes||""); if(n===null) return;
+  await updateDoc(doc(db,"selling_submissions",id),{adminNotes:n.trim(),updatedAt:serverTimestamp()}); toast("Note saved");
+});
+window.offerDelete=id=>guard(async()=>{
+  if(!confirm("Delete this selling offer permanently?")) return;
+  await deleteDoc(doc(db,"selling_submissions",id)); toast("Offer deleted");
+});
 
-            window.__fb.onSnapshot(window.__fb.collection(window.__db, 'selling_submissions'), (snapshot) => {
-                adminSubmissions = [];
-                snapshot.forEach(doc => adminSubmissions.push({ id: doc.id, ...doc.data() }));
-                renderAdminSubmissions();
-            });
+// ===== PRODUCTS =====
+window.previewFiles=input=>{
+  const files=[...input.files], box=$("p-previews"); box.innerHTML=""; S.files=[];
+  for(const f of files){
+    if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>5*1024*1024){ toast(`${f.name}: only JPG/PNG/WebP up to 5 MB`); input.value=""; return; }
+  }
+  S.files=files; files.forEach(f=>{ const i=document.createElement("img"); i.src=URL.createObjectURL(f); box.appendChild(i); });
+};
+window.addProduct=async e=>{
+  e.preventDefault(); if(S.busy) return;
+  if(!S.files.length){ toast("Select at least one image"); return; }
+  const price=Number($("p-price").value), oldRaw=$("p-old").value, oldPrice=oldRaw?Number(oldRaw):null;
+  if(!(price>0)){ toast("Enter a valid price"); return; }
+  S.busy=true; const btn=$("p-submit"); btn.disabled=true; btn.textContent="Publishing...";
+  $("p-prog").classList.remove("hidden");
+  try{
+    const urls=[];
+    for(let i=0;i<S.files.length;i++){
+      $("p-prog-t").textContent=`Uploading image ${i+1} of ${S.files.length}...`;
+      urls.push(await uploadImage(S.files[i]));
+      $("p-prog-b").style.width=Math.round(((i+1)/S.files.length)*100)+"%";
+    }
+    const discount=(oldPrice&&oldPrice>price)?Math.round(((oldPrice-price)/oldPrice)*100):0;
+    const pid=gid("PROD");
+    await setDoc(doc(db,"products",pid),{
+      productId:pid,title:$("p-title").value.trim(),description:$("p-desc").value.trim(),category:$("p-category").value,
+      price,oldPrice,discount,images:urls,specifications:$("p-specs").value.trim(),deliveryInfo:$("p-delivery").value.trim(),
+      stockStatus:$("p-stock").value,status:"active",approvalStatus:"approved",createdAt:serverTimestamp()
+    });
+    $("product-form").reset(); $("p-previews").innerHTML=""; S.files=[]; toast("Product published");
+  }catch(err){ console.error(err); toast(err.code==="permission-denied"?"Permission denied: update Firestore rules for admin.":(err.message||"Failed to publish")); }
+  finally{ S.busy=false; btn.disabled=false; btn.textContent="PUBLISH PRODUCT"; $("p-prog").classList.add("hidden"); $("p-prog-b").style.width="0"; }
+};
+function renderProducts(){
+  if(!S.products.length){ $("products-list").innerHTML=`<div class="empty" style="grid-column:1/-1">No products yet. Post your first one above.</div>`; return; }
+  $("products-list").innerHTML=S.products.map(p=>{
+    const out=String(p.stockStatus||"").toLowerCase().includes("out"), hidden=p.status!=="active";
+    return `<div class="card pcard" style="margin:0">
+      ${p.images&&p.images[0]?`<img src="${esc(p.images[0])}" alt="" onclick="zoom('${esc(p.images[0])}')" style="cursor:pointer"/>`:""}
+      <h3>${esc(p.title)}</h3>
+      <div class="meta"><b>${esc(etb(p.price))}</b>${p.oldPrice?` <s style="color:var(--muted)">${esc(etb(p.oldPrice))}</s>`:""} · ${esc(p.category)}</div>
+      <div style="margin-top:6px">${badge(out?"Out of Stock":"In Stock",out?"bad":"ok")} ${hidden?badge("Hidden","warn"):badge("Live","blue")}</div>
+      <div class="acts">
+        <button class="btn" onclick="editPrice('${p.id}')">Edit Price</button>
+        <button class="btn" onclick="toggleStock('${p.id}')">${out?"Set In Stock":"Set Out of Stock"}</button>
+        <button class="btn" onclick="toggleLive('${p.id}')">${hidden?"Show":"Hide"}</button>
+        <button class="btn d" onclick="delProduct('${p.id}')">Delete</button>
+      </div></div>`;
+  }).join("");
+}
+window.editPrice=id=>guard(async()=>{
+  const p=S.products.find(x=>x.id===id); const v=prompt("New price (ETB):",p?.price); if(v===null) return;
+  const price=Number(v); if(!(price>0)){ toast("Invalid price"); return; }
+  const old=p.oldPrice&&p.oldPrice>price?p.oldPrice:null;
+  await updateDoc(doc(db,"products",id),{price,oldPrice:old,discount:old?Math.round(((old-price)/old)*100):0}); toast("Price updated");
+});
+window.toggleStock=id=>guard(async()=>{ const p=S.products.find(x=>x.id===id); const out=String(p.stockStatus||"").toLowerCase().includes("out"); await updateDoc(doc(db,"products",id),{stockStatus:out?"In Stock":"Out of Stock"}); });
+window.toggleLive=id=>guard(async()=>{ const p=S.products.find(x=>x.id===id); await updateDoc(doc(db,"products",id),{status:p.status==="active"?"inactive":"active"}); });
+window.delProduct=id=>guard(async()=>{ if(!confirm("Delete this product permanently?")) return; await deleteDoc(doc(db,"products",id)); toast("Product deleted"); });
 
-            window.__fb.onSnapshot(window.__fb.collection(window.__db, 'orders'), (snapshot) => {
-                adminOrders = [];
-                snapshot.forEach(doc => adminOrders.push({ id: doc.id, ...doc.data() }));
-                renderAdminOrders();
-            });
-        }
-
-        function renderAdminProducts() {
-            const container = document.getElementById('adminProductsContainer');
-            if (adminProducts.length === 0) {
-                container.innerHTML = `<div class="col-span-full py-8 text-center text-secondarytext text-xs">No products yet. Add one above.</div>`;
-                return;
-            }
-            container.innerHTML = adminProducts.map(p => `
-                <div class="float-in bg-cardbg p-3.5 rounded-xl border border-primaryblue/15 flex flex-col justify-between space-y-3">
-                    <div class="flex items-center space-x-3">
-                        <img src="${p.images?.[0] || 'https://placehold.co/100x100/0B1B38/00D5FF?text=No+Image'}" onerror="this.src='https://placehold.co/100x100/0B1B38/00D5FF?text=No+Image'" class="w-14 h-14 rounded-lg object-cover bg-secondarybg">
-                        <div class="flex-1 min-w-0">
-                            <span class="text-[10px] text-cyanaccent uppercase font-medium">${p.category}</span>
-                            <h4 class="font-semibold text-xs text-white line-clamp-1">${p.title}</h4>
-                            <span class="text-xs font-bold text-white">${Number(p.price).toLocaleString()} ETB</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center justify-between pt-2 border-t border-primaryblue/10">
-                        <span class="text-[10px] px-2 py-0.5 rounded ${p.status === 'active' ? 'bg-primaryblue/20 text-cyanaccent' : 'bg-secondarytext/20 text-secondarytext'}">${p.status}</span>
-                        <div class="flex space-x-2">
-                            <button onclick="editProduct('${p.id}')" class="bg-secondarybg hover:bg-primaryblue/20 text-secondarytext hover:text-white px-2.5 py-1 rounded-lg text-xs">Edit</button>
-                            <button onclick="deleteProduct('${p.id}')" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 px-2.5 py-1 rounded-lg text-xs">Delete</button>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        window.openProductEditModal = function(productId = null) {
-            document.getElementById('editProductId').value = '';
-            document.getElementById('editExistingImageUrl').value = '';
-            document.getElementById('productEditForm').reset();
-            document.getElementById('currentImagePreview').classList.add('hidden');
-            document.getElementById('productModalTitle').innerHTML = `<i class="fa-solid fa-box-open text-cyanaccent text-sm"></i> Add New Product`;
-
-            if (productId) {
-                const p = adminProducts.find(item => item.id === productId);
-                if (p) {
-                    document.getElementById('editProductId').value = p.id;
-                    document.getElementById('editExistingImageUrl').value = p.images?.[0] || '';
-                    document.getElementById('editTitle').value = p.title || '';
-                    document.getElementById('editCategory').value = p.category || 'Phones';
-                    document.getElementById('editStatus').value = p.status || 'active';
-                    document.getElementById('editPrice').value = p.price || '';
-                    document.getElementById('editOldPrice').value = p.oldPrice || '';
-                    document.getElementById('editDiscount').value = p.discount || '';
-                    document.getElementById('editDescription').value = p.description || '';
-                    if (p.images?.[0]) {
-                        document.getElementById('currentImageThumb').src = p.images[0];
-                        document.getElementById('currentImagePreview').classList.remove('hidden');
-                    }
-                    document.getElementById('productModalTitle').innerHTML = `<i class="fa-solid fa-pen text-cyanaccent text-sm"></i> Edit Product`;
-                }
-            }
-            document.getElementById('productEditModal').classList.remove('hidden');
-            document.getElementById('productEditModal').classList.add('flex');
-        }
-
-        window.closeProductEditModal = function() {
-            document.getElementById('productEditModal').classList.add('hidden');
-            document.getElementById('productEditModal').classList.remove('flex');
-        }
-
-        window.saveProductData = async function(e) {
-            e.preventDefault();
-            const btn = document.getElementById('saveProductBtn');
-            btn.disabled = true;
-            btn.innerHTML = `<i class="fa-solid fa-spinner spin mr-1.5"></i> Uploading & saving...`;
-
-            try {
-                const id = document.getElementById('editProductId').value;
-                const fileInput = document.getElementById('editImageFile');
-                let imageUrl = document.getElementById('editExistingImageUrl').value;
-
-                if (fileInput.files.length > 0) {
-                    // REAL Supabase upload
-                    imageUrl = await uploadToSupabase(fileInput.files[0], 'tijara/products');
-                } else if (!imageUrl && !id) {
-                    imageUrl = "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60";
-                }
-
-                const data = {
-                    title: document.getElementById('editTitle').value,
-                    category: document.getElementById('editCategory').value,
-                    status: document.getElementById('editStatus').value,
-                    price: Number(document.getElementById('editPrice').value),
-                    oldPrice: Number(document.getElementById('editOldPrice').value) || 0,
-                    discount: Number(document.getElementById('editDiscount').value) || 0,
-                    description: document.getElementById('editDescription').value,
-                    images: [imageUrl],
-                    updatedAt: window.__fb.serverTimestamp()
-                };
-
-                if (id) {
-                    await window.__fb.updateDoc(window.__fb.doc(window.__db, 'products', id), data);
-                    showToast("Product updated", "success");
-                } else {
-                    data.createdAt = window.__fb.serverTimestamp();
-                    data.productId = 'PROD-' + Math.floor(100000 + Math.random() * 900000);
-                    data.stockStatus = "In Stock";
-                    await window.__fb.addDoc(window.__fb.collection(window.__db, 'products'), data);
-                    showToast("Product added", "success");
-                }
-                closeProductEditModal();
-            } catch (err) {
-                console.error("Save product error:", err);
-                showToast(err.message || "Failed to save product", "error");
-            } finally {
-                btn.disabled = false;
-                btn.innerText = "Save Product";
-            }
-        }
-
-        window.editProduct = function(id) { openProductEditModal(id); }
-
-        window.deleteProduct = async function(id) {
-            if (confirm("Delete this product permanently?")) {
-                try {
-                    await window.__fb.deleteDoc(window.__fb.doc(window.__db, 'products', id));
-                    showToast("Product deleted", "success");
-                } catch (e) {
-                    showToast("Failed to delete", "error");
-                }
-            }
-        }
-
-        function renderAdminSubmissions() {
-            const container = document.getElementById('adminSubmissionsContainer');
-            if (adminSubmissions.length === 0) {
-                container.innerHTML = `<div class="text-center py-8 text-secondarytext text-xs">No customer selling submissions found.</div>`;
-                return;
-            }
-            container.innerHTML = adminSubmissions.map(s => `
-                <div class="float-in bg-cardbg p-4 rounded-xl border border-primaryblue/15 space-y-3">
-                    <div class="flex items-center justify-between border-b border-primaryblue/10 pb-2">
-                        <span class="text-xs font-mono text-cyanaccent">${s.offerId}</span>
-                        <span class="text-[10px] px-2.5 py-0.5 rounded bg-primaryblue/20 text-cyanaccent font-semibold">${s.status}</span>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-                        <div>
-                            ${s.images?.[0]
-                                ? `<img src="${s.images[0]}" class="w-full h-24 rounded-lg object-cover bg-secondarybg">`
-                                : `<div class="w-full h-24 rounded-lg bg-secondarybg flex items-center justify-center text-secondarytext text-[10px]">No image</div>`}
-                        </div>
-                        <div class="sm:col-span-2">
-                            <h4 class="font-semibold text-xs text-white">${s.productName}</h4>
-                            <p class="text-[11px] text-secondarytext mt-1 line-clamp-2">${s.description}</p>
-                            <p class="text-[10px] text-secondarytext mt-1">${s.category || 'Other'} · ${s.condition || ''}</p>
-                        </div>
-                        <div>
-                            <p class="text-xs text-white">Seller: <strong>${s.sellerName}</strong></p>
-                            <p class="text-xs text-secondarytext">Phone: ${s.sellerPhone}</p>
-                            <p class="text-xs text-cyanaccent font-bold mt-1">Expected: ${Number(s.expectedPrice).toLocaleString()} ETB</p>
-                        </div>
-                    </div>
-                    ${s.status === 'pending_review' ? `
-                        <div class="flex gap-2 pt-1">
-                            <button onclick="approveSubmission('${s.id}')" class="flex-1 bg-primaryblue hover:bg-electricblue text-white text-xs font-semibold py-2 rounded-xl shadow">Approve & List</button>
-                            <button onclick="rejectSubmission('${s.id}')" class="flex-1 bg-red-500/20 hover:bg-red-500/30 text-red-400 text-xs font-semibold py-2 rounded-xl">Reject</button>
-                        </div>` : `<div class="text-xs text-cyanaccent text-center font-medium pt-1">✓ Processed</div>`}
-                </div>
-            `).join('');
-        }
-
-        window.approveSubmission = async function(id) {
-            try {
-                const sub = adminSubmissions.find(item => item.id === id);
-                if (!sub) return;
-
-                const newProduct = {
-                    productId: 'PROD-SUB-' + Math.floor(100000 + Math.random() * 900000),
-                    title: sub.productName,
-                    category: sub.category || 'Other',
-                    price: sub.expectedPrice,
-                    oldPrice: Math.round(sub.expectedPrice * 1.15),
-                    discount: 10,
-                    stockStatus: 'In Stock',
-                    status: 'active',
-                    description: `${sub.description} (Verified Jimma Seller Submission)`,
-                    // Uses the seller's real uploaded image(s)
-                    images: sub.images && sub.images.length
-                        ? sub.images
-                        : ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60'],
-                    createdAt: window.__fb.serverTimestamp(),
-                    updatedAt: window.__fb.serverTimestamp()
-                };
-
-                await window.__fb.addDoc(window.__fb.collection(window.__db, 'products'), newProduct);
-                await window.__fb.updateDoc(window.__fb.doc(window.__db, 'selling_submissions', id), {
-                    status: 'approved',
-                    updatedAt: window.__fb.serverTimestamp()
-                });
-                showToast("Approved and listed on marketplace!", "success");
-            } catch (err) {
-                console.error("Approve error:", err);
-                showToast("Failed to approve", "error");
-            }
-        }
-
-        window.rejectSubmission = async function(id) {
-            try {
-                await window.__fb.updateDoc(window.__fb.doc(window.__db, 'selling_submissions', id), {
-                    status: 'rejected',
-                    updatedAt: window.__fb.serverTimestamp()
-                });
-                showToast("Submission rejected", "success");
-            } catch (e) {
-                showToast("Failed", "error");
-            }
-        }
-
-        function renderAdminOrders() {
-            const container = document.getElementById('adminOrdersContainer');
-            if (adminOrders.length === 0) {
-                container.innerHTML = `<div class="text-center py-8 text-secondarytext text-xs">No customer orders received yet.</div>`;
-                return;
-            }
-            const sorted = [...adminOrders].sort((a,b) => (b.createdAt?.toMillis?.()||0)-(a.createdAt?.toMillis?.()||0));
-            container.innerHTML = sorted.map(o => `
-                <div class="float-in bg-cardbg p-4 rounded-xl border border-primaryblue/15 space-y-3">
-                    <div class="flex items-center justify-between border-b border-primaryblue/10 pb-2 flex-wrap gap-2">
-                        <span class="text-xs font-mono text-cyanaccent">${o.orderId}</span>
-                        <div class="flex items-center space-x-2 flex-wrap">
-                            <span class="text-[10px] px-2 py-0.5 rounded bg-primaryblue/20 text-cyanaccent font-semibold">${o.paymentMethod}: ${o.paymentStatus}</span>
-                            <span class="text-[10px] px-2 py-0.5 rounded bg-electricblue/25 text-white font-semibold">${o.orderStatus}</span>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
-                        <div class="flex items-center space-x-3">
-                            <img src="${o.productImage || 'https://placehold.co/80x80/0B1B38/00D5FF?text='}" onerror="this.src='https://placehold.co/80x80/0B1B38/00D5FF?text='" class="w-12 h-12 rounded-lg object-cover bg-secondarybg">
-                            <div class="min-w-0">
-                                <h4 class="font-semibold text-xs text-white line-clamp-1">${o.productTitle}</h4>
-                                <span class="text-xs text-cyanaccent font-bold">${Number(o.totalPrice).toLocaleString()} ETB</span>
-                            </div>
-                        </div>
-                        <div>
-                            <p class="text-xs text-white">Customer: <strong>${o.customerName}</strong></p>
-                            <p class="text-xs text-secondarytext">Phone: ${o.customerPhone}</p>
-                            <p class="text-xs text-secondarytext">Location: ${o.deliveryLocation}</p>
-                        </div>
-                        <div class="flex flex-col gap-2">
-                            ${o.paymentProofUrl ? `<button onclick="viewScreenshot('${o.paymentProofUrl}')" class="bg-secondarybg hover:bg-primaryblue/20 text-cyanaccent text-xs py-1.5 rounded-lg border border-primaryblue/30"><i class="fa-solid fa-eye"></i> View Payment Proof</button>` : `<span class="text-[11px] text-secondarytext text-center">COD / No proof</span>`}
-                            <select onchange="updateOrderStatus('${o.id}', this.value)" class="bg-secondarybg border border-primaryblue/30 text-xs text-white rounded-lg px-2 py-1.5 focus:outline-none">
-                                <option value="Pending" ${o.orderStatus==='Pending'?'selected':''}>Status: Pending</option>
-                                <option value="Accepted" ${o.orderStatus==='Accepted'?'selected':''}>Status: Accepted</option>
-                                <option value="Preparing" ${o.orderStatus==='Preparing'?'selected':''}>Status: Preparing</option>
-                                <option value="Out for Delivery" ${o.orderStatus==='Out for Delivery'?'selected':''}>Status: Out for Delivery</option>
-                                <option value="Delivered" ${o.orderStatus==='Delivered'?'selected':''}>Status: Delivered</option>
-                            </select>
-                        </div>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        window.updateOrderStatus = async function(id, newStatus) {
-            try {
-                await window.__fb.updateDoc(window.__fb.doc(window.__db, 'orders', id), {
-                    orderStatus: newStatus,
-                    paymentStatus: newStatus === 'Delivered' ? 'Verified & Paid' : 'Pending Verification',
-                    updatedAt: window.__fb.serverTimestamp()
-                });
-                showToast("Order status: " + newStatus, "success");
-            } catch (e) {
-                showToast("Failed to update status", "error");
-            }
-        }
-
-        window.viewScreenshot = function(url) {
-            document.getElementById('screenshotImage').src = url;
-            document.getElementById('screenshotModal').classList.remove('hidden');
-            document.getElementById('screenshotModal').classList.add('flex');
-        }
-        window.closeScreenshotModal = function() {
-            document.getElementById('screenshotModal').classList.add('hidden');
-            document.getElementById('screenshotModal').classList.remove('flex');
-        }
-
-        window.openAdminAuthModal = function() {
-            document.getElementById('adminAuthModal').classList.remove('hidden');
-            document.getElementById('adminAuthModal').classList.add('flex');
-        }
-        window.closeAdminAuthModal = function() {
-            document.getElementById('adminAuthModal').classList.add('hidden');
-            document.getElementById('adminAuthModal').classList.remove('flex');
-        }
-
-        window.loginAdmin = async function() {
-            const phone = document.getElementById('adminPhone').value;
-            const pass = document.getElementById('adminPassword').value;
-            if (!phone || !pass) {
-                showToast("Please enter credentials", "error");
-                return;
-            }
-            try {
-                await window.__fb.signInAnonymously(window.__auth);
-                closeAdminAuthModal();
-                showToast("Logged in as Administrator", "success");
-            } catch (err) {
-                showToast("Login failed", "error");
-            }
-        }
-
-        function showToast(message, type = 'success') {
-            const toast = document.getElementById('toastNotification');
-            document.getElementById('toastMessage').innerText = message;
-            document.getElementById('toastTitle').innerText = type === 'success' ? 'Success' : 'Notice';
-            document.getElementById('toastIcon').innerHTML = type === 'success'
-                ? '<i class="fa-solid fa-circle-check"></i>'
-                : '<i class="fa-solid fa-triangle-exclamation"></i>';
-            toast.classList.remove('translate-y-20','opacity-0');
-            setTimeout(() => toast.classList.add('translate-y-20','opacity-0'), 3200);
-        }
-    </script>
+// ===== Live listeners =====
+function listen(name,key,after){
+  onSnapshot(collection(db,name),snap=>{
+    S[key]=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));
+    $("conn").textContent="Live"; $("conn").className="badge b-ok";
+    after(); renderStats();
+  },err=>{
+    console.error(name,err);
+    $("conn").textContent="Error"; $("conn").className="badge b-bad";
+    toast(err.code==="permission-denied"?`Permission denied reading ${name}. Update Firestore rules.`:err.message);
+  });
+}
+listen("orders","orders",renderOrders);
+listen("selling_submissions","offers",renderOffers);
+listen("products","products",renderProducts);
+renderOrders(); renderOffers(); renderProducts(); renderStats();
+</script>
 </body>
 </html>
