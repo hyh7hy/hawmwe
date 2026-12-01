@@ -1,1971 +1,653 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" class="dark">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>AV GAME — Global Geopolitical Strategy</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
-<script src="https://unpkg.com/lucide@latest"></script>
-<style>
-:root{
-  --bg-base:#070B14; --bg-surface:#0F182A; --bg-card:#152036; --bg-elevated:#1C2A45;
-  --bg-hover:#25354F; --border:rgba(148,163,184,.15); --border-strong:rgba(34,211,238,.45);
-  --text-primary:#F8FAFC; --text-secondary:#94A3B8; --text-muted:#64748B;
-  --cyan:#22D3EE; --blue:#6366F1; --purple:#A78BFA; --green:#4ADE80;
-  --orange:#FBBF24; --pink:#F472B6; --danger:#F43F5E;
-  --grad-primary:linear-gradient(135deg,#22D3EE 0%,#6366F1 100%);
-  --grad-war:linear-gradient(135deg,#F43F5E 0%,#7F1D1D 100%);
-  --grad-gold:linear-gradient(135deg,#FBBF24 0%,#F59E0B 100%);
-  --shadow-card:0 10px 30px -10px rgba(0,0,0,.65);
-  --radius:16px;
-  --font-sans:'Inter',sans-serif; --font-display:'Space Grotesk',sans-serif;
-  --font-mono:'JetBrains Mono',monospace;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:var(--font-sans);background:var(--bg-base);color:var(--text-primary);
-  min-height:100vh;overflow-x:hidden;font-feature-settings:"tnum" 1}
-.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
-.display-font{font-family:var(--font-display)}
-.hidden{display:none!important}
-svg.lucide{width:16px;height:16px;stroke-width:2;flex-shrink:0}
-::-webkit-scrollbar{width:8px;height:8px}
-::-webkit-scrollbar-track{background:var(--bg-base)}
-::-webkit-scrollbar-thumb{background:var(--bg-elevated);border-radius:4px}
-
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes slideIn{from{transform:translateX(100%);opacity:0}to{transform:translateX(0);opacity:1}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes pulseGlow{0%,100%{box-shadow:0 0 8px rgba(34,211,238,.4)}50%{box-shadow:0 0 24px rgba(34,211,238,.9)}}
-@keyframes bounceIn{0%{transform:scale(0)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
-@keyframes warPulse{0%,100%{stroke-opacity:1}50%{stroke-opacity:.3}}
-@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
-@keyframes coinFly{0%{transform:translate(0,0) scale(1);opacity:1}100%{transform:translate(var(--tx),var(--ty)) scale(.4);opacity:0}}
-@keyframes confettiFall{0%{transform:translateY(0) rotate(0);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
-@keyframes damagePop{0%{transform:scale(0);opacity:0}30%{transform:scale(1.3);opacity:1}100%{transform:scale(1) translateY(-30px);opacity:0}}
-
-/* AUTH */
-#auth-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;
-  background:radial-gradient(circle at 20% 20%,rgba(99,102,241,.25) 0%,transparent 45%),
-  radial-gradient(circle at 80% 80%,rgba(34,211,238,.2) 0%,transparent 45%),var(--bg-base)}
-.auth-card{width:100%;max-width:430px;background:var(--bg-surface);border:1px solid var(--border-strong);
-  border-radius:20px;padding:36px;box-shadow:0 28px 70px rgba(0,0,0,.7)}
-.brand-badge{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;
-  letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);background:rgba(34,211,238,.12);
-  border:1px solid rgba(34,211,238,.3);padding:5px 12px;border-radius:999px;margin-bottom:14px}
-.auth-card h1{font-family:var(--font-display);font-size:28px;font-weight:800;margin-bottom:6px;
-  background:var(--grad-primary);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.auth-card p{font-size:13px;color:var(--text-secondary);margin-bottom:22px;line-height:1.5}
-.form-group{margin-bottom:14px}
-.form-group label{display:block;font-size:12px;font-weight:600;color:var(--text-secondary);margin-bottom:6px}
-input,select,textarea{width:100%;background:var(--bg-elevated);border:1px solid var(--border);
-  color:var(--text-primary);padding:11px 13px;border-radius:10px;font-size:14px;
-  font-family:var(--font-sans);outline:none;transition:border-color .15s,box-shadow .15s}
-input:focus,select:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px rgba(34,211,238,.18)}
-input[type="checkbox"]{width:20px;height:20px}
-
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 16px;
-  border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:1px solid transparent;
-  transition:transform .12s,filter .15s;font-family:var(--font-sans)}
-.btn:active:not(:disabled){transform:scale(.97)}
-.btn:disabled{opacity:.45;cursor:not-allowed}
-.btn-primary{background:var(--grad-primary);color:#fff;box-shadow:0 4px 14px rgba(99,102,241,.4)}
-.btn-primary:hover:not(:disabled){filter:brightness(1.1);transform:translateY(-1px)}
-.btn-war{background:var(--grad-war);color:#fff;box-shadow:0 4px 14px rgba(244,63,94,.4)}
-.btn-war:hover:not(:disabled){filter:brightness(1.15)}
-.btn-secondary{background:var(--bg-elevated);border-color:var(--border);color:var(--text-primary)}
-.btn-secondary:hover:not(:disabled){background:var(--bg-hover);border-color:var(--border-strong)}
-.btn-success{background:rgba(74,222,128,.15);border-color:rgba(74,222,128,.4);color:var(--green)}
-.btn-danger{background:rgba(244,63,94,.15);border-color:rgba(244,63,94,.4);color:#FCA5A5}
-.btn-sm{padding:6px 12px;font-size:12px;border-radius:8px}
-.btn-full{width:100%}
-
-/* SHELL */
-#app-shell{display:flex;min-height:100vh}
-.sidebar{width:260px;background:var(--bg-surface);border-right:1px solid var(--border);
-  display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:50}
-.sidebar-header{padding:16px 18px;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between}
-.logo-wrap{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:800;font-size:18px}
-.logo-orb{width:32px;height:32px;border-radius:9px;background:var(--grad-primary);
-  display:flex;align-items:center;justify-content:center;color:#fff;
-  box-shadow:0 0 20px rgba(34,211,238,.6);animation:pulseGlow 3s infinite}
-.nav-list{flex:1;padding:12px 10px;overflow-y:auto;display:flex;flex-direction:column;gap:3px}
-.nav-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;
-  border-radius:10px;font-size:13px;font-weight:600;color:var(--text-secondary);cursor:pointer;
-  background:transparent;border:1px solid transparent;width:100%;text-align:left;
-  transition:all .15s;font-family:var(--font-sans)}
-.nav-item-left{display:flex;align-items:center;gap:11px}
-.nav-item:hover{background:var(--bg-elevated);color:var(--text-primary)}
-.nav-item.active{background:linear-gradient(90deg,rgba(34,211,238,.18),rgba(99,102,241,.12));
-  border-color:rgba(34,211,238,.35);color:var(--cyan);font-weight:700}
-.nav-item[data-view="war"].active{background:linear-gradient(90deg,rgba(244,63,94,.2),rgba(127,29,29,.15));
-  border-color:rgba(244,63,94,.4);color:#FCA5A5}
-.badge{font-size:10px;padding:2px 7px;border-radius:999px;background:var(--pink);
-  color:#fff;font-weight:800}
-.badge.red{background:var(--danger)}
-.badge.green{background:var(--green);color:#000}
-.sidebar-footer{padding:12px;border-top:1px solid var(--border)}
-.sidebar-profile-card{display:flex;align-items:center;gap:10px;padding:8px;
-  border-radius:10px;background:var(--bg-elevated);margin-bottom:8px}
-.sidebar-profile-card img{width:34px;height:34px;border-radius:50%;object-fit:cover;
-  border:2px solid var(--cyan)}
-
-.main-area{flex:1;margin-left:260px;display:flex;flex-direction:column;min-width:0}
-.topbar{height:66px;background:rgba(15,24,42,.9);backdrop-filter:blur(14px);
-  border-bottom:1px solid var(--border);padding:0 20px;display:flex;align-items:center;
-  justify-content:space-between;gap:12px;position:sticky;top:0;z-index:40}
-.stat-pills{display:flex;align-items:center;gap:8px;overflow-x:auto}
-.pill{display:flex;align-items:center;gap:6px;background:var(--bg-card);
-  border:1px solid var(--border);padding:7px 12px;border-radius:999px;
-  font-size:12px;font-weight:700;white-space:nowrap}
-.pill .lbl{color:var(--text-secondary);font-weight:500}
-.view-container{padding:20px;max-width:1520px;width:100%;margin:0 auto}
-
-/* HERO */
-.hero-banner{background:linear-gradient(120deg,rgba(99,102,241,.25) 0%,rgba(34,211,238,.15) 55%,rgba(167,139,250,.2) 100%);
-  border:1px solid var(--border-strong);border-radius:var(--radius);padding:20px 24px;
-  margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;
-  flex-wrap:wrap;gap:16px;position:relative;overflow:hidden}
-.hero-banner::before{content:'';position:absolute;top:-50%;right:-10%;width:300px;height:300px;
-  background:radial-gradient(circle,rgba(34,211,238,.15),transparent 70%);pointer-events:none}
-.xp-bar-wrap{width:240px;max-width:100%}
-.progress-track{height:8px;background:rgba(15,23,42,.6);border-radius:999px;overflow:hidden;margin-top:6px}
-.progress-fill{height:100%;background:var(--grad-primary);border-radius:999px;
-  transition:width .5s cubic-bezier(.22,1,.36,1);box-shadow:0 0 12px rgba(34,211,238,.6)}
-
-/* GRIDS & CARDS */
-.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);
-  padding:18px;box-shadow:var(--shadow-card);transition:border-color .2s,transform .2s}
-.card:hover{border-color:rgba(148,163,184,.3)}
-.card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:8px;flex-wrap:wrap}
-.card-title{font-family:var(--font-display);font-size:15px;font-weight:700;
-  display:flex;align-items:center;gap:8px}
-.kpi-value{font-size:26px;font-weight:800;margin-top:6px;letter-spacing:-.02em}
-.kpi-sub{font-size:12px;color:var(--text-secondary);margin-top:3px}
-
-/* MAP */
-.map-toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px;align-items:center;justify-content:space-between}
-.map-wrapper{position:relative;width:100%;height:560px;
-  background:radial-gradient(circle at 50% 45%,#0F1A30 0%,#060913 100%);
-  border:1px solid var(--border-strong);border-radius:var(--radius);overflow:hidden}
-#world-map-svg{width:100%;height:100%;cursor:grab;display:block}
-#world-map-svg:active{cursor:grabbing}
-.country-path{fill:#1A2742;stroke:#2C3F66;stroke-width:.65px;
-  transition:fill .2s,stroke .2s,filter .2s,opacity .2s}
-.country-path:hover{fill:#2B4270;stroke:var(--cyan);stroke-width:1.2px}
-.country-path.dimmed{opacity:.22}
-.country-path.owned-player{fill:#263875;stroke:#818CF8}
-.country-path.owned-self{fill:#0E586E;stroke:#22D3EE;stroke-width:1.4px;
-  filter:drop-shadow(0 0 8px rgba(34,211,238,.5))}
-.country-path.selected-country{stroke:#FBBF24;stroke-width:1.8px}
-.country-path.at-war{fill:#581824;stroke:#F43F5E;stroke-width:1.6px;animation:warPulse 1.8s infinite ease-in-out}
-.map-tooltip{position:absolute;pointer-events:none;background:rgba(7,11,20,.96);
-  border:1px solid var(--cyan);color:#F8FAFC;padding:8px 12px;border-radius:10px;
-  font-size:12px;font-weight:600;z-index:25;transform:translate(12px,-12px);
-  box-shadow:0 8px 24px rgba(0,0,0,.6)}
-.map-controls{position:absolute;bottom:14px;left:14px;display:flex;gap:6px;z-index:15}
-.map-legend{position:absolute;top:14px;left:14px;background:rgba(15,24,42,.92);
-  backdrop-filter:blur(10px);border:1px solid var(--border);padding:8px 12px;
-  border-radius:10px;font-size:11px;color:#F8FAFC;display:flex;flex-wrap:wrap;
-  gap:12px;z-index:15}
-.legend-dot{width:9px;height:9px;border-radius:3px;display:inline-block;margin-right:5px}
-
-/* COUNTRY DRAWER */
-.country-drawer{position:absolute;top:14px;right:14px;bottom:14px;width:420px;
-  max-width:calc(100% - 28px);background:rgba(15,24,42,.97);backdrop-filter:blur(16px);
-  border:1px solid var(--border-strong);border-radius:16px;display:flex;
-  flex-direction:column;z-index:30;box-shadow:0 24px 60px rgba(0,0,0,.8)}
-.country-drawer.minimized{height:64px;bottom:auto;overflow:hidden}
-.drawer-header{padding:14px 16px;border-bottom:1px solid var(--border);
-  display:flex;align-items:center;justify-content:space-between}
-.drawer-tabs{display:flex;overflow-x:auto;border-bottom:1px solid var(--border);
-  padding:0 8px;gap:4px}
-.drawer-tab{padding:9px 10px;font-size:11px;font-weight:700;color:var(--text-secondary);
-  background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;
-  white-space:nowrap;font-family:var(--font-sans)}
-.drawer-tab.active{color:var(--cyan);border-bottom-color:var(--cyan)}
-.drawer-body{padding:16px;overflow-y:auto;flex:1;font-size:13px}
-
-/* COMPANIES */
-.company-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
-.company-card{background:var(--bg-elevated);border:1px solid var(--border);
-  border-radius:14px;padding:16px;position:relative;transition:transform .2s,border-color .2s}
-.company-card:hover{transform:translateY(-3px);border-color:var(--cyan)}
-.company-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;
-  justify-content:center;background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(99,102,241,.35));
-  color:#22D3EE;border:1px solid rgba(34,211,238,.4);flex-shrink:0}
-.company-icon svg{width:26px;height:26px}
-.stat-line{display:flex;justify-content:space-between;padding:6px 0;
-  border-bottom:1px dashed rgba(148,163,184,.1);font-size:12px}
-.stat-line:last-child{border-bottom:none}
-
-/* MARKET */
-.market-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:14px}
-.product-card{background:var(--bg-elevated);border:1px solid var(--border);
-  border-radius:14px;padding:16px;display:flex;flex-direction:column;
-  justify-content:space-between;gap:12px;transition:transform .18s,border-color .18s;
-  position:relative;overflow:hidden}
-.product-card:hover{transform:translateY(-4px);border-color:var(--cyan);
-  box-shadow:0 14px 30px -10px rgba(34,211,238,.3)}
-.product-art-badge{width:56px;height:56px;border-radius:14px;display:flex;
-  align-items:center;justify-content:center;flex-shrink:0}
-.product-art-badge svg{width:28px;height:28px}
-.cat-technology{background:linear-gradient(135deg,rgba(34,211,238,.25),rgba(99,102,241,.35));color:#22D3EE;border:1px solid rgba(34,211,238,.4)}
-.cat-energy{background:linear-gradient(135deg,rgba(251,191,36,.25),rgba(245,158,11,.35));color:#FBBF24;border:1px solid rgba(251,191,36,.4)}
-.cat-agriculture{background:linear-gradient(135deg,rgba(74,222,128,.25),rgba(16,185,129,.35));color:#4ADE80;border:1px solid rgba(74,222,128,.4)}
-.cat-automotive{background:linear-gradient(135deg,rgba(167,139,250,.25),rgba(244,114,182,.35));color:#A78BFA;border:1px solid rgba(167,139,250,.4)}
-.cat-materials{background:linear-gradient(135deg,rgba(148,163,184,.25),rgba(71,85,105,.35));color:#CBD5E1;border:1px solid rgba(148,163,184,.4)}
-.category-chip{display:inline-flex;align-items:center;gap:4px;font-size:10px;
-  font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:3px 8px;
-  border-radius:6px;background:rgba(255,255,255,.06);color:var(--text-secondary)}
-
-/* WAR */
-.war-room-hero{background:linear-gradient(135deg,rgba(127,29,29,.4),rgba(15,24,42,.9));
-  border:1px solid rgba(244,63,94,.4);border-radius:var(--radius);padding:22px;
-  margin-bottom:18px;position:relative;overflow:hidden}
-.enemy-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-.enemy-card{background:var(--bg-elevated);border:1px solid rgba(244,63,94,.25);
-  border-radius:14px;padding:16px;transition:transform .2s,border-color .2s}
-.enemy-card:hover{transform:translateY(-3px);border-color:rgba(244,63,94,.6)}
-.enemy-flag{font-size:38px;line-height:1;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
-.threat-meter{height:8px;border-radius:999px;background:rgba(244,63,94,.15);
-  overflow:hidden;margin:8px 0;display:flex}
-.threat-fill{height:100%;background:var(--grad-war)}
-.power-stat{display:flex;justify-content:space-between;font-size:12px;
-  padding:4px 0;border-bottom:1px dashed rgba(148,163,184,.1)}
-.power-stat:last-child{border-bottom:none}
-
-/* MODALS */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.85);backdrop-filter:blur(8px);
-  z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;
-  animation:fadeIn .25s ease}
-.modal-content{background:var(--bg-surface);border:1px solid var(--border-strong);
-  border-radius:20px;padding:28px;max-width:560px;width:100%;box-shadow:0 30px 80px rgba(0,0,0,.9);
-  animation:bounceIn .35s ease;position:relative;max-height:90vh;overflow-y:auto}
-.modal-close{position:absolute;top:14px;right:14px;background:var(--bg-elevated);
-  border:1px solid var(--border);border-radius:8px;width:32px;height:32px;
-  display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text-secondary)}
-.modal-close:hover{background:var(--bg-hover);color:var(--text-primary)}
-
-.battle-arena{display:flex;align-items:center;justify-content:space-between;gap:12px;
-  margin:20px 0;padding:20px;border-radius:14px;
-  background:linear-gradient(135deg,rgba(15,24,42,.9),rgba(127,29,29,.3))}
-.battle-side{flex:1;text-align:center}
-.battle-flag{font-size:56px;line-height:1;filter:drop-shadow(0 4px 12px rgba(0,0,0,.6))}
-.battle-name{font-size:12px;font-weight:700;margin-top:6px;color:var(--text-secondary)}
-.battle-power{font-family:var(--font-mono);font-size:20px;font-weight:800;margin-top:2px}
-.battle-vs{font-family:var(--font-display);font-size:24px;font-weight:800;
-  color:var(--danger);text-shadow:0 0 20px rgba(244,63,94,.8);flex-shrink:0}
-
-/* TOAST */
-#toast-container{position:fixed;bottom:24px;right:24px;z-index:999;
-  display:flex;flex-direction:column;gap:8px;pointer-events:none}
-.toast{background:var(--bg-surface);border:1px solid var(--cyan);color:var(--text-primary);
-  padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;
-  box-shadow:0 12px 32px rgba(0,0,0,.6);display:flex;align-items:center;gap:8px;
-  animation:slideIn .3s ease;pointer-events:auto;max-width:340px}
-.toast.success{border-color:var(--green)}
-.toast.error{border-color:var(--danger)}
-
-.confetti{position:fixed;width:10px;height:10px;top:-20px;z-index:1000;pointer-events:none;
-  animation:confettiFall linear forwards}
-.coin-particle{position:fixed;width:20px;height:20px;border-radius:50%;
-  background:radial-gradient(circle at 30% 30%,#FDE68A,#F59E0B);
-  box-shadow:0 0 12px #FBBF24;z-index:1000;pointer-events:none}
-
-.offline-banner{background:var(--danger);color:#fff;text-align:center;font-size:12px;
-  font-weight:800;padding:6px}
-.empty-state{text-align:center;padding:40px 20px;color:var(--text-secondary)}
-.empty-state svg{width:48px;height:48px;margin-bottom:12px;opacity:.5}
-
-/* RESPONSIVE */
-.mobile-more-sheet{position:fixed;bottom:66px;left:10px;right:10px;background:var(--bg-surface);
-  border:1px solid var(--border-strong);border-radius:16px;padding:12px;z-index:60;
-  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
-  box-shadow:0 -10px 40px rgba(0,0,0,.7)}
-@media(max-width:960px){
-  .sidebar{position:fixed;bottom:0;top:auto;left:0;right:0;width:100%!important;
-    height:64px;flex-direction:row;border-right:none;border-top:1px solid var(--border)}
-  .sidebar-header,.sidebar-footer{display:none}
-  .nav-list{flex-direction:row;padding:4px 6px;justify-content:space-around;
-    align-items:center;overflow:hidden}
-  .nav-item.desktop-only{display:none}
-  .nav-item{flex-direction:column;padding:4px 6px;font-size:10px;width:auto;justify-content:center}
-  .nav-item-left{flex-direction:column;gap:3px}
-  .main-area{margin-left:0!important;padding-bottom:74px}
-  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
-  .map-wrapper{height:480px}
-  .country-drawer{top:auto;left:8px;right:8px;bottom:8px;width:calc(100% - 16px);
-    max-height:68%;border-radius:18px}
-}
-@media(min-width:961px){#mobile-more-btn,#mobile-more-sheet{display:none!important}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Tijara Store — Admin Dashboard (Jimma, Ethiopia)</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        darkbg: '#030B20',
+                        secondarybg: '#07152F',
+                        cardbg: '#0B1B38',
+                        primaryblue: '#087BFF',
+                        electricblue: '#087CFF',
+                        cyanaccent: '#00D5FF',
+                        secondarytext: '#AAB9D1'
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #030B20;
+            color: #FFFFFF;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .glow-border {
+            box-shadow: 0 0 20px rgba(8, 123, 255, 0.12);
+            border: 1px solid rgba(0, 213, 255, 0.15);
+        }
+        .transition-smooth {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
 </head>
-<body>
-<div id="offline-banner" class="offline-banner hidden">⚠️ Connection Lost — Reconnecting...</div>
-<div id="toast-container"></div>
+<body class="bg-darkbg text-white min-h-screen flex flex-col">
 
-<!-- AUTH -->
-<section id="auth-screen">
-  <div class="auth-card" id="login-box">
-    <div class="brand-badge"><i data-lucide="globe"></i> AV GAME • WORLD SIMULATION</div>
-    <h1>Presidential Command</h1>
-    <p>Enter your administrator-issued credentials to access your nation.</p>
-    <form id="login-form">
-      <div class="form-group">
-        <label for="login-username">Username</label>
-        <input id="login-username" type="text" placeholder="e.g. alex" autocomplete="username" required />
-      </div>
-      <div class="form-group">
-        <label for="login-password">Password</label>
-        <input id="login-password" type="password" placeholder="••••••••" autocomplete="current-password" required />
-      </div>
-      <div id="login-error" class="kpi-sub" style="color:var(--danger);margin-bottom:10px;min-height:16px"></div>
-      <button type="submit" class="btn btn-primary btn-full" id="login-btn">
-        <i data-lucide="shield-check"></i> Enter World Simulation
-      </button>
-    </form>
-  </div>
+    <!-- CONFIGURATION SECTION (Shared with index.html) -->
+    <script>
+        const FIREBASE_CONFIG = {
+            apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
+            authDomain: "my-tiktok-cbd6f.firebaseapp.com",
+            databaseURL: "https://my-tiktok-cbd6f-default-rtdb.firebaseio.com",
+            projectId: "my-tiktok-cbd6f",
+            storageBucket: "my-tiktok-cbd6f.firebasestorage.app",
+            messagingSenderId: "964441294320",
+            appId: "1:964441294320:web:4c8da74a0cee8ed2644935"
+        };
+        const SUPABASE_URL = "https://akoddbuemubeorwfwonv.supabase.co/rest/v1/";
+        const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_e433Ao5lccy9spSTVpMqOw_hw25ae_f";
+    </script>
 
-  <div class="auth-card hidden" id="force-password-box">
-    <div class="brand-badge"><i data-lucide="key-round"></i> FIRST-LOGIN SECURITY</div>
-    <h1>Set Private Password</h1>
-    <p>Your account was provisioned with a temporary password. Create a permanent one.</p>
-    <form id="change-password-form">
-      <div class="form-group">
-        <label for="new-password">New Password (min 8 chars)</label>
-        <input id="new-password" type="password" minlength="8" required />
-      </div>
-      <div class="form-group">
-        <label for="confirm-password">Confirm Password</label>
-        <input id="confirm-password" type="password" minlength="8" required />
-      </div>
-      <div id="pw-error" class="kpi-sub" style="color:var(--danger);margin-bottom:10px;min-height:16px"></div>
-      <button type="submit" class="btn btn-primary btn-full">
-        <i data-lucide="check-circle"></i> Activate Account
-      </button>
-    </form>
-  </div>
-</section>
+    <!-- ADMIN HEADER -->
+    <header class="sticky top-0 z-40 bg-secondarybg/90 backdrop-blur-xl border-b border-primaryblue/20 px-4 py-3">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primaryblue to-cyanaccent flex items-center justify-center shadow-md shadow-primaryblue/25">
+                    <span class="font-bold text-white text-lg tracking-wider">T</span>
+                </div>
+                <div>
+                    <h1 class="font-bold text-base tracking-wide text-white">TIJARA ADMIN</h1>
+                    <p class="text-[11px] text-cyanaccent flex items-center gap-1 font-medium">
+                        <i class="fa-solid fa-shield-halved text-[10px]"></i> Management Portal — Jimma
+                    </p>
+                </div>
+            </div>
 
-<!-- APP -->
-<div id="app-shell" class="hidden">
-  <aside class="sidebar">
-    <div class="sidebar-header">
-      <div class="logo-wrap">
-        <div class="logo-orb"><i data-lucide="globe-2"></i></div>
-        <span>AV GAME</span>
-      </div>
-    </div>
-
-    <nav class="nav-list" id="main-nav">
-      <button class="nav-item active" data-view="world"><span class="nav-item-left"><i data-lucide="map"></i><span>World Map</span></span></button>
-      <button class="nav-item" data-view="war"><span class="nav-item-left"><i data-lucide="swords"></i><span>War Room</span></span><span id="nav-war-badge" class="badge red hidden">!</span></button>
-      <button class="nav-item" data-view="country"><span class="nav-item-left"><i data-lucide="landmark"></i><span>My Country</span></span><span id="nav-alert-badge" class="badge hidden">0</span></button>
-      <button class="nav-item" data-view="companies"><span class="nav-item-left"><i data-lucide="factory"></i><span>My Companies</span></span></button>
-      <button class="nav-item" data-view="sell"><span class="nav-item-left"><i data-lucide="tag"></i><span>Sell Products</span></span></button>
-      <button class="nav-item" data-view="market"><span class="nav-item-left"><i data-lucide="shopping-bag"></i><span>Global Market</span></span></button>
-      <button class="nav-item desktop-only" data-view="diplomacy"><span class="nav-item-left"><i data-lucide="handshake"></i><span>Diplomacy</span></span></button>
-      <button class="nav-item desktop-only" data-view="leaderboard"><span class="nav-item-left"><i data-lucide="trophy"></i><span>Leaderboard</span></span></button>
-      <button class="nav-item desktop-only" data-view="notifications"><span class="nav-item-left"><i data-lucide="bell"></i><span>Alerts</span></span><span id="nav-notif-badge" class="badge hidden">0</span></button>
-      <button class="nav-item desktop-only" data-view="profile"><span class="nav-item-left"><i data-lucide="user-circle"></i><span>Profile</span></span></button>
-      <button class="nav-item" id="mobile-more-btn" type="button"><span class="nav-item-left"><i data-lucide="layout-grid"></i><span>More</span></span></button>
-    </nav>
-
-    <div class="sidebar-footer">
-      <div class="sidebar-profile-card">
-        <img id="sidebar-avatar" src="https://api.dicebear.com/7.x/shapes/svg?seed=AV" alt="Avatar" />
-        <div style="min-width:0">
-          <div id="sidebar-user-name" style="font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">President</div>
-          <div id="sidebar-user-role" style="font-size:11px;color:var(--cyan)">Leader</div>
+            <div class="flex items-center space-x-3">
+                <a href="index.html" target="_blank" class="bg-cardbg hover:bg-primaryblue/15 border border-primaryblue/30 text-secondarytext hover:text-white px-3 py-1.5 rounded-xl text-xs font-medium flex items-center gap-2 transition-smooth">
+                    <i class="fa-solid fa-store text-[11px]"></i> View Store
+                </a>
+                <button id="adminAuthBtn" onclick="openAdminAuthModal()" class="bg-primaryblue/20 border border-primaryblue/40 text-cyanaccent px-3.5 py-1.5 rounded-xl text-xs font-medium flex items-center gap-2 transition-smooth">
+                    <i class="fa-solid fa-user-shield text-[11px]"></i>
+                    <span id="adminAuthText">Admin Sign In</span>
+                </button>
+            </div>
         </div>
-      </div>
-      <button class="btn btn-secondary btn-sm btn-full" id="logout-btn"><i data-lucide="log-out"></i> Sign Out</button>
-    </div>
-  </aside>
-
-  <div id="mobile-more-sheet" class="mobile-more-sheet hidden">
-    <button class="btn btn-secondary btn-sm" data-mobile-view="diplomacy"><i data-lucide="handshake"></i> Diplo</button>
-    <button class="btn btn-secondary btn-sm" data-mobile-view="leaderboard"><i data-lucide="trophy"></i> Ranks</button>
-    <button class="btn btn-secondary btn-sm" data-mobile-view="notifications"><i data-lucide="bell"></i> Alerts</button>
-    <button class="btn btn-secondary btn-sm" data-mobile-view="profile"><i data-lucide="user-circle"></i> Profile</button>
-  </div>
-
-  <div class="main-area">
-    <header class="topbar">
-      <div style="display:flex;align-items:center;gap:10px">
-        <span id="top-country-flag" style="font-size:26px">🌐</span>
-        <div>
-          <div id="top-country-name" class="display-font" style="font-size:15px;font-weight:800">Observer State</div>
-          <div id="top-role-label" style="font-size:11px;color:var(--text-secondary)">Awaiting Assignment</div>
-        </div>
-      </div>
-      <div class="stat-pills">
-        <div class="pill" title="Treasury"><i data-lucide="coins" style="color:var(--orange)"></i><span class="mono" id="top-coins">0</span></div>
-        <div class="pill" title="Level"><i data-lucide="sparkles" style="color:var(--purple)"></i><span class="lbl">Lvl</span><span class="mono" id="top-level">1</span></div>
-        <div class="pill" title="Stability"><i data-lucide="heart-pulse" style="color:var(--green)"></i><span class="mono" id="top-stability">100%</span></div>
-        <div class="pill" title="Military"><i data-lucide="shield" style="color:var(--cyan)"></i><span class="mono" id="top-military">0</span></div>
-        <div class="pill" title="Nukes"><i data-lucide="radiation" style="color:var(--orange)"></i><span class="lbl">Nukes</span><span class="mono" id="top-nukes">0</span></div>
-      </div>
     </header>
 
-    <main class="view-container">
-
-      <!-- WORLD MAP -->
-      <section id="view-world" class="game-view">
-        <div class="hero-banner">
-          <div>
-            <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
-              <span class="brand-badge" style="margin:0"><i data-lucide="radio"></i> LIVE WORLD</span>
-              <span class="badge" id="hero-nuclear-status" style="background:rgba(251,191,36,.15);color:var(--orange)">☢️ Non-Nuclear</span>
-            </div>
-            <h2 class="display-font" id="welcome-headline" style="font-size:22px">Welcome back, President</h2>
-            <p class="kpi-sub" id="welcome-sub">Monitor markets, diplomacy, and strategic shifts.</p>
-          </div>
-          <div class="xp-bar-wrap">
-            <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700">
-              <span id="hero-lvl-label">Level 1</span>
-              <span class="mono" id="hero-xp-label">0 / 500 XP</span>
-            </div>
-            <div class="progress-track"><div class="progress-fill" id="hero-xp-fill" style="width:10%"></div></div>
-          </div>
-        </div>
-
-        <div class="map-toolbar">
-          <div style="display:flex;gap:8px;flex:1;min-width:240px;flex-wrap:wrap">
-            <input id="map-search-input" type="search" placeholder="🔍 Search country..." style="max-width:260px" />
-            <select id="map-filter-select" style="max-width:210px">
-              <option value="all">All Nations</option>
-              <option value="players">Player-Controlled</option>
-              <option value="nuclear">Nuclear States</option>
-              <option value="unclaimed">Unclaimed</option>
-              <option value="war">Active Conflicts</option>
-            </select>
-          </div>
-          <div style="display:flex;gap:8px">
-            <button class="btn btn-secondary btn-sm" id="focus-my-country-btn"><i data-lucide="crosshair"></i> My Nation</button>
-            <button class="btn btn-war btn-sm" id="quick-war-btn"><i data-lucide="swords"></i> War Room</button>
-            <button class="btn btn-primary btn-sm" id="quick-market-btn"><i data-lucide="shopping-bag"></i> Market</button>
-          </div>
-        </div>
-
-        <div class="map-wrapper">
-          <div id="map-loading" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(7,11,20,.85);z-index:20">
-            <span class="brand-badge"><i data-lucide="loader-2" style="animation:spin 1s linear infinite"></i> Loading World...</span>
-          </div>
-          <div id="map-tooltip" class="map-tooltip hidden"></div>
-          <div class="map-legend">
-            <span><i class="legend-dot" style="background:#0E586E;border:1px solid #22D3EE"></i>You</span>
-            <span><i class="legend-dot" style="background:#263875;border:1px solid #818CF8"></i>Player</span>
-            <span><i class="legend-dot" style="background:#1A2742"></i>Unclaimed</span>
-            <span><i class="legend-dot" style="background:#581824;border:1px solid #F43F5E"></i>War</span>
-          </div>
-          <svg id="world-map-svg"></svg>
-          <div class="map-controls">
-            <button class="btn btn-secondary btn-sm" id="zoom-in"><i data-lucide="plus"></i></button>
-            <button class="btn btn-secondary btn-sm" id="zoom-out"><i data-lucide="minus"></i></button>
-            <button class="btn btn-secondary btn-sm" id="zoom-reset"><i data-lucide="maximize-2"></i></button>
-          </div>
-          <div id="country-drawer" class="country-drawer hidden">
-            <div class="drawer-header">
-              <div style="display:flex;align-items:center;gap:10px">
-                <span id="drawer-flag" style="font-size:28px">🏳️</span>
-                <div>
-                  <div id="drawer-name" class="display-font" style="font-weight:800;font-size:15px">Country</div>
-                  <div id="drawer-president" style="font-size:11px;color:var(--cyan)">Unclaimed</div>
-                </div>
-              </div>
-              <div style="display:flex;gap:6px">
-                <button class="btn btn-secondary btn-sm" id="minimize-drawer"><i data-lucide="chevron-down"></i></button>
-                <button class="btn btn-secondary btn-sm" id="close-drawer"><i data-lucide="x"></i></button>
-              </div>
-            </div>
-            <div class="drawer-tabs" id="drawer-tabs">
-              <button class="drawer-tab active" data-dtab="overview">Overview</button>
-              <button class="drawer-tab" data-dtab="military">Defense</button>
-            </div>
-            <div class="drawer-body" id="drawer-body"></div>
-          </div>
-        </div>
-
-        <div class="grid-3" style="margin-top:18px">
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="alert-triangle" style="color:var(--orange)"></i> Alerts</span></div>
-            <div id="home-alerts-list"><div class="kpi-sub">All reserves nominal.</div></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="newspaper" style="color:var(--cyan)"></i> Global News</span></div>
-            <div id="home-news-list" style="max-height:230px;overflow-y:auto"></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="trending-up" style="color:var(--green)"></i> Live Market</span></div>
-            <div id="home-deals" style="max-height:230px;overflow-y:auto"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- WAR ROOM -->
-      <section id="view-war" class="game-view hidden">
-        <div class="war-room-hero">
-          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
-            <div>
-              <h2 class="display-font" style="font-size:26px;font-weight:800;color:#FCA5A5">⚔️ WAR ROOM</h2>
-              <p class="kpi-sub" style="margin-top:4px">Declare war, launch strikes, or defend your nation.</p>
-            </div>
-            <div style="text-align:right">
-              <div class="kpi-sub">Your Military Power</div>
-              <div class="mono" style="font-size:28px;font-weight:900;color:var(--cyan)" id="war-my-power">0</div>
-              <div class="kpi-sub">Nuclear: <strong style="color:var(--orange)" id="war-my-nukes">0</strong></div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-bottom:18px">
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="flag" style="color:var(--danger)"></i> Declare War</span></div>
-            <form id="declare-war-form">
-              <div class="form-group">
-                <label>Target Nation</label>
-                <select id="war-target-select" required></select>
-              </div>
-              <div class="form-group">
-                <label>Strategic Objective</label>
-                <input id="war-reason" placeholder="e.g. Trade Route Dispute" required />
-              </div>
-              <button type="submit" class="btn btn-war btn-full">
-                <i data-lucide="swords"></i> Declare War
-              </button>
-            </form>
-          </div>
-
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="radiation" style="color:var(--orange)"></i> Nuclear Strike</span></div>
-            <p class="kpi-sub" style="margin-bottom:12px">Requires ≥1 warhead. Causes massive damage.</p>
-            <div class="form-group">
-              <label>Target</label>
-              <select id="nuke-target-select"></select>
-            </div>
-            <button class="btn btn-war btn-full" id="nuke-launch-btn" style="background:linear-gradient(135deg,#FBBF24,#F43F5E)">
-              <i data-lucide="radiation"></i> ☢️ LAUNCH NUCLEAR STRIKE
+    <!-- ADMIN NAVIGATION TABS -->
+    <nav class="bg-secondarybg/50 border-b border-primaryblue/15 px-4 sticky top-[61px] z-30">
+        <div class="max-w-7xl mx-auto flex space-x-4 overflow-x-auto no-scrollbar">
+            <button onclick="switchAdminTab('products')" id="admTabBtn-products" class="py-3 px-3 text-xs font-semibold text-cyanaccent border-b-2 border-cyanaccent whitespace-nowrap transition-smooth flex items-center gap-2">
+                <i class="fa-solid fa-box"></i> Manage Products
             </button>
-          </div>
+            <button onclick="switchAdminTab('submissions')" id="admTabBtn-submissions" class="py-3 px-3 text-xs font-semibold text-secondarytext whitespace-nowrap transition-smooth flex items-center gap-2">
+                <i class="fa-solid fa-clipboard-check"></i> Selling Submissions
+            </button>
+            <button onclick="switchAdminTab('orders')" id="admTabBtn-orders" class="py-3 px-3 text-xs font-semibold text-secondarytext whitespace-nowrap transition-smooth flex items-center gap-2">
+                <i class="fa-solid fa-receipt"></i> Customer Orders & Payments
+            </button>
         </div>
+    </nav>
 
-        <h3 class="display-font" style="font-size:18px;margin-bottom:12px">🌍 Nations</h3>
-        <div id="enemy-grid" class="enemy-grid"></div>
+    <!-- MAIN ADMIN CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6 space-y-6">
 
-        <h3 class="display-font" style="font-size:18px;margin:24px 0 12px">🔥 Active Conflicts</h3>
-        <div id="war-active-list"></div>
-      </section>
-
-      <!-- MY COUNTRY -->
-      <section id="view-country" class="game-view hidden">
-        <div class="grid-4" style="margin-bottom:16px">
-          <div class="card">
-            <div class="kpi-sub"><i data-lucide="coins" style="color:var(--orange)"></i> Treasury</div>
-            <div class="kpi-value mono" id="mc-coins">0</div>
-          </div>
-          <div class="card">
-            <div class="kpi-sub"><i data-lucide="bar-chart-3" style="color:var(--green)"></i> GDP Index</div>
-            <div class="kpi-value mono" id="mc-gdp">0</div>
-          </div>
-          <div class="card">
-            <div class="kpi-sub"><i data-lucide="radiation" style="color:var(--orange)"></i> Nuclear Arsenal</div>
-            <div class="kpi-value mono" id="mc-nukes">0</div>
-            <div class="kpi-sub" id="mc-nuke-doctrine">Doctrine: Conventional</div>
-          </div>
-          <div class="card">
-            <div class="kpi-sub"><i data-lucide="cpu" style="color:var(--purple)"></i> Tech & XP</div>
-            <div class="kpi-value mono" id="mc-xp">Lvl 1</div>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-bottom:16px">
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="factory" style="color:var(--cyan)"></i> National Industries</span></div>
-            <div id="mc-companies-list"></div>
-          </div>
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="packages" style="color:var(--green)"></i> Inventory</span></div>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th>Product</th><th>Stock</th><th>Min</th><th>Status</th></tr></thead>
-                <tbody id="mc-inventory-tbody"></tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- MY COMPANIES -->
-      <section id="view-companies" class="game-view hidden">
-        <div class="hero-banner" style="background:linear-gradient(120deg,rgba(34,211,238,.2),rgba(99,102,241,.15))">
-          <div>
-            <h2 class="display-font" style="font-size:22px;font-weight:800">🏭 My Companies</h2>
-            <p class="kpi-sub">Manage your industrial empire. Each company produces goods every tick.</p>
-          </div>
-          <div style="text-align:right">
-            <div class="kpi-sub">Total Produced Value</div>
-            <div class="mono" style="font-size:24px;font-weight:900;color:var(--green)" id="comp-total-value">0 💰</div>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-bottom:18px">
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="plus-circle" style="color:var(--green)"></i> Found New Company</span></div>
-            <p class="kpi-sub" style="margin-bottom:12px">Costs <strong class="mono" style="color:var(--orange)">10,000 💰</strong> per company.</p>
-            <form id="create-company-form">
-              <div class="grid-2">
-                <div class="form-group"><label>Company Name</label><input id="comp-name" placeholder="e.g. Apex Industries" required /></div>
-                <div class="form-group">
-                  <label>Product</label>
-                  <select id="comp-product" required>
-                    <option value="Smartphones">Smartphones (Tech)</option>
-                    <option value="Laptops">Laptops (Tech)</option>
-                    <option value="Semiconductors">Semiconductors (Tech)</option>
-                    <option value="Crude Oil">Crude Oil (Energy)</option>
-                    <option value="Natural Gas">Natural Gas (Energy)</option>
-                    <option value="Uranium">Uranium (Energy)</option>
-                    <option value="Coffee Beans">Coffee Beans (Agri)</option>
-                    <option value="Wheat">Wheat (Agri)</option>
-                    <option value="Electric Vehicles">Electric Vehicles (Auto)</option>
-                    <option value="Steel">Steel (Materials)</option>
-                    <option value="Lithium">Lithium (Materials)</option>
-                  </select>
+        <!-- SECTION: PRODUCTS MANAGEMENT -->
+        <section id="admSection-products" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-secondarybg p-4 rounded-2xl border border-primaryblue/20">
+                <div>
+                    <h2 class="text-base font-bold text-white">Store Inventory & Products</h2>
+                    <p class="text-xs text-secondarytext mt-0.5">Add, edit, or remove marketplace products visible to Jimma customers.</p>
                 </div>
-              </div>
-              <div class="grid-2">
-                <div class="form-group"><label>Units per Tick</label><input id="comp-rate" type="number" value="10" min="1" max="100" required /></div>
-                <div class="form-group"><label>Interval (minutes)</label><input id="comp-interval" type="number" value="20" min="5" required /></div>
-              </div>
-              <button type="submit" class="btn btn-primary btn-full" id="create-company-btn">
-                <i data-lucide="building"></i> Found Company (10,000 💰)
-              </button>
-            </form>
-          </div>
-
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="activity" style="color:var(--cyan)"></i> Production Summary</span></div>
-            <div id="comp-summary">
-              <div class="kpi-sub">No companies yet. Found one to start producing.</div>
+                <button onclick="openProductEditModal()" class="bg-gradient-to-r from-primaryblue to-electricblue text-white font-semibold px-4 py-2 rounded-xl text-xs shadow-lg hover:opacity-95 transition-smooth flex items-center gap-2">
+                    <i class="fa-solid fa-plus"></i> Add New Product
+                </button>
             </div>
-          </div>
-        </div>
 
-        <h3 class="display-font" style="font-size:18px;margin-bottom:12px">All Companies</h3>
-        <div id="companies-list" class="company-grid"></div>
-      </section>
-
-      <!-- SELL PRODUCTS -->
-      <section id="view-sell" class="game-view hidden">
-        <div class="hero-banner" style="background:linear-gradient(120deg,rgba(251,191,36,.2),rgba(244,63,94,.15))">
-          <div>
-            <h2 class="display-font" style="font-size:22px;font-weight:800">💰 Sell Products</h2>
-            <p class="kpi-sub">List your company products on the global market. Set your own price.</p>
-          </div>
-        </div>
-
-        <div class="grid-2" style="margin-bottom:18px">
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="tag" style="color:var(--orange)"></i> List Product for Sale</span></div>
-            <form id="sell-form">
-              <div class="form-group">
-                <label>Select Company</label>
-                <select id="sell-company" required>
-                  <option value="">Choose a company...</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label>Product (auto-filled)</label>
-                <input id="sell-product" readonly style="opacity:.7" />
-              </div>
-              <div class="form-group">
-                <label>Available Stock</label>
-                <input id="sell-stock" readonly style="opacity:.7" />
-              </div>
-              <div class="grid-2">
-                <div class="form-group">
-                  <label>Quantity to Sell</label>
-                  <input id="sell-qty" type="number" min="1" value="10" required />
-                </div>
-                <div class="form-group">
-                  <label>Price per Unit (💰)</label>
-                  <input id="sell-price" type="number" min="1" value="100" required />
-                </div>
-              </div>
-              <div class="form-group">
-                <label>Visibility</label>
-                <select id="sell-visibility">
-                  <option value="public">🌐 Public (everyone can buy)</option>
-                  <option value="private">🔒 Private (only specific nation)</option>
-                </select>
-              </div>
-              <button type="submit" class="btn btn-primary btn-full" id="sell-submit-btn">
-                <i data-lucide="upload-cloud"></i> List on Global Market
-              </button>
-            </form>
-            <div id="sell-preview" class="kpi-sub" style="margin-top:10px;text-align:center;font-weight:700"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="list" style="color:var(--green)"></i> My Active Listings</span></div>
-            <div id="my-listings" style="max-height:500px;overflow-y:auto"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- GLOBAL MARKET -->
-      <section id="view-market" class="game-view hidden">
-        <div class="hero-banner" style="background:linear-gradient(120deg,rgba(74,222,128,.2),rgba(34,211,238,.15))">
-          <div>
-            <h2 class="display-font" style="font-size:22px;font-weight:800">🛍️ Global Market</h2>
-            <p class="kpi-sub">Buy products from other nations. Every purchase adds to your inventory.</p>
-          </div>
-        </div>
-
-        <div class="card" style="margin-bottom:16px">
-          <div class="card-header">
-            <span class="card-title"><i data-lucide="store" style="color:var(--green)"></i> Live Listings</span>
-            <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <input id="market-search" type="search" placeholder="🔍 Search..." style="width:180px" />
-              <select id="market-cat-filter" style="width:155px">
-                <option value="all">All Categories</option>
-                <option value="technology">Technology</option>
-                <option value="energy">Energy</option>
-                <option value="agriculture">Food & Agri</option>
-                <option value="automotive">Automotive</option>
-                <option value="materials">Materials</option>
-              </select>
-              <select id="market-sort" style="width:150px">
-                <option value="newest">Newest First</option>
-                <option value="price-asc">Price: Low → High</option>
-                <option value="price-desc">Price: High → Low</option>
-              </select>
+            <!-- Products Table / Grid -->
+            <div id="adminProductsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="bg-cardbg p-4 rounded-xl border border-primaryblue/15 animate-pulse h-40"></div>
+                <div class="bg-cardbg p-4 rounded-xl border border-primaryblue/15 animate-pulse h-40"></div>
             </div>
-          </div>
-          <div id="market-cards-grid" class="market-grid"></div>
-        </div>
-      </section>
+        </section>
 
-      <!-- DIPLOMACY -->
-      <section id="view-diplomacy" class="game-view hidden">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="send" style="color:var(--cyan)"></i> Send Dispatch</span></div>
-            <form id="diplomacy-form">
-              <div class="form-group"><label>Recipient</label><select id="diplo-target-country" required></select></div>
-              <div class="form-group">
-                <label>Type</label>
-                <select id="diplo-type">
-                  <option value="message">Message</option>
-                  <option value="trade_pact">Trade Pact</option>
-                  <option value="alliance">Alliance</option>
-                  <option value="peace">Peace Offer</option>
-                </select>
-              </div>
-              <div class="form-group"><label>Content</label><textarea id="diplo-content" rows="3" required></textarea></div>
-              <button type="submit" class="btn btn-primary btn-full"><i data-lucide="mail-check"></i> Send</button>
-            </form>
-          </div>
-          <div class="card">
-            <div class="card-header"><span class="card-title"><i data-lucide="inbox" style="color:var(--green)"></i> Inbox</span></div>
-            <div id="diplomacy-feed" style="max-height:430px;overflow-y:auto"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- LEADERBOARD -->
-      <section id="view-leaderboard" class="game-view hidden">
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title"><i data-lucide="trophy" style="color:var(--orange)"></i> Global Rankings</span>
-            <select id="lb-category" style="width:210px">
-              <option value="overall">Overall Power</option>
-              <option value="coins">Treasury</option>
-              <option value="militaryScore">Military</option>
-              <option value="nuclearWarheads">Nukes</option>
-            </select>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Rank</th><th>Nation</th><th>President</th><th>Level</th><th>Score</th></tr></thead>
-              <tbody id="leaderboard-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- NOTIFICATIONS -->
-      <section id="view-notifications" class="game-view hidden">
-        <div class="card">
-          <div class="card-header">
-            <span class="card-title"><i data-lucide="bell-ring" style="color:var(--cyan)"></i> Notifications</span>
-            <button class="btn btn-secondary btn-sm" id="mark-all-read-btn"><i data-lucide="check-check"></i> Mark All Read</button>
-          </div>
-          <div id="notifications-list"></div>
-        </div>
-      </section>
-
-      <!-- PROFILE -->
-      <section id="view-profile" class="game-view hidden">
-        <div class="card" style="max-width:640px">
-          <div class="card-header"><span class="card-title"><i data-lucide="user-check" style="color:var(--cyan)"></i> Presidential Profile</span></div>
-          <div style="display:flex;align-items:center;gap:16px;margin-bottom:18px">
-            <img id="profile-avatar-img" src="https://api.dicebear.com/7.x/shapes/svg?seed=AV" alt="Portrait" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:2px solid var(--cyan)" />
-            <div>
-              <div class="kpi-sub">Display Name</div>
-              <div id="prof-name-display" class="display-font" style="font-size:18px;font-weight:800">President</div>
+        <!-- SECTION: SELLING SUBMISSIONS REVIEW -->
+        <section id="admSection-submissions" class="space-y-4 hidden">
+            <div class="bg-secondarybg p-4 rounded-2xl border border-primaryblue/20">
+                <h2 class="text-base font-bold text-white">Customer Selling Submissions</h2>
+                <p class="text-xs text-secondarytext mt-0.5">Review items submitted by Jimma sellers. Approve to list them directly on Tijara Store.</p>
             </div>
-          </div>
-          <form id="profile-form">
-            <div class="form-group"><label>Display Name</label><input id="prof-display-name" required /></div>
-            <div class="form-group"><label>Bio</label><textarea id="prof-bio" rows="3"></textarea></div>
-            <button type="submit" class="btn btn-primary"><i data-lucide="save"></i> Save Profile</button>
-          </form>
-        </div>
-      </section>
+
+            <div id="adminSubmissionsContainer" class="space-y-3">
+                <div class="text-center py-10 text-secondarytext text-xs">Loading selling submissions...</div>
+            </div>
+        </section>
+
+        <!-- SECTION: ORDERS & PAYMENT VERIFICATION -->
+        <section id="admSection-orders" class="space-y-4 hidden">
+            <div class="bg-secondarybg p-4 rounded-2xl border border-primaryblue/20">
+                <h2 class="text-base font-bold text-white">Customer Orders & Payment Verification</h2>
+                <p class="text-xs text-secondarytext mt-0.5">Verify Telebirr/CBE payment screenshots, update delivery statuses, and mark orders as delivered.</p>
+            </div>
+
+            <div id="adminOrdersContainer" class="space-y-3">
+                <div class="text-center py-10 text-secondarytext text-xs">Loading customer orders...</div>
+            </div>
+        </section>
 
     </main>
-  </div>
-</div>
 
-<!-- BATTLE MODAL -->
-<div id="battle-modal" class="modal-overlay hidden">
-  <div class="modal-content">
-    <button class="modal-close" id="battle-modal-close"><i data-lucide="x"></i></button>
-    <div id="battle-modal-body"></div>
-  </div>
-</div>
+    <!-- MODALS -->
 
-<!-- NUKE MODAL -->
-<div id="nuke-modal" class="modal-overlay hidden">
-  <div class="modal-content" style="border-color:rgba(251,191,36,.5)">
-    <button class="modal-close" id="nuke-modal-close"><i data-lucide="x"></i></button>
-    <h2 class="display-font" style="font-size:24px;color:#FBBF24;text-align:center">☢️ NUCLEAR LAUNCH</h2>
-    <p class="kpi-sub" style="text-align:center;margin:8px 0 16px">This will cause catastrophic damage.</p>
-    <div id="nuke-stage" style="height:200px;margin:20px 0;border-radius:14px;background:radial-gradient(circle at 50% 100%,#1a0a0a 0%,#050810 100%);position:relative;overflow:hidden;border:1px solid rgba(251,191,36,.3)">
-      <div id="nuke-missile" style="position:absolute;bottom:20px;left:50%;width:8px;height:40px;background:linear-gradient(180deg,#FBBF24,#F43F5E);border-radius:2px;transform:translateX(-50%) rotate(45deg);box-shadow:0 0 15px #FBBF24"></div>
-      <div id="nuke-cloud" style="position:absolute;bottom:40%;left:50%;transform:translateX(-50%);width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,#FBBF24 0%,#F43F5E 40%,transparent 70%);display:none"></div>
+    <!-- Admin Add/Edit Product Modal -->
+    <div id="productEditModal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-lg w-full p-6 relative shadow-2xl space-y-4">
+            <button onclick="closeProductEditModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 id="productModalTitle" class="text-base font-bold text-white flex items-center gap-2">
+                <i class="fa-solid fa-box-open text-cyanaccent text-sm"></i> Add New Product
+            </h3>
+            <form id="productEditForm" onsubmit="saveProductData(event)" class="space-y-3">
+                <input type="hidden" id="editProductId">
+                <div>
+                    <label class="block text-[11px] text-secondarytext mb-1">Product Title</label>
+                    <input type="text" id="editTitle" required placeholder="e.g. Dell Core i5 Laptop" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] text-secondarytext mb-1">Category</label>
+                        <select id="editCategory" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+                            <option value="Phones">Phones</option>
+                            <option value="Computers">Computers</option>
+                            <option value="Electronics">Electronics</option>
+                            <option value="Clothes">Clothes</option>
+                            <option value="Accessories">Accessories</option>
+                            <option value="Home & Living">Home & Living</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-secondarytext mb-1">Status</label>
+                        <select id="editStatus" required class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+                            <option value="active">Active (Visible)</option>
+                            <option value="inactive">Inactive (Hidden)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-3 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] text-secondarytext mb-1">Current Price (ETB)</label>
+                        <input type="number" id="editPrice" required placeholder="18500" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-secondarytext mb-1">Old Price (ETB)</label>
+                        <input type="number" id="editOldPrice" placeholder="22000" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] text-secondarytext mb-1">Discount %</label>
+                        <input type="number" id="editDiscount" placeholder="15" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-[11px] text-secondarytext mb-1">Product Description</label>
+                    <textarea id="editDescription" rows="2" required placeholder="Detailed specs, condition..." class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white"></textarea>
+                </div>
+                <div>
+                    <label class="block text-[11px] text-secondarytext mb-1">Image URL (Supabase / Unsplash)</label>
+                    <input type="url" id="editImage" required placeholder="https://..." class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3 py-2 text-xs text-white">
+                </div>
+                <button type="submit" class="w-full bg-gradient-to-r from-primaryblue to-cyanaccent text-darkbg font-bold py-2.5 rounded-xl text-xs shadow-lg hover:opacity-95 transition-smooth">
+                    Save Product
+                </button>
+            </form>
+        </div>
     </div>
-    <div id="nuke-result"></div>
-  </div>
-</div>
 
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, updatePassword, signOut, onAuthStateChanged }
-  from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-import {
-  getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection,
-  onSnapshot, query, where, orderBy, limit, serverTimestamp, increment, writeBatch
-} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-// ============ CONFIG ============
-const firebaseConfig = {
-  apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
-  authDomain: "my-tiktok-cbd6f.firebaseapp.com",
-  databaseURL: "https://my-tiktok-cbd6f-default-rtdb.firebaseio.com",
-  projectId: "my-tiktok-cbd6f",
-  storageBucket: "my-tiktok-cbd6f.firebasestorage.app",
-  messagingSenderId: "964441294320",
-  appId: "1:964441294320:web:4c8da74a0cee8ed2644935"
-};
-
-const WORLD_COUNTRIES = [
-  { iso:"USA", num:"840", name:"United States", flag:"🇺🇸" },
-  { iso:"RUS", num:"643", name:"Russia", flag:"🇷🇺" },
-  { iso:"CHN", num:"156", name:"China", flag:"🇨🇳" },
-  { iso:"DEU", num:"276", name:"Germany", flag:"🇩🇪" },
-  { iso:"JPN", num:"392", name:"Japan", flag:"🇯🇵" },
-  { iso:"GBR", num:"826", name:"United Kingdom", flag:"🇬🇧" },
-  { iso:"FRA", num:"250", name:"France", flag:"🇫🇷" },
-  { iso:"IND", num:"356", name:"India", flag:"🇮🇳" },
-  { iso:"SAU", num:"682", name:"Saudi Arabia", flag:"🇸🇦" },
-  { iso:"ETH", num:"231", name:"Ethiopia", flag:"🇪🇹" },
-  { iso:"BRA", num:"076", name:"Brazil", flag:"🇧🇷" },
-  { iso:"COL", num:"170", name:"Colombia", flag:"🇨🇴" },
-  { iso:"EGY", num:"818", name:"Egypt", flag:"🇪🇬" },
-  { iso:"ZAF", num:"710", name:"South Africa", flag:"🇿🇦" },
-  { iso:"TUR", num:"792", name:"Turkey", flag:"🇹🇷" },
-  { iso:"KOR", num:"410", name:"South Korea", flag:"🇰🇷" },
-  { iso:"AUS", num:"036", name:"Australia", flag:"🇦🇺" },
-  { iso:"CAN", num:"124", name:"Canada", flag:"🇨🇦" },
-  { iso:"MEX", num:"484", name:"Mexico", flag:"🇲🇽" },
-  { iso:"ITA", num:"380", name:"Italy", flag:"🇮🇹" },
-  { iso:"ISR", num:"376", name:"Israel", flag:"🇮🇱" },
-  { iso:"IRN", num:"364", name:"Iran", flag:"🇮🇷" },
-  { iso:"PAK", num:"586", name:"Pakistan", flag:"🇵🇰" },
-  { iso:"NGA", num:"566", name:"Nigeria", flag:"🇳🇬" },
-  { iso:"KEN", num:"404", name:"Kenya", flag:"🇰🇪" },
-  { iso:"ARE", num:"784", name:"UAE", flag:"🇦🇪" },
-  { iso:"ESP", num:"724", name:"Spain", flag:"🇪🇸" },
-  { iso:"IDN", num:"360", name:"Indonesia", flag:"🇮🇩" },
-  { iso:"ARG", num:"032", name:"Argentina", flag:"🇦🇷" },
-  { iso:"UKR", num:"804", name:"Ukraine", flag:"🇺🇦" }
-];
-const NUM_TO_ISO3 = Object.fromEntries(WORLD_COUNTRIES.map(c => [c.num, c.iso]));
-const CATALOG_BY_ISO = Object.fromEntries(WORLD_COUNTRIES.map(c => [c.iso, c]));
-
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-
-// ============ STATE ============
-const state = {
-  user: null,
-  profile: null,
-  countries: {},
-  companies: [],
-  marketOffers: [],
-  inventory: {},
-  myCompanies: [],
-  unreadNotifIds: [],
-  selectedIso: null,
-  activeDrawerTab: 'overview',
-  unsubscribers: []
-};
-
-const $ = id => document.getElementById(id);
-const esc = s => String(s||'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-
-// ============ HELPERS ============
-function getProductCategory(product){
-  const p = product.toLowerCase();
-  if (p.match(/phone|laptop|semi|tech|computer/)) return 'technology';
-  if (p.match(/oil|gas|energy|uranium|fuel/)) return 'energy';
-  if (p.match(/coffee|wheat|grain|food/)) return 'agriculture';
-  if (p.match(/car|vehicle|ev/)) return 'automotive';
-  return 'materials';
-}
-function getProductVisual(product){
-  const cat = getProductCategory(product);
-  const icons = {technology:'smartphone', energy:'flame', agriculture:'wheat', automotive:'car-front', materials:'anvil'};
-  const classes = {technology:'cat-technology', energy:'cat-energy', agriculture:'cat-agriculture', automotive:'cat-automotive', materials:'cat-materials'};
-  return {icon: icons[cat], cls: classes[cat], category: cat};
-}
-
-function toast(msg, type='info'){
-  const el = document.createElement('div');
-  el.className = `toast ${type}`;
-  const icon = type === 'error' ? 'alert-circle' : type === 'success' ? 'check-circle' : 'sparkles';
-  el.innerHTML = `<i data-lucide="${icon}"></i><span>${esc(msg)}</span>`;
-  $('toast-container').appendChild(el);
-  lucide.createIcons({root:el});
-  setTimeout(() => el.remove(), 4000);
-}
-
-function confetti(count=40){
-  const colors = ['#22D3EE','#6366F1','#A78BFA','#F472B6','#FBBF24','#4ADE80'];
-  for (let i=0;i<count;i++){
-    const c = document.createElement('div');
-    c.className = 'confetti';
-    c.style.left = Math.random()*100 + 'vw';
-    c.style.background = colors[Math.floor(Math.random()*colors.length)];
-    c.style.animationDuration = (1.5 + Math.random()*2) + 's';
-    c.style.animationDelay = Math.random()*0.3 + 's';
-    document.body.appendChild(c);
-    setTimeout(() => c.remove(), 3500);
-  }
-}
-
-function coinFly(fromEl, count=8){
-  if (!fromEl) return;
-  const rect = fromEl.getBoundingClientRect();
-  const target = $('top-coins').getBoundingClientRect();
-  for (let i=0;i<count;i++){
-    const p = document.createElement('div');
-    p.className = 'coin-particle';
-    p.style.left = rect.left + rect.width/2 + 'px';
-    p.style.top = rect.top + rect.height/2 + 'px';
-    const tx = target.left - rect.left + (Math.random()-0.5)*40;
-    const ty = target.top - rect.top + (Math.random()-0.5)*40;
-    p.style.setProperty('--tx', tx + 'px');
-    p.style.setProperty('--ty', ty + 'px');
-    p.style.animation = `coinFly ${0.8 + Math.random()*0.4}s ease-out forwards`;
-    document.body.appendChild(p);
-    setTimeout(() => p.remove(), 1400);
-  }
-}
-
-// ============ NAVIGATION ============
-function switchView(view){
-  document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
-  document.querySelectorAll('.game-view').forEach(v => v.classList.add('hidden'));
-  const target = $(`view-${view}`);
-  if (target) target.classList.remove('hidden');
-  $('mobile-more-sheet').classList.add('hidden');
-}
-$('main-nav').addEventListener('click', e => {
-  const btn = e.target.closest('.nav-item[data-view]');
-  if (btn) switchView(btn.dataset.view);
-});
-$('mobile-more-sheet').addEventListener('click', e => {
-  const btn = e.target.closest('[data-mobile-view]');
-  if (btn) switchView(btn.dataset.mobileView);
-});
-$('mobile-more-btn').onclick = () => $('mobile-more-sheet').classList.toggle('hidden');
-$('quick-market-btn').onclick = () => switchView('market');
-$('quick-war-btn').onclick = () => switchView('war');
-$('focus-my-country-btn').onclick = () => {
-  const iso = state.profile?.countryIso;
-  if (iso) openCountryDrawer(iso);
-  else toast('No country assigned yet.', 'error');
-};
-
-window.addEventListener('offline', () => $('offline-banner').classList.remove('hidden'));
-window.addEventListener('online', () => $('offline-banner').classList.add('hidden'));
-
-// ============ AUTH ============
-function usernameToEmail(u){
-  return `${u.trim().toLowerCase().replace(/[^a-z0-9._-]/g,'')}@avgame.internal`;
-}
-
-$('login-form').addEventListener('submit', async e => {
-  e.preventDefault();
-  $('login-error').textContent = '';
-  const btn = $('login-btn');
-  btn.disabled = true;
-  btn.innerHTML = '<i data-lucide="loader-2" style="animation:spin 1s linear infinite"></i> Authenticating...';
-  lucide.createIcons();
-  try {
-    await signInWithEmailAndPassword(auth, usernameToEmail($('login-username').value), $('login-password').value);
-  } catch (err) {
-    let msg = 'Invalid username or password.';
-    if (err.code === 'auth/user-not-found') msg = 'No account with that username.';
-    else if (err.code === 'auth/wrong-password') msg = 'Wrong password.';
-    else if (err.code === 'auth/invalid-credential') msg = 'Wrong username or password.';
-    else if (err.code === 'auth/too-many-requests') msg = 'Too many attempts. Wait a minute.';
-    else if (err.code === 'auth/invalid-email') msg = 'Username has invalid characters.';
-    $('login-error').textContent = msg;
-    btn.disabled = false;
-    btn.innerHTML = '<i data-lucide="shield-check"></i> Enter World Simulation';
-    lucide.createIcons();
-  }
-});
-
-$('change-password-form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const p1 = $('new-password').value, p2 = $('confirm-password').value;
-  if (p1 !== p2) { $('pw-error').textContent = 'Passwords do not match.'; return; }
-  try {
-    await updatePassword(auth.currentUser, p1);
-    await updateDoc(doc(db,'users',auth.currentUser.uid), { mustChangePassword: false, updatedAt: serverTimestamp() });
-    toast('Password activated!', 'success');
-    bootGame(auth.currentUser);
-  } catch (err) {
-    $('pw-error').textContent = err.message;
-  }
-});
-
-$('logout-btn').onclick = async () => {
-  state.unsubscribers.forEach(u => u());
-  state.unsubscribers = [];
-  await signOut(auth);
-};
-
-onAuthStateChanged(auth, async user => {
-  lucide.createIcons();
-  if (!user){
-    $('auth-screen').classList.remove('hidden');
-    $('login-box').classList.remove('hidden');
-    $('force-password-box').classList.add('hidden');
-    $('app-shell').classList.add('hidden');
-    return;
-  }
-  state.user = user;
-  try {
-    const userSnap = await getDoc(doc(db,'users',user.uid));
-    if (!userSnap.exists()){
-      toast('User profile missing. Contact admin.', 'error');
-      await signOut(auth);
-      return;
-    }
-    state.profile = userSnap.data();
-    if (state.profile.suspended){
-      toast('Account suspended.', 'error');
-      await signOut(auth);
-      return;
-    }
-    if (state.profile.mustChangePassword){
-      $('auth-screen').classList.remove('hidden');
-      $('login-box').classList.add('hidden');
-      $('force-password-box').classList.remove('hidden');
-      lucide.createIcons();
-      return;
-    }
-    bootGame(user);
-  } catch (err) {
-    console.error('Boot error:', err);
-    toast('Error loading profile: ' + err.message, 'error');
-  }
-});
-
-async function bootGame(user){
-  $('auth-screen').classList.add('hidden');
-  $('app-shell').classList.remove('hidden');
-
-  const name = state.profile.displayName || state.profile.username || 'President';
-  $('sidebar-user-name').textContent = name;
-  $('sidebar-user-role').textContent = state.profile.role === 'admin' ? 'Administrator' : 'President';
-  $('welcome-headline').textContent = `Welcome back, President ${name}`;
-  $('prof-display-name').value = name;
-  $('prof-name-display').textContent = name;
-  $('prof-bio').value = state.profile.bio || '';
-
-  lucide.createIcons();
-  await initWorldMap();
-  attachListeners();
-}
-
-// ============ WORLD MAP ============
-let mapSvg, mapG, zoomBehavior;
-async function initWorldMap(){
-  if (mapSvg) return;
-  const container = document.querySelector('.map-wrapper');
-  const width = container.clientWidth || 960;
-  const height = container.clientHeight || 560;
-  mapSvg = d3.select('#world-map-svg').attr('viewBox', `0 0 ${width} ${height}`);
-  mapG = mapSvg.append('g');
-  zoomBehavior = d3.zoom().scaleExtent([1,8]).on('zoom', e => mapG.attr('transform', e.transform));
-  mapSvg.call(zoomBehavior);
-  $('zoom-in').onclick = () => mapSvg.transition().call(zoomBehavior.scaleBy, 1.5);
-  $('zoom-out').onclick = () => mapSvg.transition().call(zoomBehavior.scaleBy, 0.67);
-  $('zoom-reset').onclick = () => mapSvg.transition().call(zoomBehavior.transform, d3.zoomIdentity);
-
-  try {
-    const worldData = await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r => r.json());
-    $('map-loading').classList.add('hidden');
-    const countriesGeo = topojson.feature(worldData, worldData.objects.countries).features;
-    const projection = d3.geoNaturalEarth1().fitSize([width, height], {type:'FeatureCollection', features:countriesGeo});
-    const pathGen = d3.geoPath().projection(projection);
-    const tooltip = $('map-tooltip');
-
-    mapG.selectAll('path').data(countriesGeo).enter().append('path')
-      .attr('d', pathGen)
-      .attr('class', 'country-path')
-      .attr('data-iso', d => NUM_TO_ISO3[String(d.id).padStart(3,'0')] || d.properties.name)
-      .attr('data-name', d => d.properties.name)
-      .on('mousemove', (event, d) => {
-        const iso = NUM_TO_ISO3[String(d.id).padStart(3,'0')] || '';
-        const c = state.countries[iso];
-        const cat = CATALOG_BY_ISO[iso];
-        tooltip.classList.remove('hidden');
-        tooltip.style.left = `${event.offsetX}px`;
-        tooltip.style.top = `${event.offsetY}px`;
-        const nukeTag = (c?.nuclearWarheads||0) > 0 ? ` • ☢️ ${c.nuclearWarheads}` : '';
-        tooltip.textContent = `${c?.flag || cat?.flag || '🏳️'} ${c?.name || cat?.name || d.properties.name}${c?.presidentName ? ` • ${c.presidentName}` : ''}${nukeTag}`;
-      })
-      .on('mouseleave', () => tooltip.classList.add('hidden'))
-      .on('click', (_, d) => {
-        const iso = NUM_TO_ISO3[String(d.id).padStart(3,'0')] || String(d.id);
-        openCountryDrawer(iso);
-      });
-    refreshMapVisuals();
-  } catch (err) {
-    console.error('Map load failed:', err);
-    $('map-loading').innerHTML = '<span class="brand-badge" style="color:var(--danger)">Failed to load map.</span>';
-  }
-}
-
-function refreshMapVisuals(){
-  if (!mapG) return;
-  const myIso = state.profile?.countryIso;
-  const term = $('map-search-input').value.trim().toLowerCase();
-  const filter = $('map-filter-select').value;
-  mapG.selectAll('.country-path').each(function(){
-    const el = d3.select(this);
-    const iso = el.attr('data-iso');
-    const name = (el.attr('data-name')||'').toLowerCase();
-    const c = state.countries[iso];
-    el.classed('owned-self', iso === myIso)
-      .classed('owned-player', Boolean(c?.presidentUid && iso !== myIso))
-      .classed('selected-country', iso === state.selectedIso)
-      .classed('at-war', Boolean(c?.atWar));
-    let match = true;
-    if (term && !iso.toLowerCase().includes(term) && !name.includes(term)) match = false;
-    if (filter === 'players' && !c?.presidentUid) match = false;
-    if (filter === 'nuclear' && (c?.nuclearWarheads||0) <= 0) match = false;
-    if (filter === 'unclaimed' && (c?.presidentUid || !c?.purchasable)) match = false;
-    if (filter === 'war' && !c?.atWar) match = false;
-    el.classed('dimmed', !match);
-  });
-}
-$('map-search-input').addEventListener('input', refreshMapVisuals);
-$('map-filter-select').addEventListener('change', refreshMapVisuals);
-
-function openCountryDrawer(iso){
-  state.selectedIso = iso;
-  const cat = CATALOG_BY_ISO[iso];
-  const c = state.countries[iso] || {iso, name: cat?.name || iso, flag: cat?.flag || '🏳️'};
-  $('drawer-flag').textContent = c.flag || cat?.flag || '🏳️';
-  $('drawer-name').textContent = `${c.name || cat?.name || iso} (${iso})`;
-  $('drawer-president').textContent = c.presidentName ? `President ${c.presidentName}` : 'Unclaimed Territory';
-  $('country-drawer').classList.remove('hidden','minimized');
-  refreshMapVisuals();
-  renderDrawerTab();
-}
-$('close-drawer').onclick = () => {
-  state.selectedIso = null;
-  $('country-drawer').classList.add('hidden');
-  refreshMapVisuals();
-};
-$('minimize-drawer').onclick = () => $('country-drawer').classList.toggle('minimized');
-$('drawer-tabs').addEventListener('click', e => {
-  const tab = e.target.closest('.drawer-tab');
-  if (!tab) return;
-  document.querySelectorAll('.drawer-tab').forEach(t => t.classList.remove('active'));
-  tab.classList.add('active');
-  state.activeDrawerTab = tab.dataset.dtab;
-  renderDrawerTab();
-});
-
-function renderDrawerTab(){
-  const iso = state.selectedIso;
-  const cat = CATALOG_BY_ISO[iso];
-  const c = state.countries[iso] || {iso, name: cat?.name || iso};
-  const body = $('drawer-body');
-  const isMine = iso === state.profile?.countryIso;
-  const t = state.activeDrawerTab;
-
-  if (t === 'overview'){
-    body.innerHTML = `
-      <div class="grid-2" style="gap:8px;margin-bottom:12px">
-        <div class="card" style="padding:10px"><div class="kpi-sub">Level</div><div class="mono" style="font-weight:800">Lvl ${c.level||1}</div></div>
-        <div class="card" style="padding:10px"><div class="kpi-sub">Stability</div><div class="mono" style="font-weight:800;color:var(--green)">${c.stability??100}%</div></div>
-        <div class="card" style="padding:10px"><div class="kpi-sub">Treasury</div><div class="mono" style="font-weight:800">${isMine?(c.coins||0).toLocaleString():'Classified'}</div></div>
-        <div class="card" style="padding:10px"><div class="kpi-sub">Nuclear</div><div class="mono" style="font-weight:800;color:var(--orange)">${c.nuclearWarheads||0}</div></div>
-      </div>
-      <div class="kpi-sub" style="margin-bottom:10px">Doctrine: <strong>${esc(c.nuclearStatus||'Non-Nuclear')}</strong></div>
-      ${!isMine && c.presidentUid ? `<button class="btn btn-war btn-full" onclick="document.querySelector('[data-view=war]').click()"><i data-lucide="swords"></i> Attack in War Room</button>` : ''}
-    `;
-  } else if (t === 'military'){
-    body.innerHTML = `
-      <div class="card" style="padding:12px">
-        <div class="stat-line"><span>Military Score</span><strong class="mono">${c.militaryScore||10}</strong></div>
-        <div class="stat-line"><span>Nuclear Warheads</span><strong class="mono" style="color:var(--orange)">${c.nuclearWarheads||0}</strong></div>
-        <div class="stat-line"><span>Program</span><strong>${esc(c.nuclearStatus||'Non-Nuclear')}</strong></div>
-        <div class="stat-line"><span>Status</span><strong style="color:${c.atWar?'var(--danger)':'var(--green)'}">${c.atWar?'AT WAR':'PEACEFUL'}</strong></div>
-      </div>
-    `;
-  }
-  lucide.createIcons({root:body});
-}
-
-// ============ REAL-TIME LISTENERS ============
-function attachListeners(){
-  const myIso = state.profile?.countryIso;
-  if (!myIso) {
-    toast('No country assigned. Contact admin.', 'error');
-    return;
-  }
-
-  // 1. Countries
-  state.unsubscribers.push(onSnapshot(collection(db,'countries'), snap => {
-    snap.forEach(d => {
-      const cat = CATALOG_BY_ISO[d.id];
-      state.countries[d.id] = {iso:d.id, name: cat?.name||d.id, flag: cat?.flag||'🏳️', ...d.data()};
-    });
-    // Populate dropdowns
-    const diploSel = $('diplo-target-country');
-    const warSel = $('war-target-select');
-    const nukeSel = $('nuke-target-select');
-    if (diploSel) diploSel.innerHTML = '';
-    if (warSel) warSel.innerHTML = '';
-    if (nukeSel) nukeSel.innerHTML = '';
-    Object.values(state.countries).forEach(c => {
-      if (c.iso === myIso) return;
-      const opt = `<option value="${c.iso}">${c.flag} ${esc(c.name)}</option>`;
-      if (diploSel) diploSel.insertAdjacentHTML('beforeend', opt);
-      if (warSel) warSel.insertAdjacentHTML('beforeend', opt);
-      if (nukeSel) nukeSel.insertAdjacentHTML('beforeend', opt);
-    });
-
-    // Update header stats
-    const me = state.countries[myIso];
-    if (me){
-      $('top-country-flag').textContent = me.flag || '🏳️';
-      $('top-country-name').textContent = me.name || myIso;
-      $('top-role-label').textContent = `President ${state.profile.displayName||state.profile.username} • ${myIso}`;
-      $('top-coins').textContent = (me.coins||0).toLocaleString();
-      $('top-level').textContent = me.level||1;
-      $('top-stability').textContent = `${me.stability??100}%`;
-      $('top-military').textContent = me.militaryScore||10;
-      $('top-nukes').textContent = me.nuclearWarheads||0;
-      const nukeStatus = me.nuclearStatus || ((me.nuclearWarheads||0)>0 ? 'Nuclear Power' : 'Non-Nuclear');
-      $('hero-nuclear-status').textContent = `☢️ ${nukeStatus} (${me.nuclearWarheads||0})`;
-      const nextXp = (me.level||1)*500;
-      const curXp = me.xp||0;
-      $('hero-lvl-label').textContent = `Level ${me.level||1}`;
-      $('hero-xp-label').textContent = `${curXp} / ${nextXp} XP`;
-      $('hero-xp-fill').style.width = `${Math.min(100, Math.round((curXp % 500)/5))}%`;
-      $('mc-coins').textContent = (me.coins||0).toLocaleString();
-      $('mc-gdp').textContent = (me.gdp||1000).toLocaleString();
-      $('mc-nukes').textContent = `${me.nuclearWarheads||0}`;
-      $('mc-nuke-doctrine').textContent = `Doctrine: ${nukeStatus}`;
-      $('mc-xp').textContent = `Lvl ${me.level||1} • Tier ${me.techLevel||1}`;
-      $('war-my-power').textContent = (me.militaryScore||10) + (me.nuclearWarheads||0)*5;
-      $('war-my-nukes').textContent = me.nuclearWarheads||0;
-    }
-
-    renderLeaderboard();
-    renderEnemyGrid();
-    refreshMapVisuals();
-    if (state.selectedIso) renderDrawerTab();
-  }));
-
-  // 2. Companies (all + mine)
-  state.unsubscribers.push(onSnapshot(collection(db,'companies'), snap => {
-    state.companies = snap.docs.map(d => ({id:d.id, ...d.data()}));
-    state.myCompanies = state.companies.filter(c => c.countryIso === myIso);
-    renderCompaniesPage();
-    renderCompaniesSummaryCard();
-    renderSellCompanyDropdown();
-  }));
-
-  // 3. Inventory
-  state.unsubscribers.push(onSnapshot(collection(db,'countries',myIso,'inventory'), snap => {
-    state.inventory = {};
-    snap.forEach(d => state.inventory[d.id] = {id:d.id, ...d.data()});
-    renderInventoryTable();
-    renderSellStock();
-  }));
-
-  // 4. Market Offers
-  state.unsubscribers.push(onSnapshot(query(collection(db,'tradeOffers'), where('status','==','open')), snap => {
-    state.marketOffers = snap.docs.map(d => ({id:d.id, ...d.data()}));
-    renderMarketCards();
-    renderMyListings();
-    renderHomeDeals();
-  }));
-
-  // 5. News
-  state.unsubscribers.push(onSnapshot(query(collection(db,'announcements'), orderBy('createdAt','desc'), limit(20)), snap => {
-    const el = $('home-news-list');
-    el.innerHTML = snap.empty ? '<div class="kpi-sub">No dispatches yet.</div>' : '';
-    snap.forEach(d => {
-      const n = d.data();
-      el.insertAdjacentHTML('beforeend', `<div style="padding:8px 0;border-bottom:1px solid var(--border);font-size:12px"><span style="color:var(--cyan);font-weight:700">[${esc(n.type||'WORLD')}]</span> ${esc(n.message)}</div>`);
-    });
-  }));
-
-  // 6. Missions
-  state.unsubscribers.push(onSnapshot(collection(db,'countries',myIso,'missions'), snap => {
-    const grid = $('missions-grid');
-    if (!grid) return;
-    grid.innerHTML = snap.empty ? '<div class="kpi-sub">No missions yet.</div>' : '';
-    snap.forEach(d => {
-      const m = d.data();
-      const pct = Math.min(100, Math.round(((m.progress||0)/(m.target||1))*100));
-      grid.insertAdjacentHTML('beforeend', `<div class="card"><div class="card-header"><span class="card-title">🎯 ${esc(m.title)}</span><span class="badge green">+${m.rewardXp||100} XP</span></div><p class="kpi-sub" style="margin-bottom:10px">${esc(m.description||'')}</p><div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div></div>`);
-    });
-  }));
-
-  // 7. Notifications
-  state.unsubscribers.push(onSnapshot(collection(db,'countries',myIso,'notifications'), snap => {
-    const list = $('notifications-list');
-    list.innerHTML = snap.empty ? '<div class="kpi-sub">No notifications.</div>' : '';
-    state.unreadNotifIds = [];
-    snap.forEach(d => {
-      const n = d.data();
-      if (!n.read) state.unreadNotifIds.push(d.id);
-      list.insertAdjacentHTML('beforeend', `<div style="padding:12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;opacity:${n.read?0.6:1}"><div><strong>${esc(n.title||'Update')}</strong><div class="kpi-sub">${esc(n.body||'')}</div></div>${!n.read?'<span class="badge">NEW</span>':''}</div>`);
-    });
-    $('nav-notif-badge').textContent = state.unreadNotifIds.length;
-    $('nav-notif-badge').classList.toggle('hidden', state.unreadNotifIds.length === 0);
-  }));
-
-  // 8. Diplomacy
-  state.unsubscribers.push(onSnapshot(query(collection(db,'messages'), where('toIso','==',myIso)), snap => {
-    const feed = $('diplomacy-feed');
-    feed.innerHTML = snap.empty ? '<div class="kpi-sub">No dispatches.</div>' : '';
-    snap.forEach(d => {
-      const m = d.data();
-      const flag = state.countries[m.fromIso]?.flag || CATALOG_BY_ISO[m.fromIso]?.flag || '🏳️';
-      feed.insertAdjacentHTML('beforeend', `<div class="product-card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:12px"><strong>${flag} ${esc(m.fromIso)}</strong><span class="badge">${esc(m.type)}</span></div><p style="font-size:13px;margin-top:6px">${esc(m.content)}</p></div>`);
-    });
-  }));
-
-  // 9. Conflicts
-  state.unsubscribers.push(onSnapshot(collection(db,'conflicts'), snap => {
-    const list = $('war-active-list');
-    list.innerHTML = snap.empty ? '<div class="kpi-sub">No active conflicts.</div>' : '';
-    let warCount = 0;
-    snap.forEach(d => {
-      const w = d.data();
-      if (w.status !== 'active') return;
-      warCount++;
-      const a = state.countries[w.attackerIso] || {name:w.attackerIso, flag:'🏳️', militaryScore:10, nuclearWarheads:0};
-      const def = state.countries[w.defenderIso] || {name:w.defenderIso, flag:'🏳️', militaryScore:10, nuclearWarheads:0};
-      const atkScore = (a.militaryScore||10) + (a.nuclearWarheads||0)*5;
-      const defScore = (def.militaryScore||10) + (def.nuclearWarheads||0)*5;
-      const atkPct = Math.round((atkScore/(atkScore+defScore))*100);
-      list.insertAdjacentHTML('beforeend', `<div class="card" style="margin-bottom:12px;border-color:rgba(244,63,94,.3)"><div style="display:flex;justify-content:space-between;align-items:center"><strong>${a.flag} ${esc(w.attackerIso)} vs ${def.flag} ${esc(w.defenderIso)}</strong><span class="badge red">${esc((w.status||'').toUpperCase())}</span></div><div class="kpi-sub" style="margin-top:6px">${esc(w.reason||'')} • Power: ${atkScore} vs ${defScore}</div><div class="threat-meter"><div class="threat-fill" style="width:${atkPct}%"></div></div></div>`);
-    });
-    $('nav-war-badge').classList.toggle('hidden', warCount === 0);
-  }));
-}
-
-// ============ COMPANIES PAGE ============
-function renderCompaniesPage(){
-  const grid = $('companies-list');
-  const myIso = state.profile?.countryIso;
-  const mine = state.myCompanies;
-  if (!mine.length){
-    grid.innerHTML = '<div class="empty-state"><i data-lucide="factory"></i><div>No companies yet. Found one above!</div></div>';
-    lucide.createIcons({root:grid});
-    return;
-  }
-  grid.innerHTML = '';
-  mine.forEach(comp => {
-    const vis = getProductVisual(comp.product);
-    const totalProduced = comp.totalProduced || 0;
-    const revenue = comp.totalRevenue || 0;
-    const lastTick = comp.lastTick?.toDate?.()?.toLocaleString?.() || 'Never';
-    grid.insertAdjacentHTML('beforeend', `
-      <div class="company-card">
-        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
-          <div class="company-icon ${vis.cls}"><i data-lucide="${vis.icon}"></i></div>
-          <div style="flex:1;min-width:0">
-            <div style="font-weight:800;font-size:15px">${esc(comp.name)}</div>
-            <div class="kpi-sub">${esc(comp.product)}</div>
-          </div>
-          <span class="badge green">${esc(comp.status || 'ACTIVE')}</span>
+    <!-- Payment Screenshot Modal -->
+    <div id="screenshotModal" class="fixed inset-0 z-50 bg-black/9org backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-md w-full p-5 relative shadow-2xl space-y-3 text-center">
+            <button onclick="closeScreenshotModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-sm font-bold text-white">Payment Proof Screenshot</h3>
+            <div id="screenshotContainer" class="w-full h-80 rounded-xl overflow-hidden bg-secondarybg flex items-center justify-center">
+                <img id="screenshotImage" src="" alt="Payment Proof" class="w-full h-full object-contain">
+            </div>
         </div>
-        <div class="stat-line"><span>📦 Units/Tick</span><strong class="mono">${comp.outputRate || 0}</strong></div>
-        <div class="stat-line"><span>⏱️ Interval</span><strong class="mono">${comp.intervalMinutes || 0} min</strong></div>
-        <div class="stat-line"><span>🏭 Total Produced</span><strong class="mono">${totalProduced.toLocaleString()}</strong></div>
-        <div class="stat-line"><span>💰 Revenue</span><strong class="mono" style="color:var(--green)">${revenue.toLocaleString()}</strong></div>
-        <div class="kpi-sub" style="margin-top:8px;font-size:10px">Last tick: ${esc(lastTick)}</div>
-        <button class="btn btn-secondary btn-sm btn-full" style="margin-top:10px" data-remove-comp="${comp.id}">
-          🗑️ Sell Company
-        </button>
-      </div>
-    `);
-  });
-  lucide.createIcons({root:grid});
+    </div>
 
-  grid.querySelectorAll('[data-remove-comp]').forEach(btn => {
-    btn.onclick = async () => {
-      if (!confirm('Sell this company? You receive 5,000 coins.')) return;
-      try {
-        const myIso = state.profile.countryIso;
-        await deleteDoc(doc(db,'companies',btn.dataset.removeComp));
-        await updateDoc(doc(db,'countries',myIso), {coins: increment(5000)});
-        toast('Company sold for 5,000 coins.', 'success');
-      } catch (err){ toast(err.message, 'error'); }
-    };
-  });
-}
-
-function renderCompaniesSummaryCard(){
-  const el = $('comp-summary');
-  const mine = state.myCompanies;
-  if (!mine.length){
-    el.innerHTML = '<div class="kpi-sub">No companies yet.</div>';
-    return;
-  }
-  let totalRate = 0, totalRevenue = 0, totalProduced = 0;
-  mine.forEach(c => {
-    totalRate += (c.outputRate || 0);
-    totalRevenue += (c.totalRevenue || 0);
-    totalProduced += (c.totalProduced || 0);
-  });
-  $('comp-total-value').textContent = totalRevenue.toLocaleString() + ' 💰';
-  el.innerHTML = `
-    <div class="stat-line"><span>🏭 Total Companies</span><strong class="mono">${mine.length}</strong></div>
-    <div class="stat-line"><span>📦 Units per Minute</span><strong class="mono">${(totalRate * (60/Math.max(1, mine[0]?.intervalMinutes || 20))).toFixed(1)}</strong></div>
-    <div class="stat-line"><span>🏗️ Total Produced</span><strong class="mono">${totalProduced.toLocaleString()}</strong></div>
-    <div class="stat-line"><span>💰 Lifetime Revenue</span><strong class="mono" style="color:var(--green)">${totalRevenue.toLocaleString()}</strong></div>
-  `;
-}
-
-$('create-company-form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const btn = $('create-company-btn');
-  const myIso = state.profile?.countryIso;
-  const me = state.countries[myIso];
-  if (!me || (me.coins||0) < 10000){
-    toast('Need 10,000 coins to found a company.', 'error');
-    return;
-  }
-  btn.disabled = true;
-  btn.innerHTML = '<i data-lucide="loader-2" style="animation:spin 1s linear infinite"></i> Creating...';
-  lucide.createIcons();
-  try {
-    await addDoc(collection(db,'companies'), {
-      name: $('comp-name').value,
-      product: $('comp-product').value,
-      countryIso: myIso,
-      outputRate: parseInt($('comp-rate').value) || 10,
-      intervalMinutes: parseInt($('comp-interval').value) || 20,
-      status: 'ACTIVE',
-      totalProduced: 0,
-      totalRevenue: 0,
-      createdAt: serverTimestamp()
-    });
-    await updateDoc(doc(db,'countries',myIso), { coins: increment(-10000) });
-    coinFly(btn);
-    toast('Company founded!', 'success');
-    confetti(30);
-    $('comp-name').value = '';
-  } catch (err){ toast(err.message, 'error'); }
-  btn.disabled = false;
-  btn.innerHTML = '<i data-lucide="building"></i> Found Company (10,000 💰)';
-  lucide.createIcons();
-});
-
-// ============ SELL PAGE ============
-function renderSellCompanyDropdown(){
-  const sel = $('sell-company');
-  const current = sel.value;
-  sel.innerHTML = '<option value="">Choose a company...</option>';
-  state.myCompanies.forEach(c => {
-    sel.insertAdjacentHTML('beforeend', `<option value="${c.id}">${esc(c.name)} (${esc(c.product)})</option>`);
-  });
-  if (current) sel.value = current;
-}
-
-$('sell-company').addEventListener('change', () => renderSellStock());
-
-function renderSellStock(){
-  const compId = $('sell-company').value;
-  if (!compId){
-    $('sell-product').value = '';
-    $('sell-stock').value = '';
-    $('sell-preview').textContent = '';
-    return;
-  }
-  const comp = state.myCompanies.find(c => c.id === compId);
-  if (!comp) return;
-  $('sell-product').value = comp.product;
-  const stock = state.inventory[comp.product]?.quantity || 0;
-  $('sell-stock').value = `${stock} units available`;
-  updateSellPreview();
-}
-$('sell-qty').addEventListener('input', updateSellPreview);
-$('sell-price').addEventListener('input', updateSellPreview);
-
-function updateSellPreview(){
-  const qty = parseInt($('sell-qty').value) || 0;
-  const price = parseInt($('sell-price').value) || 0;
-  if (qty > 0 && price > 0){
-    $('sell-preview').innerHTML = `Total: <strong class="mono" style="color:var(--orange)">${(qty * price).toLocaleString()} 💰</strong>`;
-  } else {
-    $('sell-preview').textContent = '';
-  }
-}
-
-$('sell-form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const compId = $('sell-company').value;
-  const comp = state.myCompanies.find(c => c.id === compId);
-  if (!comp){ toast('Select a company first.', 'error'); return; }
-  const qty = parseInt($('sell-qty').value);
-  const price = parseInt($('sell-price').value);
-  const visibility = $('sell-visibility').value;
-  const product = comp.product;
-  const myIso = state.profile.countryIso;
-
-  if (!qty || qty < 1){ toast('Enter a valid quantity.', 'error'); return; }
-  if (!price || price < 1){ toast('Enter a valid price.', 'error'); return; }
-
-  const stock = state.inventory[product]?.quantity || 0;
-  if (stock < qty){
-    toast(`Not enough stock. You have ${stock} ${product}.`, 'error');
-    return;
-  }
-
-  const btn = $('sell-submit-btn');
-  btn.disabled = true;
-  btn.innerHTML = '<i data-lucide="loader-2" style="animation:spin 1s linear infinite"></i> Listing...';
-  lucide.createIcons();
-
-  try {
-    const batch = writeBatch(db);
-    // Create trade offer
-    const offerRef = doc(collection(db,'tradeOffers'));
-    batch.set(offerRef, {
-      product,
-      category: getProductCategory(product),
-      quantity: qty,
-      unitPrice: price,
-      visibility,
-      sellerIso: myIso,
-      sellerCompany: comp.name,
-      companyId: compId,
-      status: 'open',
-      createdAt: serverTimestamp()
-    });
-    // Deduct from inventory
-    batch.update(doc(db,'countries',myIso,'inventory',product), {
-      quantity: increment(-qty),
-      updatedAt: serverTimestamp()
-    });
-    await batch.commit();
-    coinFly(btn);
-    toast(`Listed ${qty} ${product} @ ${price}💰 each!`, 'success');
-    confetti(20);
-    $('sell-qty').value = 10;
-  } catch (err){ toast(err.message, 'error'); }
-  btn.disabled = false;
-  btn.innerHTML = '<i data-lucide="upload-cloud"></i> List on Global Market';
-  lucide.createIcons();
-});
-
-function renderMyListings(){
-  const el = $('my-listings');
-  const myIso = state.profile?.countryIso;
-  const mine = state.marketOffers.filter(o => o.sellerIso === myIso);
-  if (!mine.length){
-    el.innerHTML = '<div class="kpi-sub">No active listings. List one above.</div>';
-    return;
-  }
-  el.innerHTML = '';
-  mine.forEach(o => {
-    const vis = getProductVisual(o.product);
-    el.insertAdjacentHTML('beforeend', `
-      <div style="padding:12px;border:1px solid var(--border);border-radius:12px;margin-bottom:10px;background:var(--bg-elevated);display:flex;justify-content:space-between;align-items:center;gap:10px">
-        <div style="display:flex;align-items:center;gap:10px;flex:1">
-          <div class="product-art-badge ${vis.cls}" style="width:38px;height:38px"><i data-lucide="${vis.icon}"></i></div>
-          <div style="flex:1;min-width:0">
-            <strong>${esc(o.product)}</strong>
-            <div class="kpi-sub">${o.quantity} units @ ${o.unitPrice}💰 • ${o.visibility}</div>
-          </div>
+    <!-- Admin Authentication Modal (Simple Phone/Pass for Admin) -->
+    <div id="adminAuthModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+        <div class="bg-cardbg border border-primaryblue/30 rounded-2xl max-w-sm w-full p-6 relative shadow-2xl space-y-4">
+            <button onclick="closeAdminAuthModal()" class="absolute top-4 right-4 bg-secondarybg text-secondarytext hover:text-white w-7 h-7 rounded-full flex items-center justify-center text-xs">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center">
+                <div class="w-12 h-12 mx-auto rounded-xl bg-primaryblue/15 flex items-center justify-center text-cyanaccent mb-2.5">
+                    <i class="fa-solid fa-shield-halved text-lg"></i>
+                </div>
+                <h3 class="text-base font-bold text-white">Admin Authentication</h3>
+                <p class="text-[11px] text-secondarytext mt-0.5">Sign in with administrator credentials.</p>
+            </div>
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-[11px] text-secondarytext mb-1">Phone Number</label>
+                    <input type="tel" id="adminPhone" placeholder="09xxxxxxxx" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3.5 py-2 text-xs text-white">
+                </div>
+                <div>
+                    <label class="block text-[11px] text-secondarytext mb-1">Admin Password</label>
+                    <input type="password" id="adminPassword" placeholder="••••••••" class="w-full bg-secondarybg border border-primaryblue/25 rounded-xl px-3.5 py-2 text-xs text-white">
+                </div>
+                <button onclick="loginAdmin()" class="w-full bg-gradient-to-r from-primaryblue to-electricblue text-white font-semibold py-2.5 rounded-xl text-xs shadow-lg shadow-primaryblue/25 hover:opacity-95">
+                    Sign In as Admin
+                </button>
+            </div>
         </div>
-        <button class="btn btn-danger btn-sm" data-cancel="${o.id}">✖ Cancel</button>
-      </div>
-    `);
-  });
-  lucide.createIcons({root:el});
-  el.querySelectorAll('[data-cancel]').forEach(btn => {
-    btn.onclick = async () => {
-      const offerId = btn.dataset.cancel;
-      const offer = state.marketOffers.find(o => o.id === offerId);
-      if (!offer) return;
-      if (!confirm(`Cancel listing and return ${offer.quantity} ${offer.product} to inventory?`)) return;
-      try {
-        const batch = writeBatch(db);
-        batch.update(doc(db,'tradeOffers',offerId), {status: 'cancelled', cancelledAt: serverTimestamp()});
-        batch.update(doc(db,'countries',offer.sellerIso,'inventory',offer.product), {
-          quantity: increment(offer.quantity),
-          updatedAt: serverTimestamp()
-        });
-        await batch.commit();
-        toast('Listing cancelled. Inventory restored.', 'success');
-      } catch (err){ toast(err.message, 'error'); }
-    };
-  });
-}
+    </div>
 
-// ============ GLOBAL MARKET ============
-function renderMarketCards(){
-  const grid = $('market-cards-grid');
-  if (!grid) return;
-  const myIso = state.profile?.countryIso;
-  const search = ($('market-search').value||'').toLowerCase();
-  const cat = $('market-cat-filter').value;
-  const sort = $('market-sort').value;
-
-  let offers = state.marketOffers.filter(o => o.sellerIso !== myIso || o.visibility === 'public');
-  if (search) offers = offers.filter(o => o.product.toLowerCase().includes(search) || o.sellerIso.toLowerCase().includes(search));
-  if (cat !== 'all') offers = offers.filter(o => o.category === cat);
-  if (sort === 'price-asc') offers.sort((a,b) => a.unitPrice - b.unitPrice);
-  else if (sort === 'price-desc') offers.sort((a,b) => b.unitPrice - a.unitPrice);
-
-  grid.innerHTML = offers.length ? '' : '<div class="empty-state"><i data-lucide="shopping-bag"></i><div>No listings match your filters.</div></div>';
-  offers.forEach(o => {
-    const vis = getProductVisual(o.product);
-    const seller = state.countries[o.sellerIso];
-    const isMine = o.sellerIso === myIso;
-    grid.insertAdjacentHTML('beforeend', `
-      <div class="product-card" data-offer-id="${o.id}">
-        <div style="display:flex;align-items:flex-start;gap:12px">
-          <div class="product-art-badge ${vis.cls}"><i data-lucide="${vis.icon}"></i></div>
-          <div style="flex:1;min-width:0">
-            <strong>${esc(o.product)}</strong>
-            <div class="category-chip">${esc(o.category)}</div>
-            <div class="kpi-sub" style="margin-top:6px">${seller?.flag||'🏳️'} ${esc(seller?.name||o.sellerIso)}</div>
-          </div>
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="fixed bottom-6 right-4 z-50 bg-secondarybg border border-cyanaccent/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-3 transform translate-y-20 opacity-0 transition-all duration-300">
+        <div id="toastIcon" class="text-cyanaccent text-base"><i class="fa-solid fa-circle-check"></i></div>
+        <div>
+            <h5 id="toastTitle" class="text-xs font-bold">Success</h5>
+            <p id="toastMessage" class="text-[11px] text-secondarytext">Action completed successfully.</p>
         </div>
-        <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-top:8px;gap:10px">
-          <div>
-            <div class="mono" style="font-size:18px;font-weight:800;color:var(--orange)">${o.unitPrice.toLocaleString()}💰</div>
-            <div class="kpi-sub">${o.quantity} available</div>
-          </div>
-          ${isMine ? '<span class="badge">YOURS</span>' : `<button class="btn btn-primary btn-sm" data-buy="${o.id}">🛒 Buy</button>`}
-        </div>
-      </div>
-    `);
-  });
-  lucide.createIcons({root:grid});
-  grid.querySelectorAll('[data-buy]').forEach(btn => {
-    btn.onclick = () => buyOffer(btn.dataset.buy, btn);
-  });
-}
+    </div>
 
-async function buyOffer(offerId, btnEl){
-  const offer = state.marketOffers.find(o => o.id === offerId);
-  if (!offer) return;
-  const myIso = state.profile.countryIso;
-  const me = state.countries[myIso];
-  const total = offer.quantity * offer.unitPrice;
+    <!-- FIREBASE SDK IMPORTS -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getFirestore, collection, addDoc, getDocs, doc, getDoc, updateDoc, deleteDoc, setDoc, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-  if ((me.coins||0) < total){
-    toast(`Not enough coins! Need ${total.toLocaleString()}, have ${(me.coins||0).toLocaleString()}.`, 'error');
-    return;
-  }
+        const app = initializeApp(FIREBASE_CONFIG);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
 
-  if (!confirm(`Buy ${offer.quantity} ${offer.product} for ${total.toLocaleString()} 💰?`)) return;
+        window.firebaseApp = app;
+        window.firebaseAuth = auth;
+        window.firebaseDb = db;
+        window.signInAnonymously = signInAnonymously;
+        window.onAuthStateChanged = onAuthStateChanged;
+        window.signOut = signOut;
+        window.collection = collection;
+        window.addDoc = addDoc;
+        window.getDocs = getDocs;
+        window.doc = doc;
+        window.getDoc = getDoc;
+        window.updateDoc = updateDoc;
+        window.deleteDoc = deleteDoc;
+        window.setDoc = setDoc;
+        window.query = query;
+        window.orderBy = orderBy;
+        window.onSnapshot = onSnapshot;
+        window.serverTimestamp = serverTimestamp;
 
-  btnEl.disabled = true;
-  btnEl.innerHTML = '<i data-lucide="loader-2" style="animation:spin 1s linear infinite"></i>';
-  lucide.createIcons();
+        initAdmin();
+    </script>
 
-  try {
-    const batch = writeBatch(db);
-    // Buyer: deduct coins
-    batch.update(doc(db,'countries',myIso), { coins: increment(-total) });
-    // Seller: add coins
-    batch.update(doc(db,'countries',offer.sellerIso), { coins: increment(total) });
-    // Mark offer completed
-    batch.update(doc(db,'tradeOffers',offerId), {
-      status: 'completed',
-      buyerIso: myIso,
-      completedAt: serverTimestamp()
-    });
-    // Buyer: add inventory (need to check if exists - use setDoc with merge)
-    await batch.commit();
-    // Inventory update separately (since it needs merge)
-    const invRef = doc(db,'countries',myIso,'inventory',offer.product);
-    const invSnap = await getDoc(invRef);
-    if (invSnap.exists()){
-      await updateDoc(invRef, { quantity: increment(offer.quantity), updatedAt: serverTimestamp() });
-    } else {
-      await setDoc(invRef, { quantity: offer.quantity, minThreshold: 10, updatedAt: serverTimestamp() });
-    }
-    coinFly(btnEl);
-    toast(`Bought ${offer.quantity} ${offer.product}!`, 'success');
-    confetti(30);
-  } catch (err){
-    toast(err.message, 'error');
-    btnEl.disabled = false;
-    btnEl.innerHTML = '🛒 Buy';
-  }
-}
+    <!-- ADMIN LOGIC SCRIPT -->
+    <script>
+        let adminUser = null;
+        let adminProducts = [];
+        let adminSubmissions = [];
+        let adminOrders = [];
 
-['market-search','market-cat-filter','market-sort'].forEach(id => {
-  $(id)?.addEventListener('input', renderMarketCards);
-  $(id)?.addEventListener('change', renderMarketCards);
-});
+        function initAdmin() {
+            if (window.firebaseAuth) {
+                window.onAuthStateChanged(window.firebaseAuth, (user) => {
+                    if (user) {
+                        adminUser = user;
+                        document.getElementById('adminAuthText').innerText = "Admin Active";
+                    }
+                });
+            }
+            loadAdminData();
+        }
 
-function renderHomeDeals(){
-  const el = $('home-deals');
-  if (!el) return;
-  const offers = state.marketOffers.slice(0, 5);
-  if (!offers.length){ el.innerHTML = '<div class="kpi-sub">No market listings yet.</div>'; return; }
-  el.innerHTML = '';
-  offers.forEach(o => {
-    const vis = getProductVisual(o.product);
-    el.insertAdjacentHTML('beforeend', `<div style="padding:6px 0;border-bottom:1px solid var(--border);font-size:12px"><i data-lucide="${vis.icon}" style="color:var(--cyan);vertical-align:middle"></i> <strong>${esc(o.product)}</strong> — ${o.unitPrice}💰 (${o.quantity} left)</div>`);
-  });
-  lucide.createIcons({root:el});
-}
+        window.switchAdminTab = function(tab) {
+            ['products', 'submissions', 'orders'].forEach(t => {
+                const section = document.getElementById(`admSection-${t}`);
+                const btn = document.getElementById(`admTabBtn-${t}`);
+                if (t === tab) {
+                    section.classList.remove('hidden');
+                    btn.className = "py-3 px-3 text-xs font-semibold text-cyanaccent border-b-2 border-cyanaccent whitespace-nowrap transition-smooth flex items-center gap-2";
+                } else {
+                    section.classList.add('hidden');
+                    btn.className = "py-3 px-3 text-xs font-semibold text-secondarytext whitespace-nowrap transition-smooth flex items-center gap-2";
+                }
+            });
+        }
 
-// ============ INVENTORY ============
-function renderInventoryTable(){
-  const tbody = $('mc-inventory-tbody');
-  if (!tbody) return;
-  const items = Object.values(state.inventory);
-  if (!items.length){
-    tbody.innerHTML = '<tr><td colspan="4" class="kpi-sub">No inventory. Buy or produce goods.</td></tr>';
-    return;
-  }
-  tbody.innerHTML = '';
-  items.forEach(item => {
-    const vis = getProductVisual(item.id);
-    const low = item.quantity < (item.minThreshold || 20);
-    tbody.insertAdjacentHTML('beforeend', `
-      <tr>
-        <td><i data-lucide="${vis.icon}" style="color:var(--cyan);vertical-align:middle;margin-right:6px"></i><strong>${esc(item.id)}</strong></td>
-        <td class="mono">${item.quantity}</td>
-        <td class="mono">${item.minThreshold || 20}</td>
-        <td style="color:${low?'var(--danger)':'var(--green)'};font-weight:700">${low?'LOW':'OK'}</td>
-      </tr>
-    `);
-  });
-  lucide.createIcons({root:tbody});
-}
+        function loadAdminData() {
+            if (!window.firebaseDb) return;
 
-// ============ ENEMY GRID / LEADERBOARD ============
-function renderEnemyGrid(){
-  const grid = $('enemy-grid');
-  if (!grid) return;
-  const myIso = state.profile?.countryIso;
-  const me = state.countries[myIso] || {};
-  const myPower = (me.militaryScore||10) + (me.nuclearWarheads||0)*5;
-  grid.innerHTML = '';
-  Object.values(state.countries).forEach(c => {
-    if (c.iso === myIso) return;
-    const power = (c.militaryScore||10) + (c.nuclearWarheads||0)*5;
-    const threat = Math.min(100, Math.round((power/(myPower+power))*100));
-    grid.insertAdjacentHTML('beforeend', `
-      <div class="enemy-card">
-        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
-          <div class="enemy-flag">${c.flag||'🏳️'}</div>
-          <div style="flex:1">
-            <strong>${esc(c.name||c.iso)}</strong>
-            <div class="kpi-sub">${c.presidentName ? `Pres. ${esc(c.presidentName)}` : 'Unclaimed'}</div>
-          </div>
-          ${c.atWar ? '<span class="badge red">WAR</span>' : ''}
-        </div>
-        <div class="power-stat"><span>⚔️ Military</span><strong class="mono">${c.militaryScore||10}</strong></div>
-        <div class="power-stat"><span>☢️ Nukes</span><strong class="mono" style="color:var(--orange)">${c.nuclearWarheads||0}</strong></div>
-        <div class="power-stat"><span>🛡️ Power</span><strong class="mono">${power}</strong></div>
-        <div style="font-size:11px;margin-top:6px;color:var(--text-secondary)">Threat: ${threat}%</div>
-        <div class="threat-meter"><div class="threat-fill" style="width:${threat}%"></div></div>
-        ${c.presidentUid ? `<button class="btn btn-war btn-sm btn-full" style="margin-top:8px" data-attack="${c.iso}">⚔️ Declare War</button>` : ''}
-      </div>
-    `);
-  });
-  grid.querySelectorAll('[data-attack]').forEach(btn => {
-    btn.onclick = () => {
-      $('war-target-select').value = btn.dataset.attack;
-      switchView('war');
-      toast('Target selected. Enter objective.', 'info');
-    };
-  });
-  lucide.createIcons({root:grid});
-}
+            // Load Products
+            window.onSnapshot(window.collection(window.firebaseDb, 'products'), (snapshot) => {
+                adminProducts = [];
+                snapshot.forEach(doc => adminProducts.push({ id: doc.id, ...doc.data() }));
+                renderAdminProducts();
+            }, (err) => {
+                console.error("Products load error:", err);
+            });
 
-function renderLeaderboard(){
-  const tbody = $('leaderboard-tbody');
-  if (!tbody) return;
-  const cat = $('lb-category').value;
-  const list = Object.values(state.countries);
-  const sorted = [...list].sort((a,b) => {
-    if (cat === 'overall'){
-      return ((b.militaryScore||0)+(b.techLevel||1)*10+(b.nuclearWarheads||0)*5+(b.level||1)*20) - ((a.militaryScore||0)+(a.techLevel||1)*10+(a.nuclearWarheads||0)*5+(a.level||1)*20);
-    }
-    return (b[cat]||0) - (a[cat]||0);
-  }).slice(0,20);
-  tbody.innerHTML = sorted.map((c,i) => {
-    let score = c[cat]||0;
-    if (cat === 'overall') score = (c.militaryScore||0)+(c.techLevel||1)*10+(c.nuclearWarheads||0)*5+(c.level||1)*20;
-    return `<tr><td class="mono" style="font-weight:800">#${i+1}</td><td>${c.flag||'🏳️'} ${esc(c.name)}</td><td>${esc(c.presidentName||'—')}</td><td class="mono">${c.level||1}</td><td class="mono" style="font-weight:700;color:var(--cyan)">${score.toLocaleString()}</td></tr>`;
-  }).join('');
-}
-$('lb-category').onchange = renderLeaderboard;
+            // Load Submissions
+            window.onSnapshot(window.collection(window.firebaseDb, 'selling_submissions'), (snapshot) => {
+                adminSubmissions = [];
+                snapshot.forEach(doc => adminSubmissions.push({ id: doc.id, ...doc.data() }));
+                renderAdminSubmissions();
+            });
 
-// ============ WAR ACTIONS ============
-$('declare-war-form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const target = $('war-target-select').value;
-  const reason = $('war-reason').value.trim();
-  if (!target || !reason) return;
-  try {
-    await addDoc(collection(db,'conflicts'), {
-      attackerIso: state.profile.countryIso,
-      defenderIso: target,
-      reason,
-      status: 'active',
-      createdAt: serverTimestamp()
-    });
-    toast('War declared!', 'success');
-    document.body.style.animation = 'shake .4s';
-    setTimeout(() => document.body.style.animation = '', 400);
-    $('war-reason').value = '';
-  } catch (err){ toast(err.message, 'error'); }
-});
+            // Load Orders
+            window.onSnapshot(window.collection(window.firebaseDb, 'orders'), (snapshot) => {
+                adminOrders = [];
+                snapshot.forEach(doc => adminOrders.push({ id: doc.id, ...doc.data() }));
+                renderAdminOrders();
+            });
+        }
 
-$('nuke-launch-btn').onclick = async () => {
-  const target = $('nuke-target-select').value;
-  if (!target){ toast('Select a target.', 'error'); return; }
-  const myIso = state.profile.countryIso;
-  const me = state.countries[myIso];
-  if ((me.nuclearWarheads||0) <= 0){ toast('No warheads available!', 'error'); return; }
-  if (!confirm(`☢️ LAUNCH NUCLEAR STRIKE ON ${target}?`)) return;
+        // PRODUCTS MANAGEMENT
+        function renderAdminProducts() {
+            const container = document.getElementById('adminProductsContainer');
+            if (adminProducts.length === 0) {
+                container.innerHTML = `<div class="col-span-full py-8 text-center text-secondarytext text-xs">No products in inventory. Add one above.</div>`;
+                return;
+            }
 
-  const modal = $('nuke-modal');
-  modal.classList.remove('hidden');
-  const missile = $('nuke-missile');
-  const cloud = $('nuke-cloud');
-  missile.style.animation = 'none';
-  cloud.style.display = 'none';
-  void missile.offsetWidth;
-  missile.style.animation = 'missileLaunch 1.2s ease-out forwards';
+            container.innerHTML = adminProducts.map(p => `
+                <div class="bg-cardbg p-3.5 rounded-xl border border-primaryblue/15 flex flex-col justify-between space-y-3">
+                    <div class="flex items-center space-x-3">
+                        <img src="${p.images?.[0]}" class="w-14 h-14 rounded-lg object-cover bg-secondarybg">
+                        <div class="flex-1">
+                            <span class="text-[10px] text-cyanaccent uppercase font-medium">${p.category}</span>
+                            <h4 class="font-semibold text-xs text-white line-clamp-1">${p.title}</h4>
+                            <span class="text-xs font-bold text-white">${Number(p.price).toLocaleString()} ETB</span>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-primaryblue/10">
+                        <span class="text-[10px] px-2 py-0.5 rounded ${p.status === 'active' ? 'bg-primaryblue/20 text-cyanaccent' : 'bg-secondarytext/20 text-secondarytext'}">${p.status}</span>
+                        <div class="flex space-x-2">
+                            <button onclick="editProduct('${p.id}')" class="bg-secondarybg hover:bg-primaryblue/20 text-secondarytext hover:text-white px-2.5 py-1 rounded-lg text-xs">Edit</button>
+                            <button onclick="deleteProduct('${p.id}')" class="bg-red-500/10 hover:bg-red-500/20 text-red-400 px-2.5 py-1 rounded-lg text-xs">Delete</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
 
-  try {
-    await updateDoc(doc(db,'countries',myIso), {nuclearWarheads: increment(-1)});
-    await updateDoc(doc(db,'countries',target), {
-      stability: increment(-40),
-      militaryScore: increment(-20)
-    });
-    setTimeout(() => {
-      cloud.style.display = 'block';
-      cloud.style.animation = 'mushroom 1.5s ease-out forwards';
-    }, 1200);
-    setTimeout(() => {
-      $('nuke-result').innerHTML = `<div style="padding:16px;border-radius:12px;background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.4);text-align:center"><div style="font-size:36px">☢️</div><h3 style="color:var(--orange);margin-top:8px">IMPACT CONFIRMED</h3></div>`;
-    }, 2800);
-    toast('Nuclear strike launched!', 'success');
-  } catch (err){ toast(err.message, 'error'); }
-};
-$('nuke-modal-close').onclick = () => $('nuke-modal').classList.add('hidden');
+        window.openProductEditModal = function(productId = null) {
+            document.getElementById('editProductId').value = '';
+            document.getElementById('productEditForm').reset();
+            document.getElementById('productModalTitle').innerHTML = `<i class="fa-solid fa-box-open text-cyanaccent text-sm"></i> Add New Product`;
+            
+            if (productId) {
+                const p = adminProducts.find(item => item.id === productId);
+                if (p) {
+                    document.getElementById('editProductId').value = p.id;
+                    document.getElementById('editTitle').value = p.title || '';
+                    document.getElementById('editCategory').value = p.category || 'Phones';
+                    document.getElementById('editStatus').value = p.status || 'active';
+                    document.getElementById('editPrice').value = p.price || '';
+                    document.getElementById('editOldPrice').value = p.oldPrice || '';
+                    document.getElementById('editDiscount').value = p.discount || '';
+                    document.getElementById('editDescription').value = p.description || '';
+                    document.getElementById('editImage').value = p.images?.[0] || '';
+                    document.getElementById('productModalTitle').innerHTML = `<i class="fa-solid fa-pen text-cyanaccent text-sm"></i> Edit Product`;
+                }
+            }
+            document.getElementById('productEditModal').classList.remove('hidden');
+            document.getElementById('productEditModal').classList.add('flex');
+        }
 
-// ============ DIPLOMACY ============
-$('diplomacy-form').addEventListener('submit', async e => {
-  e.preventDefault();
-  const target = $('diplo-target-country').value;
-  const type = $('diplo-type').value;
-  const content = $('diplo-content').value.trim();
-  if (!target || !content) return;
-  try {
-    await addDoc(collection(db,'messages'), {
-      fromIso: state.profile.countryIso,
-      toIso: target,
-      type,
-      content,
-      status: 'pending',
-      createdAt: serverTimestamp()
-    });
-    toast('Dispatch sent.', 'success');
-    $('diplo-content').value = '';
-  } catch (err){ toast(err.message, 'error'); }
-});
+        window.closeProductEditModal = function() {
+            document.getElementById('productEditModal').classList.remove('flex');
+            document.getElementById('productEditModal').classList.add('hidden');
+        }
 
-// ============ PROFILE ============
-$('profile-form').addEventListener('submit', async e => {
-  e.preventDefault();
-  try {
-    await updateDoc(doc(db,'users',state.user.uid), {
-      displayName: $('prof-display-name').value,
-      bio: $('prof-bio').value,
-      updatedAt: serverTimestamp()
-    });
-    state.profile.displayName = $('prof-display-name').value;
-    $('sidebar-user-name').textContent = $('prof-display-name').value;
-    $('prof-name-display').textContent = $('prof-display-name').value;
-    toast('Profile saved.', 'success');
-  } catch (err){ toast(err.message, 'error'); }
-});
+        window.saveProductData = async function(e) {
+            e.preventDefault();
+            const id = document.getElementById('editProductId').value;
+            const data = {
+                title: document.getElementById('editTitle').value,
+                category: document.getElementById('editCategory').value,
+                status: document.getElementById('editStatus').value,
+                price: Number(document.getElementById('editPrice').value),
+                oldPrice: Number(document.getElementById('editOldPrice').value) || 0,
+                discount: Number(document.getElementById('editDiscount').value) || 0,
+                description: document.getElementById('editDescription').value,
+                images: [document.getElementById('editImage').value],
+                updatedAt: window.serverTimestamp()
+            };
 
-// ============ NOTIFICATIONS ============
-$('mark-all-read-btn').onclick = async () => {
-  const myIso = state.profile.countryIso;
-  for (const id of state.unreadNotifIds){
-    try { await updateDoc(doc(db,'countries',myIso,'notifications',id), {read: true}); } catch(_){}
-  }
-  toast('All marked read.', 'success');
-};
+            try {
+                if (id) {
+                    await window.updateDoc(window.doc(window.firebaseDb, 'products', id), data);
+                    showToast("Product updated successfully", "success");
+                } else {
+                    data.createdAt = window.serverTimestamp();
+                    data.productId = 'PROD-' + Math.floor(100000 + Math.random() * 900000);
+                    data.stockStatus = "In Stock";
+                    await window.addDoc(window.collection(window.firebaseDb, 'products'), data);
+                    showToast("Product added successfully", "success");
+                }
+                closeProductEditModal();
+            } catch (err) {
+                console.error("Save product error:", err);
+                showToast("Failed to save product", "error");
+            }
+        }
 
-// ============ INIT ============
-lucide.createIcons();
-</script>
+        window.editProduct = function(id) {
+            openProductEditModal(id);
+        }
+
+        window.deleteProduct = async function(id) {
+            if (confirm("Are you sure you want to delete this product?")) {
+                try {
+                    await window.deleteDoc(window.doc(window.firebaseDb, 'products', id));
+                    showToast("Product deleted", "success");
+                } catch (e) {
+                    showToast("Failed to delete", "error");
+                }
+            }
+        }
+
+        // SELLING SUBMISSIONS REVIEW
+        function renderAdminSubmissions() {
+            const container = document.getElementById('adminSubmissionsContainer');
+            if (adminSubmissions.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-secondarytext text-xs">No customer selling submissions found.</div>`;
+                return;
+            }
+
+            container.innerHTML = adminSubmissions.map(s => `
+                <div class="bg-cardbg p-4 rounded-xl border border-primaryblue/15 space-y-3">
+                    <div class="flex items-center justify-between border-b border-primaryblue/10 pb-2">
+                        <span class="text-xs font-mono text-cyanaccent">${s.offerId}</span>
+                        <span class="text-[10px] px-2.5 py-0.5 rounded bg-primaryblue/20 text-cyanaccent font-semibold">${s.status}</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <h4 class="font-semibold text-xs text-white">${s.productName}</h4>
+                            <p class="text-[11px] text-secondarytext mt-1">${s.description}</p>
+                        </div>
+                        <div>
+                            <p class="text-xs text-white">Seller: <strong>${s.sellerName}</strong></p>
+                            <p class="text-xs text-secondarytext">Phone: ${s.sellerPhone}</p>
+                            <p class="text-xs text-cyanaccent font-bold mt-1">Expected: ${Number(s.expectedPrice).toLocaleString()} ETB</p>
+                        </div>
+                        <div class="flex flex-col justify-center gap-2">
+                            ${s.status === 'pending_review' ? `
+                                <button onclick="approveSubmission('${s.id}')" class="w-full bg-primaryblue text-white text-xs font-semibold py-2 rounded-xl shadow">Approve & List</button>
+                                <button onclick="rejectSubmission('${s.id}')" class="w-full bg-red-500/20 text-red-400 text-xs font-semibold py-2 rounded-xl">Reject</button>
+                            ` : `<span class="text-xs text-cyanaccent text-center font-medium">Processed</span>`}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.approveSubmission = async function(id) {
+            try {
+                const sub = adminSubmissions.find(item => item.id === id);
+                if (!sub) return;
+
+                // Add to active products inventory automatically
+                const newProduct = {
+                    productId: 'PROD-SUB-' + Math.floor(100000 + Math.random() * 900000),
+                    title: sub.productName,
+                    category: sub.category || 'Other',
+                    price: sub.expectedPrice,
+                    oldPrice: Math.round(sub.expectedPrice * 1.15),
+                    discount: 10,
+                    stockStatus: 'In Stock',
+                    status: 'active',
+                    description: `${sub.description} (Verified Jimma Seller Submission)`,
+                    images: sub.images || ['https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500&auto=format&fit=crop&q=60'],
+                    createdAt: window.serverTimestamp(),
+                    updatedAt: window.serverTimestamp()
+                };
+
+                await window.addDoc(window.collection(window.firebaseDb, 'products'), newProduct);
+                await window.updateDoc(window.doc(window.firebaseDb, 'selling_submissions', id), { status: 'approved', updatedAt: window.serverTimestamp() });
+
+                showToast("Submission approved and listed on marketplace!", "success");
+            } catch (err) {
+                console.error("Approval error:", err);
+                showToast("Failed to approve", "error");
+            }
+        }
+
+        window.rejectSubmission = async function(id) {
+            try {
+                await window.updateDoc(window.doc(window.firebaseDb, 'selling_submissions', id), { status: 'rejected', updatedAt: window.serverTimestamp() });
+                showToast("Submission rejected", "success");
+            } catch (e) {
+                showToast("Failed", "error");
+            }
+        }
+
+        // ORDERS & PAYMENT VERIFICATION
+        function renderAdminOrders() {
+            const container = document.getElementById('adminOrdersContainer');
+            if (adminOrders.length === 0) {
+                container.innerHTML = `<div class="text-center py-8 text-secondarytext text-xs">No customer orders received yet.</div>`;
+                return;
+            }
+
+            container.innerHTML = adminOrders.map(o => `
+                <div class="bg-cardbg p-4 rounded-xl border border-primaryblue/15 space-y-3">
+                    <div class="flex items-center justify-between border-b border-primaryblue/10 pb-2">
+                        <span class="text-xs font-mono text-cyanaccent">${o.orderId}</span>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-primaryblue/20 text-cyanaccent font-semibold">${o.paymentMethod}: ${o.paymentStatus}</span>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-electricblue/25 text-white font-semibold">${o.orderStatus}</span>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
+                        <div class="flex items-center space-x-3">
+                            <img src="${o.productImage}" class="w-12 h-12 rounded-lg object-cover">
+                            <div>
+                                <h4 class="font-semibold text-xs text-white">${o.productTitle}</h4>
+                                <span class="text-xs text-cyanaccent font-bold">${Number(o.totalPrice).toLocaleString()} ETB</span>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="text-xs text-white">Customer: <strong>${o.customerName}</strong></p>
+                            <p class="text-xs text-secondarytext">Phone: ${o.customerPhone}</p>
+                            <p class="text-xs text-secondarytext">Location: ${o.deliveryLocation}</p>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            ${o.paymentProofUrl ? `<button onclick="viewScreenshot('${o.paymentProofUrl}')" class="bg-secondarybg hover:bg-primaryblue/20 text-cyanaccent text-xs py-1.5 rounded-lg border border-primaryblue/30"><i class="fa-solid fa-eye"></i> View Payment Proof</button>` : ''}
+                            <select onchange="updateOrderStatus('${o.id}', this.value)" class="bg-secondarybg border border-primaryblue/30 text-xs text-white rounded-lg px-2 py-1.5 focus:outline-none">
+                                <option value="Pending" ${o.orderStatus==='Pending'?'selected':''}>Status: Pending</option>
+                                <option value="Accepted" ${o.orderStatus==='Accepted'?'selected':''}>Status: Accepted</option>
+                                <option value="Preparing" ${o.orderStatus==='Preparing'?'selected':''}>Status: Preparing</option>
+                                <option value="Out for Delivery" ${o.orderStatus==='Out for Delivery'?'selected':''}>Status: Out for Delivery</option>
+                                <option value="Delivered" ${o.orderStatus==='Delivered'?'selected':''}>Status: Delivered</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        window.updateOrderStatus = async function(id, newStatus) {
+            try {
+                await window.updateDoc(window.doc(window.firebaseDb, 'orders', id), {
+                    orderStatus: newStatus,
+                    paymentStatus: newStatus === 'Delivered' ? 'Verified & Paid' : window.paymentStatus,
+                    updatedAt: window.serverTimestamp()
+                });
+                showToast("Order status updated to " + newStatus, "success");
+            } catch (e) {
+                showToast("Failed to update status", "error");
+            }
+        }
+
+        window.viewScreenshot = function(url) {
+            document.getElementById('screenshotImage').src = url;
+            document.getElementById('screenshotModal').classList.remove('hidden');
+            document.getElementById('screenshotModal').classList.add('flex');
+        }
+
+        window.closeScreenshotModal = function() {
+            document.getElementById('screenshotModal').classList.remove('flex');
+            document.getElementById('screenshotModal').classList.add('hidden');
+        }
+
+        window.openAdminAuthModal = function() {
+            document.getElementById('adminAuthModal').classList.remove('hidden');
+            document.getElementById('adminAuthModal').classList.add('flex');
+        }
+
+        window.closeAdminAuthModal = function() {
+            document.getElementById('adminAuthModal').classList.remove('flex');
+            document.getElementById('adminAuthModal').classList.add('hidden');
+        }
+
+        window.loginAdmin = async function() {
+            const phone = document.getElementById('adminPhone').value;
+            const pass = document.getElementById('adminPassword').value;
+            if (phone && pass) {
+                await window.signInAnonymously(window.firebaseAuth);
+                closeAdminAuthModal();
+                showToast("Logged in as Administrator", "success");
+            } else {
+                showToast("Please enter credentials", "error");
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').innerText = message;
+            document.getElementById('toastTitle').innerText = type === 'success' ? 'Success' : 'Notice';
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+        }
+    </script>
 </body>
 </html>
