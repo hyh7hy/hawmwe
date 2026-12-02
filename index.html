@@ -3,134 +3,120 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>TIJARA ADMIN</title>
-<meta name="robots" content="noindex,nofollow" />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<title>Tijara Admin</title>
 <style>
-:root{--bg:#030B20;--bg2:#07152F;--card:#0B1B38;--elev:#10244A;--blue:#087CFF;--cyan:#00D5FF;--text:#AAB9D1;--muted:#6F82A3;--line:rgba(0,213,255,.16);--ok:#34D399;--warn:#FBBF24;--bad:#F87171}
+:root{--bg:#030B20;--bg2:#07152F;--card:#0B1B38;--el:#10244A;--blue:#087CFF;--cyan:#00D5FF;--txt:#AAB9D1;--mut:#6F82A3;--bd:rgba(0,213,255,.16);--ok:#34D399;--warn:#FBBF24;--bad:#F87171}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:#fff;font-family:Inter,system-ui,sans-serif;line-height:1.5;min-height:100vh}
-.hidden{display:none!important}
-header{position:sticky;top:0;z-index:30;background:rgba(3,11,32,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;flex-wrap:wrap;padding:8px 0}
-.brand{font-weight:900;letter-spacing:.03em}.brand span{color:var(--cyan);font-size:.75rem;font-weight:700;margin-left:8px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 0}
-.tab{flex-shrink:0;padding:9px 16px;border-radius:999px;font-weight:800;font-size:.82rem;background:var(--card);color:var(--text);border:1px solid var(--line);cursor:pointer}
-.tab.on{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#030B20;border-color:transparent}
-.tab b{margin-left:6px;background:#EF4444;color:#fff;border-radius:99px;padding:1px 7px;font-size:.7rem}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:16px 0}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.stat small{color:var(--muted);font-weight:700;font-size:.7rem;text-transform:uppercase}.stat div{font-size:1.3rem;font-weight:900;color:var(--cyan)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
-.row{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
-.grow{flex:1;min-width:230px}
-.thumbs{display:flex;gap:6px;flex-wrap:wrap}
-.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid var(--line);cursor:pointer;background:var(--bg2)}
-h3{font-size:1rem;font-weight:800}h2{font-size:1.15rem;font-weight:900;margin:6px 0 12px}
-.meta{font-size:.8rem;color:var(--text);margin-top:4px}.meta b{color:#fff}
-.id{font-size:.72rem;color:var(--muted)}.id b{color:var(--cyan)}
-.badge{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.72rem;font-weight:800;border:1px solid}
-.b-ok{color:var(--ok);border-color:rgba(52,211,153,.4);background:rgba(16,185,129,.12)}
-.b-warn{color:var(--warn);border-color:rgba(251,191,36,.4);background:rgba(245,158,11,.12)}
-.b-bad{color:var(--bad);border-color:rgba(248,113,113,.4);background:rgba(239,68,68,.12)}
-.b-blue{color:var(--cyan);border-color:rgba(0,213,255,.4);background:rgba(8,124,255,.15)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:11px;border:1px solid var(--line);background:var(--elev);color:#fff;font:700 .8rem Inter,sans-serif;cursor:pointer;text-decoration:none}
-.btn:hover{border-color:var(--cyan)}.btn:disabled{opacity:.5;cursor:not-allowed}
-.p{background:linear-gradient(135deg,var(--blue),var(--cyan));color:#030B20;border:none;font-weight:800}
-.d{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.4);color:var(--bad)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.chips{display:flex;gap:8px;overflow-x:auto;margin-bottom:12px}
-.chip{flex-shrink:0;padding:6px 13px;border-radius:99px;font-size:.76rem;font-weight:700;background:var(--bg2);color:var(--text);border:1px solid var(--line);cursor:pointer}
-.chip.on{background:var(--elev);color:#fff;border-color:var(--cyan)}
-label{display:block;font-size:.76rem;font-weight:700;color:var(--text);margin-bottom:5px}
-input,select,textarea{width:100%;background:var(--bg2);color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:.88rem}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:12px}
-.empty{text-align:center;color:var(--muted);padding:34px 12px;font-size:.88rem}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.pcard img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px;background:var(--bg2);margin-bottom:8px}
-.bar2{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s}
-#toasts{position:fixed;top:70px;right:12px;left:12px;max-width:340px;margin-left:auto;z-index:80;display:flex;flex-direction:column;gap:8px}
-.toast{background:var(--elev);border:1px solid var(--cyan);border-radius:12px;padding:11px 14px;font-size:.82rem;font-weight:600}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
-.lb img{max-width:100%;max-height:92vh;border-radius:12px}
+body{background:var(--bg);color:#fff;font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;font-size:15px}
+[hidden]{display:none!important}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+header{position:sticky;top:0;z-index:10;background:rgba(3,11,32,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{font-weight:900;letter-spacing:.02em}.logo small{color:var(--cyan);font-weight:600;margin-left:6px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:8px 0 10px}
+.tab,.btn,.chip{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--el);color:#fff;padding:8px 14px;font-weight:700;font-size:.84rem;text-decoration:none;display:inline-block}
+.tab{background:transparent;color:var(--txt);white-space:nowrap}
+.tab.on{background:linear-gradient(135deg,rgba(8,124,255,.3),rgba(0,213,255,.16));border-color:rgba(8,124,255,.6);color:#fff}
+.tab b{background:var(--cyan);color:var(--bg);border-radius:99px;padding:0 7px;margin-left:5px;font-size:.72rem}
+.btn.pri{background:linear-gradient(135deg,var(--blue),var(--cyan));color:var(--bg);border:0;font-weight:800}
+.btn.bad{color:var(--bad);border-color:rgba(248,113,113,.4);background:transparent}
+.btn.ok{color:var(--ok);border-color:rgba(52,211,153,.4);background:transparent}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-start}
+.grow{flex:1;min-width:220px}
+.mut{color:var(--txt);font-size:.84rem}.dim{color:var(--mut);font-size:.76rem}
+h1,h2{font-weight:900}h2{font-size:1.1rem;margin-bottom:10px}h3{font-size:.98rem;font-weight:800}
+label{display:block;font-size:.78rem;font-weight:700;color:var(--txt);margin:0 0 5px}
+input,select,textarea{width:100%;background:var(--bg2);color:#fff;border:1px solid var(--bd);border-radius:10px;padding:10px 12px;font:inherit;font-size:.9rem}
+input:focus,select:focus,textarea:focus,.btn:focus-visible,.tab:focus-visible{outline:2px solid var(--cyan);outline-offset:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:12px}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.72rem;font-weight:800;border:1px solid}
+.b-ok{color:var(--ok);border-color:rgba(52,211,153,.4);background:rgba(16,185,129,.14)}
+.b-warn{color:var(--warn);border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.14)}
+.b-bad{color:var(--bad);border-color:rgba(239,68,68,.4);background:rgba(239,68,68,.14)}
+.b-blue{color:var(--cyan);border-color:rgba(0,213,255,.35);background:rgba(8,124,255,.18)}
+.thumb{width:78px;height:78px;border-radius:12px;object-fit:cover;background:var(--bg2);flex-shrink:0}
+.imgs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.imgs img{width:64px;height:64px;border-radius:10px;object-fit:cover;border:1px solid var(--bd)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:.84rem;margin-top:8px}.kv span:nth-child(odd){color:var(--mut)}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.acts select{width:auto}
+a{color:var(--cyan)}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--el);border:1px solid var(--cyan);border-radius:12px;padding:10px 16px;font-weight:700;font-size:.84rem;z-index:50;max-width:90vw}
+.prog{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:10px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .2s}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
 </style>
 </head>
 <body>
-<div id="toasts"></div>
-<div id="lightbox" class="lb hidden" onclick="this.classList.add('hidden')"><img id="lb-img" alt="" /></div>
 
-<header>
-  <div class="wrap">
-    <div class="bar">
-      <div class="brand">TIJARA ADMIN<span>Jimma</span></div>
-      <div id="conn" class="badge b-warn">Connecting...</div>
-    </div>
-    <div class="tabs">
-      <button class="tab on" data-tab="orders" onclick="showTab('orders')">Orders<b id="n-orders" class="hidden">0</b></button>
-      <button class="tab" data-tab="offers" onclick="showTab('offers')">Selling Offers<b id="n-offers" class="hidden">0</b></button>
-      <button class="tab" data-tab="products" onclick="showTab('products')">Products</button>
-    </div>
-  </div>
-</header>
+<div id="app">
+  <header><div class="wrap" style="padding-bottom:0">
+    <div class="bar"><div class="logo">TIJARA STORE<small>Admin</small></div>
+</div>
+    <nav class="tabs" id="tabs">
+      <button class="tab on" data-t="orders">Orders<b id="c-orders" hidden>0</b></button>
+      <button class="tab" data-t="offers">Selling offers<b id="c-offers" hidden>0</b></button>
+      <button class="tab" data-t="products">Products</button>
+      <button class="tab" data-t="add">Add product</button>
+    </nav></div></header>
 
-<main class="wrap" style="padding-bottom:60px">
-  <div class="stats" id="stats"></div>
+  <main class="wrap">
+    <p id="l-err" class="badge b-bad" hidden style="white-space:normal;margin-bottom:12px"></p>
+    <section id="t-orders">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px">
+        <h2 style="margin:0">Customer orders</h2>
+        <select id="o-filter" style="width:auto"><option value="all">All orders</option></select>
+      </div>
+      <div id="orders"></div>
+    </section>
 
-  <!-- ORDERS -->
-  <section id="tab-orders">
-    <div class="chips" id="order-chips"></div>
-    <div id="orders-list"></div>
-  </section>
+    <section id="t-offers" hidden>
+      <h2>Selling offers from customers</h2>
+      <div id="offers"></div>
+    </section>
 
-  <!-- OFFERS -->
-  <section id="tab-offers" class="hidden">
-    <div class="chips" id="offer-chips"></div>
-    <div id="offers-list"></div>
-  </section>
+    <section id="t-products" hidden>
+      <h2>Products in your store</h2>
+      <div id="products"></div>
+    </section>
 
-  <!-- PRODUCTS -->
-  <section id="tab-products" class="hidden">
-    <div class="card">
-      <h2>Post a New Product</h2>
-      <form id="product-form" onsubmit="addProduct(event)">
+    <section id="t-add" hidden>
+      <form id="add-form" class="card">
+        <h2>Post a new product</h2>
         <div class="grid">
-          <div><label>Product Title *</label><input id="p-title" required maxlength="140" placeholder="Samsung Galaxy A54 128GB" /></div>
-          <div><label>Category *</label>
-            <select id="p-category">
-              <option>Phones</option><option>Computers</option><option>Electronics</option><option>Clothes</option><option>Accessories</option><option>Home &amp; Living</option><option>Other</option>
-            </select>
-          </div>
-          <div><label>Price (ETB) *</label><input id="p-price" type="number" min="1" step="any" required placeholder="15000" /></div>
-          <div><label>Old Price (ETB, optional)</label><input id="p-old" type="number" min="0" step="any" placeholder="18000" /></div>
-          <div><label>Stock Status</label>
-            <select id="p-stock"><option>In Stock</option><option>Out of Stock</option></select>
-          </div>
+          <div><label for="p-title">Title *</label><input id="p-title" required maxlength="120" /></div>
+          <div><label for="p-cat">Product type *</label>
+            <select id="p-cat"><option>Phones</option><option>Computers</option><option>Electronics</option><option>Clothes</option><option>Accessories</option><option>Home &amp; Living</option><option>Other</option></select></div>
+          <div><label for="p-stock">Stock</label><select id="p-stock"><option>In Stock</option><option>Out of Stock</option></select></div>
         </div>
-        <div style="margin-bottom:12px"><label>Description *</label><textarea id="p-desc" rows="3" required placeholder="Product details..."></textarea></div>
         <div class="grid">
-          <div><label>Specifications</label><textarea id="p-specs" rows="2" placeholder="RAM: 8GB&#10;Storage: 128GB"></textarea></div>
-          <div><label>Delivery Information</label><textarea id="p-delivery" rows="2" placeholder="Free delivery in Jimma, 1-2 days"></textarea></div>
+          <div><label for="p-price">Price (ETB) *</label><input id="p-price" type="number" min="1" step="any" required /></div>
+          <div><label for="p-old">Old price (ETB, optional)</label><input id="p-old" type="number" min="1" step="any" /></div>
         </div>
-        <div style="margin-bottom:12px"><label>Product Images * (JPG/PNG/WebP, max 5 MB each)</label>
-          <input id="p-images" type="file" accept="image/jpeg,image/png,image/webp" multiple required onchange="previewFiles(this)" />
-          <div id="p-previews" class="thumbs" style="margin-top:8px"></div>
+        <label for="p-desc">Description *</label><textarea id="p-desc" rows="3" required></textarea>
+        <div class="grid" style="margin-top:12px">
+          <div><label for="p-spec">Specifications</label><textarea id="p-spec" rows="3" placeholder="One per line, e.g. RAM: 8GB"></textarea></div>
+          <div><label for="p-del">Delivery information</label><textarea id="p-del" rows="3" placeholder="Leave empty for the default text"></textarea></div>
         </div>
-        <div id="p-prog" class="hidden" style="margin-bottom:12px"><div class="meta" id="p-prog-t">Uploading...</div><div class="bar2"><i id="p-prog-b"></i></div></div>
-        <button class="btn p" id="p-submit" type="submit">PUBLISH PRODUCT</button>
+        <label for="p-imgs">Images from your device (JPG/PNG/WebP, max 5 MB each) *</label>
+        <input id="p-imgs" type="file" accept="image/jpeg,image/png,image/webp" multiple required />
+        <div class="imgs" id="p-prev"></div>
+        <div class="prog" id="p-prog" hidden><i></i></div>
+        <div class="acts"><button class="btn pri" id="p-btn">Publish product</button></div>
       </form>
-    </div>
-    <h2>All Products</h2>
-    <div id="products-list" class="pgrid"></div>
-  </section>
-</main>
+    </section>
+  </main>
+</div>
+<div id="toast" hidden></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getFirestore, collection, doc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, serverTimestamp }
-  from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, updateDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+// ===== CONFIG =====
+const ADMIN_EMAIL = "admin@tijara.app";   // <-- the admin user you create in Firebase Authentication
+const ADMIN_PASSWORD = "CHANGE_ME_PASSWORD"; // <-- its password (the page signs in automatically)
 const firebaseConfig = {
   apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
   authDomain: "my-tiktok-cbd6f.firebaseapp.com",
@@ -140,248 +126,247 @@ const firebaseConfig = {
   appId: "1:964441294320:web:4c8da74a0cee8ed2644935"
 };
 const SUPABASE_URL = "https://akoddbuemubeorwfwonv.supabase.co";
-const SUPABASE_KEY = "sb_publishable_e433Ao5lccy9spSTVpMqOw_hw25ae_f";
+const SUPABASE_ANON_KEY = "sb_publishable_e433Ao5lccy9spSTVpMqOw_hw25ae_f";
 const SUPABASE_BUCKET = "campaign-images";
 
-const ORDER_FLOW = ["Pending","Accepted","Preparing","Out for Delivery","Delivered"];
-const db = getFirestore(initializeApp(firebaseConfig));
-
-const S = { orders: [], offers: [], products: [], orderFilter: "All", offerFilter: "All", files: [], busy: false };
-
-const esc = v => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
-const etb = n => `${(Number(n)||0).toLocaleString("en-US",{maximumFractionDigits:2})} ETB`;
+const fbApp = initializeApp(firebaseConfig);
+const auth = getAuth(fbApp), db = getFirestore(fbApp);
 const $ = id => document.getElementById(id);
-const gid = p => `${p}-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2,8).toUpperCase()}`;
-const ms = t => (t && typeof t.toMillis === "function") ? t.toMillis() : 0;
-const when = t => { if(!t) return "Just now"; const d = typeof t.toDate==="function"?t.toDate():new Date(t); return isNaN(d)?"Just now":d.toLocaleString("en-US",{month:"short",day:"numeric",year:"numeric",hour:"2-digit",minute:"2-digit"}); };
+const ORDER_STATUSES = ["Pending", "Accepted", "Preparing", "Out for Delivery", "Delivered", "Cancelled"];
+const S = { orders: [], offers: [], products: [], unsub: [] };
 
-function toast(msg){ const e=document.createElement("div"); e.className="toast"; e.textContent=msg; $("toasts").appendChild(e); setTimeout(()=>e.remove(),3400); }
-function badge(text,kind){ return `<span class="badge b-${kind}">${esc(text)}</span>`; }
-async function guard(fn){ try{ await fn(); }catch(e){ console.error(e); toast(e.code==="permission-denied" ? "Permission denied: update Firestore rules for admin." : (e.message||"Something went wrong")); } }
-async function notify(userId, title, message, type, relatedId){
-  if(!userId) return;
-  try{ await addDoc(collection(db,"notifications"),{notificationId:gid("NOTIF"),userId,title,message,type,relatedId:relatedId||"",isRead:false,createdAt:serverTimestamp()}); }catch(_){}
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const etb = n => `${(Number(n) || 0).toLocaleString("en-US", { maximumFractionDigits: 2 })} ETB`;
+const ms = t => (t && t.toMillis ? t.toMillis() : 0);
+const when = t => t && t.toDate ? t.toDate().toLocaleString("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "Just now";
+const gid = p => `${p}-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+const byNew = (a, b) => ms(b.createdAt) - ms(a.createdAt);
+function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3200); }
+function badge(text, kind) { return `<span class="badge b-${kind}">${esc(text)}</span>`; }
+
+async function notify(userId, title, message, type, relatedId) {
+  if (!userId) return;
+  try { await addDoc(collection(db, "notifications"), { notificationId: gid("NOTIF"), userId, title, message, type, relatedId, isRead: false, createdAt: serverTimestamp() }); } catch (e) { console.warn(e); }
 }
 
-// ===== Supabase upload (same REST method as HAWME) =====
-async function uploadImage(file){
-  const ext=(file.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,"")||"jpg";
-  const path=`offers/tijara-products_admin_${Date.now()}_${Math.random().toString(36).slice(2,7)}.${ext}`;
-  const url=`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${path}`;
-  const base={apikey:SUPABASE_KEY,Authorization:`Bearer ${SUPABASE_KEY}`,"Content-Type":file.type||"image/jpeg"};
-  let r, lastErr;
-  for(const extra of [{"x-upsert":"true"},{}]){   // retry once without the upsert header
-    try{ r=await fetch(url,{method:"POST",headers:{...base,...extra},body:file}); lastErr=null; break; }
-    catch(e){ lastErr=e; }
-  }
-  if(lastErr){ throw new Error(`Cannot reach Supabase (${lastErr.message}). Check internet, ad-blocker/VPN, and open this page in a normal browser (Chrome/Safari), not a preview.`); }
-  if(!r.ok){ throw new Error(`Image upload failed (${r.status}). ${(await r.text()).slice(0,100)}`); }
+// ===== Upload (same method as your store) =====
+async function upload(file, tag) {
+  if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) throw new Error(`${file.name}: only JPG, PNG or WebP.`);
+  if (file.size > 5 * 1024 * 1024) throw new Error(`${file.name}: larger than 5 MB.`);
+  const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+  const path = `offers/${tag}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+  const r = await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${path}`, {
+    method: "POST",
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": file.type, "x-upsert": "true" },
+    body: file
+  });
+  if (!r.ok) throw new Error(`Upload failed (${r.status}): ${(await r.text()).slice(0, 100)}`);
   return `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/${path}`;
 }
 
+// ===== Auto sign-in (no login screen) =====
+signInWithEmailAndPassword(auth, ADMIN_EMAIL, ADMIN_PASSWORD).then(startListeners).catch(() => {
+  const err = $("l-err");
+  err.textContent = "Could not connect to the admin account. Check ADMIN_EMAIL and ADMIN_PASSWORD at the top of the script.";
+  err.hidden = false;
+});
+
+function listen(name, key, render) {
+  S.unsub.push(onSnapshot(collection(db, name), snap => {
+    S[key] = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byNew);
+    render();
+  }, err => { console.error(name, err); toast(`Cannot read ${name}. Check Firestore rules.`); }));
+}
+function startListeners() { listen("orders", "orders", renderOrders); listen("selling_submissions", "offers", renderOffers); listen("products", "products", renderProducts); }
+
 // ===== Tabs =====
-window.showTab = t => {
-  ["orders","offers","products"].forEach(x=>{ $("tab-"+x).classList.toggle("hidden",x!==t); });
-  document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));
+$("tabs").onclick = e => {
+  const b = e.target.closest(".tab"); if (!b) return;
+  document.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t === b));
+  ["orders", "offers", "products", "add"].forEach(t => $("t-" + t).hidden = t !== b.dataset.t);
 };
-window.zoom = u => { $("lb-img").src=u; $("lightbox").classList.remove("hidden"); };
+$("o-filter").innerHTML += ORDER_STATUSES.map(s => `<option>${s}</option>`).join("");
+$("o-filter").onchange = renderOrders;
+function setCount(id, n) { const el = $(id); el.textContent = n; el.hidden = !n; }
 
-// ===== Stats / counts =====
-function renderStats(){
-  const pendO=S.orders.filter(o=>(o.orderStatus||"Pending")==="Pending").length;
-  const pendS=S.offers.filter(o=>(o.status||"pending_review")==="pending_review").length;
-  const revenue=S.orders.filter(o=>o.orderStatus==="Delivered").reduce((a,o)=>a+(Number(o.totalPrice)||0),0);
-  const active=S.products.filter(p=>p.status==="active").length;
-  $("stats").innerHTML=[["Total Orders",S.orders.length],["Pending Orders",pendO],["Delivered Revenue",etb(revenue)],["Selling Offers",S.offers.length],["Active Products",active]]
-    .map(([k,v])=>`<div class="stat"><small>${k}</small><div>${v}</div></div>`).join("");
-  const a=$("n-orders"); a.textContent=pendO; a.classList.toggle("hidden",!pendO);
-  const b=$("n-offers"); b.textContent=pendS; b.classList.toggle("hidden",!pendS);
-}
-
-// ===== ORDERS =====
-function orderBadge(s){ s=s||"Pending"; return badge(s, s==="Delivered"?"ok":s==="Cancelled"?"bad":s==="Pending"?"warn":"blue"); }
-function payBadge(s){ s=s||"Pending Verification"; const l=s.toLowerCase(); return badge(s,(l.includes("verified")||l.includes("paid"))&&!l.includes("unpaid")?"ok":"warn"); }
-
-function renderOrders(){
-  const statuses=["All",...ORDER_FLOW,"Cancelled"];
-  $("order-chips").innerHTML=statuses.map(s=>`<button class="chip ${S.orderFilter===s?"on":""}" onclick="setOrderFilter('${s}')">${s}</button>`).join("");
-  const list=S.orders.filter(o=>S.orderFilter==="All"||(o.orderStatus||"Pending")===S.orderFilter);
-  if(!list.length){ $("orders-list").innerHTML=`<div class="empty">No orders here yet.</div>`; return; }
-  $("orders-list").innerHTML=list.map(o=>{
-    const st=o.orderStatus||"Pending", idx=ORDER_FLOW.indexOf(st), next=ORDER_FLOW[idx+1];
-    const map=(o.latitude!=null&&o.longitude!=null)?`<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${o.latitude},${o.longitude}">Open GPS Map</a>`:"";
-    const proof=o.paymentProofUrl?`<a class="btn" target="_blank" rel="noopener" href="${esc(o.paymentProofUrl)}">View Payment Proof</a>`:"";
-    const verify=(o.paymentMethod&&o.paymentMethod!=="COD"&&!String(o.paymentStatus||"").toLowerCase().includes("verified"))?`<button class="btn p" onclick="setPay('${o.id}','Verified')">Verify Payment</button>`:"";
-    const finalAct = (st==="Cancelled"||st==="Delivered") ? "" :
-      `${next?`<button class="btn p" onclick="setOrder('${o.id}','${next}')">${st==="Pending"?"Accept Order":"Mark "+next}</button>`:""}<button class="btn d" onclick="setOrder('${o.id}','Cancelled')">Cancel Order</button>`;
+// ===== Orders =====
+function renderOrders() {
+  setCount("c-orders", S.orders.filter(o => o.orderStatus === "Pending").length);
+  const f = $("o-filter").value;
+  const list = S.orders.filter(o => f === "all" || o.orderStatus === f);
+  $("orders").innerHTML = list.length ? list.map(o => {
+    const st = o.orderStatus || "Pending";
+    const stKind = st === "Delivered" ? "ok" : st === "Cancelled" ? "bad" : st === "Pending" ? "warn" : "blue";
+    const pay = String(o.paymentStatus || "");
+    const payKind = /verified|paid on/i.test(pay) ? "ok" : "warn";
+    const maps = o.latitude != null && o.longitude != null ? `<a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${o.latitude},${o.longitude}">Open GPS on map</a>` : "No GPS pinned";
     return `<div class="card"><div class="row">
-      <img src="${esc(o.productImage||"")}" alt="" style="width:76px;height:76px;object-fit:cover;border-radius:12px;background:var(--bg2);cursor:pointer" onclick="zoom('${esc(o.productImage||"")}')"/>
+      <img class="thumb" src="${esc(o.productImage)}" alt="" />
       <div class="grow">
-        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>${esc(o.productTitle)}</h3><span>${orderBadge(st)} ${payBadge(o.paymentStatus)}</span></div>
-        <div class="id">Order <b>${esc(o.orderId||o.id)}</b> · ${esc(when(o.createdAt))}</div>
-        <div class="meta">Qty <b>${esc(o.quantity||1)}</b> × ${esc(etb(o.unitPrice))} = <b>${esc(etb(o.totalPrice))}</b> · Payment <b>${esc(o.paymentMethod||"COD")}</b></div>
-        <div class="meta">Customer: <b>${esc(o.customerName)}</b> · Phone: <b><a style="color:var(--cyan)" href="tel:${esc(o.customerPhone)}">${esc(o.customerPhone)}</a></b></div>
-        <div class="meta">Delivery: <b>${esc(o.deliveryLocation)}</b></div>
-        ${o.paymentPhone?`<div class="meta">Payer phone: <b>${esc(o.paymentPhone)}</b>${o.transactionReference?` · Ref: <b>${esc(o.transactionReference)}</b>`:""}</div>`:""}
-      </div></div>
-      <div class="acts">${finalAct}${verify}${map}${proof}<a class="btn" href="tel:${esc(o.customerPhone)}">Call</a></div></div>`;
-  }).join("");
+        <div class="row" style="justify-content:space-between;align-items:center"><h3>${esc(o.productTitle)}</h3>${badge(st, stKind)}</div>
+        <div class="dim">${esc(o.orderId || o.id)} · ${when(o.createdAt)}</div>
+        <div class="kv">
+          <span>Quantity</span><span>${esc(o.quantity)} × ${etb(o.unitPrice)}</span>
+          <span>Total</span><strong>${etb(o.totalPrice)}</strong>
+          <span>Customer</span><span>${esc(o.customerName)}</span>
+          <span>Phone</span><span><a href="tel:${esc(o.customerPhone)}">${esc(o.customerPhone)}</a></span>
+          <span>Deliver to</span><span>${esc(o.deliveryLocation)}</span>
+          <span>GPS</span><span>${maps}</span>
+          <span>Payment</span><span>${esc(o.paymentMethod)} ${badge(pay || "Unpaid", payKind)}</span>
+          ${o.paymentMethod !== "COD" ? `<span>Sender phone</span><span>${esc(o.paymentPhone)}</span><span>Reference</span><span>${esc(o.transactionReference || "-")}</span>` : ""}
+        </div>
+        ${o.paymentProofUrl ? `<div class="imgs"><a target="_blank" rel="noopener" href="${esc(o.paymentProofUrl)}"><img src="${esc(o.paymentProofUrl)}" alt="Payment proof" /></a></div>` : ""}
+        <div class="acts">
+          <select data-oid="${esc(o.id)}" class="o-status">${ORDER_STATUSES.map(s => `<option ${s === st ? "selected" : ""}>${s}</option>`).join("")}</select>
+          ${o.paymentMethod !== "COD" && !/verified/i.test(pay) ? `<button class="btn ok" data-verify="${esc(o.id)}">Verify payment</button>` : ""}
+          <button class="btn bad" data-delorder="${esc(o.id)}">Delete</button>
+        </div>
+      </div></div></div>`;
+  }).join("") : `<p class="mut">No orders here yet.</p>`;
 }
-window.setOrderFilter=f=>{S.orderFilter=f;renderOrders();};
-window.setOrder=(id,status)=>guard(async()=>{
-  const o=S.orders.find(x=>x.id===id); if(!o) return;
-  if(status==="Cancelled" && !confirm("Cancel this order?")) return;
-  await updateDoc(doc(db,"orders",id),{orderStatus:status,updatedAt:serverTimestamp()});
-  await notify(o.userId,"Order "+status,`Your order ${o.orderId||id} for ${o.productTitle} is now ${status}.`,"order",o.orderId||id);
-  toast(`Order marked ${status}`);
-});
-window.setPay=(id,status)=>guard(async()=>{
-  const o=S.orders.find(x=>x.id===id); if(!o) return;
-  await updateDoc(doc(db,"orders",id),{paymentStatus:status,updatedAt:serverTimestamp()});
-  await notify(o.userId,"Payment Verified",`Your payment for order ${o.orderId||id} was verified.`,"order",o.orderId||id);
-  toast("Payment verified");
-});
+$("orders").onchange = async e => {
+  if (!e.target.classList.contains("o-status")) return;
+  const o = S.orders.find(x => x.id === e.target.dataset.oid); if (!o) return;
+  const status = e.target.value, patch = { orderStatus: status, updatedAt: serverTimestamp() };
+  if (status === "Delivered" && o.paymentMethod === "COD") patch.paymentStatus = "Paid on Delivery";
+  try {
+    await updateDoc(doc(db, "orders", o.id), patch);
+    await notify(o.userId, "Order update", `Your order ${o.orderId || o.id} is now: ${status}.`, "order", o.id);
+    toast(`Order set to ${status}`);
+  } catch (x) { toast("Update failed: " + x.message); }
+};
+$("orders").onclick = async e => {
+  const v = e.target.dataset.verify, d = e.target.dataset.delorder;
+  try {
+    if (v) {
+      const o = S.orders.find(x => x.id === v);
+      await updateDoc(doc(db, "orders", v), { paymentStatus: "Verified", updatedAt: serverTimestamp() });
+      await notify(o.userId, "Payment verified", `Payment for order ${o.orderId || v} was verified.`, "order", v);
+      toast("Payment verified");
+    } else if (d && confirm("Delete this order permanently?")) { await deleteDoc(doc(db, "orders", d)); toast("Order deleted"); }
+  } catch (x) { toast("Failed: " + x.message); }
+};
 
-// ===== SELLING OFFERS =====
-function offerBadge(s){ s=(s||"pending_review").toLowerCase(); const m={pending_review:["Under Review","warn"],approved:["Approved","blue"],listed:["Listed","blue"],sold:["Sold","ok"],rejected:["Rejected","bad"]}[s]||[s,"warn"]; return badge(m[0],m[1]); }
-function renderOffers(){
-  const fl=["All","pending_review","listed","sold","rejected"];
-  const label={All:"All",pending_review:"Under Review",listed:"Listed",sold:"Sold",rejected:"Rejected"};
-  $("offer-chips").innerHTML=fl.map(s=>`<button class="chip ${S.offerFilter===s?"on":""}" onclick="setOfferFilter('${s}')">${label[s]}</button>`).join("");
-  const list=S.offers.filter(o=>S.offerFilter==="All"||(o.status||"pending_review")===S.offerFilter||(S.offerFilter==="listed"&&o.status==="approved"));
-  if(!list.length){ $("offers-list").innerHTML=`<div class="empty">No selling offers here yet.</div>`; return; }
-  $("offers-list").innerHTML=list.map(o=>{
-    const st=(o.status||"pending_review").toLowerCase();
-    const imgs=(o.images||[]).map(u=>`<img src="${esc(u)}" alt="" onclick="zoom('${esc(u)}')"/>`).join("");
-    const acts=[];
-    if(st==="pending_review") acts.push(`<button class="btn p" onclick="offerList('${o.id}')">Accept &amp; List Product</button>`,`<button class="btn" onclick="offerStatus('${o.id}','approved')">Approve Only</button>`,`<button class="btn d" onclick="offerStatus('${o.id}','rejected')">Reject</button>`);
-    if(st==="approved"||st==="listed") acts.push(`<button class="btn p" onclick="offerSold('${o.id}')">Mark as Sold</button>`);
-    if(st==="approved") acts.push(`<button class="btn" onclick="offerList('${o.id}')">List Product</button>`);
-    acts.push(`<button class="btn" onclick="offerNote('${o.id}')">Add Note</button>`,`<a class="btn" href="tel:${esc(o.sellerPhone)}">Call Seller</a>`,`<button class="btn d" onclick="offerDelete('${o.id}')">Delete</button>`);
+// ===== Selling offers =====
+function renderOffers() {
+  setCount("c-offers", S.offers.filter(o => (o.status || "pending_review") === "pending_review").length);
+  $("offers").innerHTML = S.offers.length ? S.offers.map(o => {
+    const st = String(o.status || "pending_review");
+    const kind = st === "sold" ? "ok" : st === "rejected" ? "bad" : st === "pending_review" ? "warn" : "blue";
+    const label = st === "pending_review" ? "Under review" : st;
+    const btns = [];
+    if (st === "pending_review") btns.push(`<button class="btn ok" data-a="approve" data-id="${esc(o.id)}">Approve</button>`, `<button class="btn bad" data-a="reject" data-id="${esc(o.id)}">Reject</button>`);
+    if (st === "pending_review" || st === "approved") btns.push(`<button class="btn pri" data-a="list" data-id="${esc(o.id)}">List in store</button>`);
+    if (st === "approved" || st === "listed") btns.push(`<button class="btn ok" data-a="sold" data-id="${esc(o.id)}">Mark as sold</button>`);
+    btns.push(`<button class="btn bad" data-a="del" data-id="${esc(o.id)}">Delete</button>`);
     return `<div class="card"><div class="row"><div class="grow">
-      <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>${esc(o.productName)}</h3>${offerBadge(st)}</div>
-      <div class="id">Offer <b>${esc(o.offerId||o.id)}</b> · ${esc(when(o.createdAt))}</div>
-      <div class="meta">Expected price <b>${esc(etb(o.expectedPrice))}</b> · ${esc(o.category)} · ${esc(o.condition)}</div>
-      <div class="meta">Seller: <b>${esc(o.sellerName)}</b> · Phone: <b><a style="color:var(--cyan)" href="tel:${esc(o.sellerPhone)}">${esc(o.sellerPhone)}</a></b></div>
-      <div class="meta">${esc(o.description)}</div>
-      ${o.additionalInfo?`<div class="meta">Extra: ${esc(o.additionalInfo)}</div>`:""}
-      ${o.adminNotes?`<div class="meta">Admin note: <b>${esc(o.adminNotes)}</b></div>`:""}
-      </div></div><div class="thumbs" style="margin-top:10px">${imgs}</div><div class="acts">${acts.join("")}</div></div>`;
-  }).join("");
+      <div class="row" style="justify-content:space-between;align-items:center"><h3>${esc(o.productName)}</h3>${badge(label, kind)}</div>
+      <div class="dim">${esc(o.offerId || o.id)} · ${when(o.createdAt)}</div>
+      <div class="kv">
+        <span>Seller</span><span>${esc(o.sellerName)}</span>
+        <span>Phone</span><span><a href="tel:${esc(o.sellerPhone)}">${esc(o.sellerPhone)}</a></span>
+        <span>Asking price</span><strong>${etb(o.expectedPrice)}</strong>
+        <span>Category</span><span>${esc(o.category)} · ${esc(o.condition)}</span>
+        <span>Description</span><span>${esc(o.description)}</span>
+        ${o.additionalInfo ? `<span>Extra info</span><span>${esc(o.additionalInfo)}</span>` : ""}
+        ${o.adminNotes ? `<span>Your note</span><span>${esc(o.adminNotes)}</span>` : ""}
+      </div>
+      <div class="imgs">${(o.images || []).map(u => `<a target="_blank" rel="noopener" href="${esc(u)}"><img src="${esc(u)}" alt="" /></a>`).join("")}</div>
+      <div class="acts">${btns.join("")}</div></div></div></div>`;
+  }).join("") : `<p class="mut">No selling offers yet.</p>`;
 }
-window.setOfferFilter=f=>{S.offerFilter=f;renderOffers();};
-window.offerStatus=(id,status)=>guard(async()=>{
-  const o=S.offers.find(x=>x.id===id); if(!o) return;
-  await updateDoc(doc(db,"selling_submissions",id),{status,updatedAt:serverTimestamp()});
-  await notify(o.userId,status==="rejected"?"Offer Rejected":"Offer Approved",`Your offer ${o.offerId||id} for ${o.productName} was ${status}.`,"selling",o.offerId||id);
-  toast(`Offer ${status}`);
-});
-window.offerList=id=>guard(async()=>{
-  const o=S.offers.find(x=>x.id===id); if(!o) return;
-  const pid=gid("PROD");
-  await setDoc(doc(db,"products",pid),{
-    productId:pid,title:o.productName,description:o.description||"",category:o.category||"Other",
-    price:Number(o.expectedPrice)||0,oldPrice:null,discount:0,images:o.images||[],
-    specifications:`Condition: ${o.condition||"Used"}`,deliveryInfo:"",stockStatus:"In Stock",
-    status:"active",approvalStatus:"approved",sourceOfferId:o.offerId||id,createdAt:serverTimestamp()
-  });
-  await updateDoc(doc(db,"selling_submissions",id),{status:"listed",listedProductId:pid,updatedAt:serverTimestamp()});
-  await notify(o.userId,"Product Listed",`Your product ${o.productName} has been approved and listed on Tijara Store!`,"selling",o.offerId||id);
-  toast("Offer accepted and product listed");
-});
-window.offerSold=id=>guard(async()=>{
-  const o=S.offers.find(x=>x.id===id); if(!o) return;
-  if(!confirm("Mark this item as sold?")) return;
-  await updateDoc(doc(db,"selling_submissions",id),{status:"sold",soldAt:serverTimestamp(),updatedAt:serverTimestamp()});
-  if(o.listedProductId){ try{ await updateDoc(doc(db,"products",o.listedProductId),{stockStatus:"Out of Stock"}); }catch(_){} }
-  await notify(o.userId,"Product Sold",`Congratulations! Your product ${o.productName} has been sold.`,"selling",o.offerId||id);
-  toast("Marked as sold");
-});
-window.offerNote=id=>guard(async()=>{
-  const o=S.offers.find(x=>x.id===id); const n=prompt("Note shown to the seller:",o?.adminNotes||""); if(n===null) return;
-  await updateDoc(doc(db,"selling_submissions",id),{adminNotes:n.trim(),updatedAt:serverTimestamp()}); toast("Note saved");
-});
-window.offerDelete=id=>guard(async()=>{
-  if(!confirm("Delete this selling offer permanently?")) return;
-  await deleteDoc(doc(db,"selling_submissions",id)); toast("Offer deleted");
-});
-
-// ===== PRODUCTS =====
-window.previewFiles=input=>{
-  const files=[...input.files], box=$("p-previews"); box.innerHTML=""; S.files=[];
-  for(const f of files){
-    if(!["image/jpeg","image/png","image/webp"].includes(f.type)||f.size>5*1024*1024){ toast(`${f.name}: only JPG/PNG/WebP up to 5 MB`); input.value=""; return; }
-  }
-  S.files=files; files.forEach(f=>{ const i=document.createElement("img"); i.src=URL.createObjectURL(f); box.appendChild(i); });
+$("offers").onclick = async e => {
+  const a = e.target.dataset.a; if (!a) return;
+  const o = S.offers.find(x => x.id === e.target.dataset.id); if (!o) return;
+  const ref = doc(db, "selling_submissions", o.id), ts = serverTimestamp();
+  try {
+    if (a === "approve") {
+      await updateDoc(ref, { status: "approved", updatedAt: ts });
+      await notify(o.userId, "Offer approved", `Your offer for ${o.productName} was approved. We will contact you.`, "selling", o.id);
+    } else if (a === "reject") {
+      const note = prompt("Reason for rejection (the seller will see it):", "");
+      if (note === null) return;
+      await updateDoc(ref, { status: "rejected", adminNotes: note, updatedAt: ts });
+      await notify(o.userId, "Offer rejected", `Your offer for ${o.productName} was not accepted. ${note}`, "selling", o.id);
+    } else if (a === "list") {
+      const price = Number(prompt(`Selling price in the store (ETB). Seller asked ${o.expectedPrice}:`, o.expectedPrice));
+      if (!Number.isFinite(price) || price <= 0) return;
+      const pid = gid("PRD");
+      await setDoc(doc(db, "products", pid), {
+        productId: pid, title: o.productName, description: o.description || "", category: o.category || "Other",
+        price, oldPrice: null, discount: 0, images: o.images || [], specifications: `Condition: ${o.condition || "Used"}`,
+        deliveryInfo: "", stockStatus: "In Stock", status: "active", approvalStatus: "approved", sourceOfferId: o.id, createdAt: ts, updatedAt: ts
+      });
+      await updateDoc(ref, { status: "listed", listedProductId: pid, updatedAt: ts });
+      await notify(o.userId, "Product listed", `Your ${o.productName} is now listed on Tijara Store!`, "selling", o.id);
+    } else if (a === "sold") {
+      await updateDoc(ref, { status: "sold", soldAt: ts, updatedAt: ts });
+      if (o.listedProductId) { try { await updateDoc(doc(db, "products", o.listedProductId), { stockStatus: "Out of Stock", updatedAt: ts }); } catch (_) {} }
+      await notify(o.userId, "Product sold", `Congratulations! Your ${o.productName} has been sold.`, "selling", o.id);
+    } else if (a === "del") { if (!confirm("Delete this offer permanently?")) return; await deleteDoc(ref); }
+    toast("Done");
+  } catch (x) { toast("Failed: " + x.message); }
 };
-window.addProduct=async e=>{
-  e.preventDefault(); if(S.busy) return;
-  if(!S.files.length){ toast("Select at least one image"); return; }
-  const price=Number($("p-price").value), oldRaw=$("p-old").value, oldPrice=oldRaw?Number(oldRaw):null;
-  if(!(price>0)){ toast("Enter a valid price"); return; }
-  S.busy=true; const btn=$("p-submit"); btn.disabled=true; btn.textContent="Publishing...";
-  $("p-prog").classList.remove("hidden");
-  try{
-    const urls=[];
-    for(let i=0;i<S.files.length;i++){
-      $("p-prog-t").textContent=`Uploading image ${i+1} of ${S.files.length}...`;
-      urls.push(await uploadImage(S.files[i]));
-      $("p-prog-b").style.width=Math.round(((i+1)/S.files.length)*100)+"%";
+
+// ===== Products =====
+function renderProducts() {
+  $("products").innerHTML = S.products.length ? S.products.map(p => {
+    const hidden = p.status !== "active", out = /out/i.test(p.stockStatus || "");
+    return `<div class="card"><div class="row">
+      <img class="thumb" src="${esc((p.images || [])[0] || "")}" alt="" />
+      <div class="grow">
+        <div class="row" style="justify-content:space-between;align-items:center"><h3>${esc(p.title)}</h3>
+          <span>${badge(hidden ? "Hidden" : "Live", hidden ? "warn" : "ok")} ${badge(p.stockStatus || "In Stock", out ? "bad" : "ok")}</span></div>
+        <div class="dim">${esc(p.category)} · ${when(p.createdAt)}</div>
+        <div style="margin-top:6px"><strong>${etb(p.price)}</strong> ${p.oldPrice ? `<s class="dim">${etb(p.oldPrice)}</s>` : ""} ${p.discount > 0 ? badge(p.discount + "% off", "blue") : ""}</div>
+        <div class="acts">
+          <button class="btn" data-pa="stock" data-id="${esc(p.id)}">${out ? "Mark in stock" : "Mark out of stock"}</button>
+          <button class="btn" data-pa="vis" data-id="${esc(p.id)}">${hidden ? "Show in store" : "Hide from store"}</button>
+          <button class="btn bad" data-pa="del" data-id="${esc(p.id)}">Delete</button>
+        </div></div></div></div>`;
+  }).join("") : `<p class="mut">No products yet. Use "Add product".</p>`;
+}
+$("products").onclick = async e => {
+  const a = e.target.dataset.pa; if (!a) return;
+  const p = S.products.find(x => x.id === e.target.dataset.id); if (!p) return;
+  const ref = doc(db, "products", p.id);
+  try {
+    if (a === "del") { if (!confirm(`Delete "${p.title}" permanently?`)) return; await deleteDoc(ref); toast("Product deleted"); }
+    else if (a === "stock") await updateDoc(ref, { stockStatus: /out/i.test(p.stockStatus || "") ? "In Stock" : "Out of Stock", updatedAt: serverTimestamp() });
+    else if (a === "vis") await updateDoc(ref, { status: p.status === "active" ? "inactive" : "active", updatedAt: serverTimestamp() });
+  } catch (x) { toast("Failed: " + x.message); }
+};
+
+// ===== Add product =====
+$("p-imgs").onchange = e => {
+  const w = $("p-prev"); w.innerHTML = "";
+  [...e.target.files].forEach(f => { const i = document.createElement("img"); i.src = URL.createObjectURL(f); w.appendChild(i); });
+};
+$("add-form").onsubmit = async e => {
+  e.preventDefault();
+  const files = [...$("p-imgs").files], price = Number($("p-price").value), oldRaw = $("p-old").value;
+  const oldPrice = oldRaw ? Number(oldRaw) : null;
+  if (!files.length) return toast("Choose at least one image.");
+  if (oldPrice && oldPrice <= price) return toast("Old price must be higher than the price.");
+  const btn = $("p-btn"), prog = $("p-prog"); btn.disabled = true; btn.textContent = "Uploading..."; prog.hidden = false;
+  try {
+    const urls = [];
+    for (let i = 0; i < files.length; i++) {
+      urls.push(await upload(files[i], "product"));
+      prog.firstElementChild.style.width = `${Math.round(((i + 1) / files.length) * 100)}%`;
     }
-    const discount=(oldPrice&&oldPrice>price)?Math.round(((oldPrice-price)/oldPrice)*100):0;
-    const pid=gid("PROD");
-    await setDoc(doc(db,"products",pid),{
-      productId:pid,title:$("p-title").value.trim(),description:$("p-desc").value.trim(),category:$("p-category").value,
-      price,oldPrice,discount,images:urls,specifications:$("p-specs").value.trim(),deliveryInfo:$("p-delivery").value.trim(),
-      stockStatus:$("p-stock").value,status:"active",approvalStatus:"approved",createdAt:serverTimestamp()
+    const discount = oldPrice ? Math.round(((oldPrice - price) / oldPrice) * 100) : 0;
+    const pid = gid("PRD");
+    await setDoc(doc(db, "products", pid), {
+      productId: pid, title: $("p-title").value.trim(), description: $("p-desc").value.trim(), category: $("p-cat").value,
+      price, oldPrice, discount, images: urls, specifications: $("p-spec").value.trim(), deliveryInfo: $("p-del").value.trim(),
+      stockStatus: $("p-stock").value, status: "active", approvalStatus: "approved", createdAt: serverTimestamp(), updatedAt: serverTimestamp()
     });
-    $("product-form").reset(); $("p-previews").innerHTML=""; S.files=[]; toast("Product published");
-  }catch(err){ console.error(err); toast(err.code==="permission-denied"?"Permission denied: update Firestore rules for admin.":(err.message||"Failed to publish")); }
-  finally{ S.busy=false; btn.disabled=false; btn.textContent="PUBLISH PRODUCT"; $("p-prog").classList.add("hidden"); $("p-prog-b").style.width="0"; }
+    toast("Product published"); e.target.reset(); $("p-prev").innerHTML = "";
+    document.querySelector('[data-t="products"]').click();
+  } catch (x) { toast(x.message || "Failed to publish."); }
+  btn.disabled = false; btn.textContent = "Publish product"; prog.hidden = true; prog.firstElementChild.style.width = "0";
 };
-function renderProducts(){
-  if(!S.products.length){ $("products-list").innerHTML=`<div class="empty" style="grid-column:1/-1">No products yet. Post your first one above.</div>`; return; }
-  $("products-list").innerHTML=S.products.map(p=>{
-    const out=String(p.stockStatus||"").toLowerCase().includes("out"), hidden=p.status!=="active";
-    return `<div class="card pcard" style="margin:0">
-      ${p.images&&p.images[0]?`<img src="${esc(p.images[0])}" alt="" onclick="zoom('${esc(p.images[0])}')" style="cursor:pointer"/>`:""}
-      <h3>${esc(p.title)}</h3>
-      <div class="meta"><b>${esc(etb(p.price))}</b>${p.oldPrice?` <s style="color:var(--muted)">${esc(etb(p.oldPrice))}</s>`:""} · ${esc(p.category)}</div>
-      <div style="margin-top:6px">${badge(out?"Out of Stock":"In Stock",out?"bad":"ok")} ${hidden?badge("Hidden","warn"):badge("Live","blue")}</div>
-      <div class="acts">
-        <button class="btn" onclick="editPrice('${p.id}')">Edit Price</button>
-        <button class="btn" onclick="toggleStock('${p.id}')">${out?"Set In Stock":"Set Out of Stock"}</button>
-        <button class="btn" onclick="toggleLive('${p.id}')">${hidden?"Show":"Hide"}</button>
-        <button class="btn d" onclick="delProduct('${p.id}')">Delete</button>
-      </div></div>`;
-  }).join("");
-}
-window.editPrice=id=>guard(async()=>{
-  const p=S.products.find(x=>x.id===id); const v=prompt("New price (ETB):",p?.price); if(v===null) return;
-  const price=Number(v); if(!(price>0)){ toast("Invalid price"); return; }
-  const old=p.oldPrice&&p.oldPrice>price?p.oldPrice:null;
-  await updateDoc(doc(db,"products",id),{price,oldPrice:old,discount:old?Math.round(((old-price)/old)*100):0}); toast("Price updated");
-});
-window.toggleStock=id=>guard(async()=>{ const p=S.products.find(x=>x.id===id); const out=String(p.stockStatus||"").toLowerCase().includes("out"); await updateDoc(doc(db,"products",id),{stockStatus:out?"In Stock":"Out of Stock"}); });
-window.toggleLive=id=>guard(async()=>{ const p=S.products.find(x=>x.id===id); await updateDoc(doc(db,"products",id),{status:p.status==="active"?"inactive":"active"}); });
-window.delProduct=id=>guard(async()=>{ if(!confirm("Delete this product permanently?")) return; await deleteDoc(doc(db,"products",id)); toast("Product deleted"); });
-
-// ===== Live listeners =====
-function listen(name,key,after){
-  onSnapshot(collection(db,name),snap=>{
-    S[key]=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>ms(b.createdAt)-ms(a.createdAt));
-    $("conn").textContent="Live"; $("conn").className="badge b-ok";
-    after(); renderStats();
-  },err=>{
-    console.error(name,err);
-    $("conn").textContent="Error"; $("conn").className="badge b-bad";
-    toast(err.code==="permission-denied"?`Permission denied reading ${name}. Update Firestore rules.`:err.message);
-  });
-}
-listen("orders","orders",renderOrders);
-listen("selling_submissions","offers",renderOffers);
-listen("products","products",renderProducts);
-renderOrders(); renderOffers(); renderProducts(); renderStats();
 </script>
 </body>
 </html>
