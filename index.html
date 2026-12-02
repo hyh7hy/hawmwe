@@ -111,12 +111,9 @@ a{color:var(--cyan)}
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 import { getFirestore, collection, doc, setDoc, addDoc, deleteDoc, updateDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
 // ===== CONFIG =====
-const ADMIN_EMAIL = "admin@tijara.app";   // <-- the admin user you create in Firebase Authentication
-const ADMIN_PASSWORD = "CHANGE_ME_PASSWORD"; // <-- its password (the page signs in automatically)
 const firebaseConfig = {
   apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
   authDomain: "my-tiktok-cbd6f.firebaseapp.com",
@@ -130,7 +127,7 @@ const SUPABASE_ANON_KEY = "sb_publishable_e433Ao5lccy9spSTVpMqOw_hw25ae_f";
 const SUPABASE_BUCKET = "campaign-images";
 
 const fbApp = initializeApp(firebaseConfig);
-const auth = getAuth(fbApp), db = getFirestore(fbApp);
+const db = getFirestore(fbApp);
 const $ = id => document.getElementById(id);
 const ORDER_STATUSES = ["Pending", "Accepted", "Preparing", "Out for Delivery", "Delivered", "Cancelled"];
 const S = { orders: [], offers: [], products: [], unsub: [] };
@@ -142,6 +139,12 @@ const when = t => t && t.toDate ? t.toDate().toLocaleString("en-US", { month: "s
 const gid = p => `${p}-${Date.now().toString(36).toUpperCase()}-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
 const byNew = (a, b) => ms(b.createdAt) - ms(a.createdAt);
 function toast(m) { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3200); }
+function showErr(m) { const e = $("l-err"); e.textContent = m; e.hidden = false; }
+function fail(x) {
+  console.error(x);
+  const m = x && x.code === "permission-denied" ? "Firestore blocked this action. Update the Firestore rules (Firebase Console, Firestore, Rules)." : (x && x.message) || "Something went wrong.";
+  showErr(m); toast(m);
+}
 function badge(text, kind) { return `<span class="badge b-${kind}">${esc(text)}</span>`; }
 
 async function notify(userId, title, message, type, relatedId) {
@@ -155,29 +158,30 @@ async function upload(file, tag) {
   if (file.size > 5 * 1024 * 1024) throw new Error(`${file.name}: larger than 5 MB.`);
   const ext = (file.name.split(".").pop() || "jpg").toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
   const path = `offers/${tag}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
-  const r = await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${path}`, {
-    method: "POST",
-    headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": file.type, "x-upsert": "true" },
-    body: file
-  });
-  if (!r.ok) throw new Error(`Upload failed (${r.status}): ${(await r.text()).slice(0, 100)}`);
+  let r;
+  try {
+    r = await fetch(`${SUPABASE_URL}/storage/v1/object/${SUPABASE_BUCKET}/${path}`, {
+      method: "POST",
+      headers: { apikey: SUPABASE_ANON_KEY, Authorization: `Bearer ${SUPABASE_ANON_KEY}`, "Content-Type": file.type, "x-upsert": "true" },
+      body: file
+    });
+  } catch (_) { throw new Error("Network error while uploading the image. Check your internet and try again."); }
+  if (!r.ok) {
+    const t = (await r.text()).slice(0, 120);
+    const hint = [400, 401, 403].includes(r.status) ? " In Supabase, make the bucket campaign-images public and add a Storage policy that allows INSERT (and upsert/UPDATE) for anon." : "";
+    throw new Error(`Image upload failed (${r.status}): ${t}.${hint}`);
+  }
   return `${SUPABASE_URL}/storage/v1/object/public/${SUPABASE_BUCKET}/${path}`;
 }
-
-// ===== Auto sign-in (no login screen) =====
-signInWithEmailAndPassword(auth, ADMIN_EMAIL, ADMIN_PASSWORD).then(startListeners).catch(() => {
-  const err = $("l-err");
-  err.textContent = "Could not connect to the admin account. Check ADMIN_EMAIL and ADMIN_PASSWORD at the top of the script.";
-  err.hidden = false;
-});
 
 function listen(name, key, render) {
   S.unsub.push(onSnapshot(collection(db, name), snap => {
     S[key] = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort(byNew);
     render();
-  }, err => { console.error(name, err); toast(`Cannot read ${name}. Check Firestore rules.`); }));
+  }, err => { console.error(name, err); showErr(err.code === "permission-denied" ? `Firestore blocked reading "${name}". Update the Firestore rules (Firebase Console, Firestore, Rules).` : `Could not load ${name}: ${err.message}`); }));
 }
 function startListeners() { listen("orders", "orders", renderOrders); listen("selling_submissions", "offers", renderOffers); listen("products", "products", renderProducts); }
+startListeners();
 
 // ===== Tabs =====
 $("tabs").onclick = e => {
@@ -233,7 +237,7 @@ $("orders").onchange = async e => {
     await updateDoc(doc(db, "orders", o.id), patch);
     await notify(o.userId, "Order update", `Your order ${o.orderId || o.id} is now: ${status}.`, "order", o.id);
     toast(`Order set to ${status}`);
-  } catch (x) { toast("Update failed: " + x.message); }
+  } catch (x) { fail(x); }
 };
 $("orders").onclick = async e => {
   const v = e.target.dataset.verify, d = e.target.dataset.delorder;
@@ -244,7 +248,7 @@ $("orders").onclick = async e => {
       await notify(o.userId, "Payment verified", `Payment for order ${o.orderId || v} was verified.`, "order", v);
       toast("Payment verified");
     } else if (d && confirm("Delete this order permanently?")) { await deleteDoc(doc(db, "orders", d)); toast("Order deleted"); }
-  } catch (x) { toast("Failed: " + x.message); }
+  } catch (x) { fail(x); }
 };
 
 // ===== Selling offers =====
@@ -305,7 +309,7 @@ $("offers").onclick = async e => {
       await notify(o.userId, "Product sold", `Congratulations! Your ${o.productName} has been sold.`, "selling", o.id);
     } else if (a === "del") { if (!confirm("Delete this offer permanently?")) return; await deleteDoc(ref); }
     toast("Done");
-  } catch (x) { toast("Failed: " + x.message); }
+  } catch (x) { fail(x); }
 };
 
 // ===== Products =====
@@ -334,7 +338,7 @@ $("products").onclick = async e => {
     if (a === "del") { if (!confirm(`Delete "${p.title}" permanently?`)) return; await deleteDoc(ref); toast("Product deleted"); }
     else if (a === "stock") await updateDoc(ref, { stockStatus: /out/i.test(p.stockStatus || "") ? "In Stock" : "Out of Stock", updatedAt: serverTimestamp() });
     else if (a === "vis") await updateDoc(ref, { status: p.status === "active" ? "inactive" : "active", updatedAt: serverTimestamp() });
-  } catch (x) { toast("Failed: " + x.message); }
+  } catch (x) { fail(x); }
 };
 
 // ===== Add product =====
@@ -364,7 +368,7 @@ $("add-form").onsubmit = async e => {
     });
     toast("Product published"); e.target.reset(); $("p-prev").innerHTML = "";
     document.querySelector('[data-t="products"]').click();
-  } catch (x) { toast(x.message || "Failed to publish."); }
+  } catch (x) { fail(x); }
   btn.disabled = false; btn.textContent = "Publish product"; prog.hidden = true; prog.firstElementChild.style.width = "0";
 };
 </script>
