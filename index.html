@@ -45,28 +45,6 @@
 
         .hidden { display: none !important; }
 
-        /* Access Gate */
-        #access-gate {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 24px;
-            background: radial-gradient(circle at 80% 15%, rgba(0, 217, 255, 0.14), transparent 45%), var(--deep-navy);
-        }
-
-        .gate-card {
-            max-width: 460px;
-            width: 100%;
-            background: var(--dark-navy);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-xl);
-            padding: 28px;
-            box-shadow: var(--shadow-card);
-            text-align: center;
-        }
-
-        /* Layout Shell */
         .admin-shell {
             display: flex;
             min-height: 100vh;
@@ -88,12 +66,8 @@
         }
 
         @media (max-width: 960px) {
-            .sidebar {
-                transform: translateX(-100%);
-            }
-            .sidebar.open {
-                transform: translateX(0);
-            }
+            .sidebar { transform: translateX(-100%); }
+            .sidebar.open { transform: translateX(0); }
         }
 
         .sidebar-backdrop {
@@ -154,6 +128,7 @@
             cursor: pointer;
             text-align: left;
             transition: all 0.16s ease;
+            text-decoration: none;
         }
 
         .nav-item:hover {
@@ -226,7 +201,6 @@
             margin: 0 auto;
         }
 
-        /* Cards & Grids */
         .card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
@@ -273,7 +247,6 @@
             margin-top: 4px;
         }
 
-        /* Buttons & Inputs */
         .btn {
             display: inline-flex;
             align-items: center;
@@ -337,7 +310,6 @@
             margin-bottom: 5px;
         }
 
-        /* Tables */
         .table-wrap {
             width: 100%;
             overflow-x: auto;
@@ -419,7 +391,6 @@
             border-color: transparent;
         }
 
-        /* Modals */
         .modal-bg {
             position: fixed;
             inset: 0;
@@ -445,7 +416,6 @@
             box-shadow: var(--shadow-card);
         }
 
-        /* Toast */
         #toast-box {
             position: fixed;
             top: 72px;
@@ -492,24 +462,7 @@
 <body>
     <div id="toast-box" aria-live="polite"></div>
 
-    <!-- ACCESS GATE (No login form on admin.html; verifies Firebase Auth + admin claim) -->
-    <div id="access-gate">
-        <div class="gate-card">
-            <div class="brand-logo" style="margin: 0 auto 14px; width: 46px; height: 46px; font-size: 1.2rem;">T</div>
-            <h1 style="font-size: 1.25rem; font-weight: 900; margin-bottom: 6px;">TIJARA STORE ADMIN</h1>
-            <p style="font-size: 0.82rem; color: var(--cyan); font-weight: 700; margin-bottom: 14px;">Marketplace Management — Jimma, Ethiopia</p>
-            <p id="gate-status-text" style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 20px;">
-                Checking administrator session...
-            </p>
-            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
-                <a href="index.html" class="btn btn-primary">Go to Customer Store</a>
-                <button id="gate-signout-btn" onclick="adminSignOut()" class="btn btn-secondary hidden">Sign Out</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ADMIN WORKSPACE -->
-    <div id="admin-app" class="admin-shell hidden">
+    <div id="admin-app" class="admin-shell">
         <div id="sidebar-backdrop" class="sidebar-backdrop hidden" onclick="toggleMobileSidebar(false)"></div>
 
         <aside id="sidebar" class="sidebar">
@@ -577,8 +530,7 @@
                 </div>
 
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <span id="admin-identity-label" style="font-size: 0.78rem; color: var(--cyan); font-weight: 700;">Admin</span>
-                    <button onclick="adminSignOut()" class="btn btn-secondary btn-sm">Sign Out</button>
+                    <span style="font-size: 0.78rem; color: var(--cyan); font-weight: 700;">Shop Smart. Live Better.</span>
                 </div>
             </header>
 
@@ -624,7 +576,7 @@
                         <div class="card">
                             <div class="kpi-label">Revenue (Verified)</div>
                             <div id="kpi-revenue" class="kpi-value" style="color: var(--cyan);">0 ETB</div>
-                            <div id="kpi-revenue-note" class="kpi-sub">Excludes unverified screenshots</div>
+                            <div class="kpi-sub">Excludes unverified screenshots</div>
                         </div>
                     </div>
 
@@ -666,7 +618,7 @@
                                     <tr>
                                         <th>Action</th>
                                         <th>Related ID</th>
-                                        <th>Admin UID</th>
+                                        <th>Actor</th>
                                         <th>Timestamp</th>
                                     </tr>
                                 </thead>
@@ -678,7 +630,7 @@
 
                 <!-- 2. PRODUCT MANAGEMENT -->
                 <section id="sec-products" class="hidden">
-                    <div class="card" style="margin-bottom: 16px;">
+                    <div class="card">
                         <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px;">
                             <h2 style="font-size: 1.1rem; font-weight: 800;">Products</h2>
                             <button onclick="switchSection('add-product')" class="btn btn-primary btn-sm">+ Add New Product</button>
@@ -1142,13 +1094,11 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import {
             getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc,
             query, orderBy, limit, onSnapshot, serverTimestamp
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        // Same Firebase & Supabase configuration as index.html
         const firebaseConfig = {
             apiKey: "AIzaSyCayGcfnpCAGNDph3YTyEA9_KDdD2C5Fg0",
             authDomain: "my-tiktok-cbd6f.firebaseapp.com",
@@ -1166,11 +1116,9 @@
         const ALLOWED_TYPES = ["image/jpeg", "image/png", "image/webp"];
 
         const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
         const db = getFirestore(app);
 
         const state = {
-            adminUser: null,
             activeSection: "dashboard",
             chartRange: "today",
             orderFilter: "ALL",
@@ -1183,8 +1131,7 @@
             adminAlerts: [],
             activityLogs: [],
             newProductFiles: [],
-            salesChart: null,
-            unsubs: []
+            salesChart: null
         };
 
         function esc(v) {
@@ -1234,7 +1181,6 @@
             return null;
         }
 
-        // Same upload path convention as index.html so URLs match
         async function uploadToSupabase(folderLabel, uidOrId, file, onPct) {
             const err = validateImg(file);
             if (err) throw new Error(err);
@@ -1288,12 +1234,11 @@
         }
 
         async function logAdminAction(action, relatedId) {
-            if (!state.adminUser) return;
             try {
                 await addDoc(collection(db, "adminActivityLogs"), {
                     action,
                     relatedId: relatedId || "",
-                    adminUid: state.adminUser.uid,
+                    actor: "Tijara Admin",
                     timestamp: serverTimestamp()
                 });
             } catch (e) {
@@ -1316,107 +1261,52 @@
         }
 
         // =====================================================================
-        // AUTH & CUSTOM CLAIM VERIFICATION
-        // =====================================================================
-        onAuthStateChanged(auth, async (user) => {
-            cleanupListeners();
-            const gate = document.getElementById("access-gate");
-            const appShell = document.getElementById("admin-app");
-            const gateText = document.getElementById("gate-status-text");
-            const gateSignOut = document.getElementById("gate-signout-btn");
-
-            if (!user) {
-                state.adminUser = null;
-                gate.classList.remove("hidden");
-                appShell.classList.add("hidden");
-                gateSignOut.classList.add("hidden");
-                gateText.textContent = "Access denied. Please sign in with an authorized administrator account before opening admin.html.";
-                return;
-            }
-
-            try {
-                const tokenResult = await user.getIdTokenResult(true);
-                if (tokenResult.claims.admin !== true) {
-                    state.adminUser = null;
-                    gate.classList.remove("hidden");
-                    appShell.classList.add("hidden");
-                    gateSignOut.classList.remove("hidden");
-                    gateText.textContent = "Access denied. Your account does not have administrator privileges.";
-                    return;
-                }
-
-                state.adminUser = user;
-                document.getElementById("admin-identity-label").textContent = user.email || user.uid;
-                gate.classList.add("hidden");
-                appShell.classList.remove("hidden");
-                startRealtimeListeners();
-                lucide.createIcons();
-            } catch (err) {
-                console.error("Claim check error:", err);
-                gate.classList.remove("hidden");
-                appShell.classList.add("hidden");
-                gateText.textContent = "Unable to verify administrator privileges.";
-            }
-        });
-
-        window.adminSignOut = async function () {
-            await signOut(auth);
-        };
-
-        // =====================================================================
         // REALTIME LISTENERS
         // =====================================================================
-        function cleanupListeners() {
-            state.unsubs.forEach(fn => { try { fn(); } catch (_) {} });
-            state.unsubs = [];
-        }
-
         function startRealtimeListeners() {
-            cleanupListeners();
-
-            state.unsubs.push(onSnapshot(collection(db, "products"), (snap) => {
+            onSnapshot(collection(db, "products"), (snap) => {
                 state.products = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                     .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
                 populateCategoryFilter();
                 renderAll();
-            }, err => toast("Products listener error: " + err.message, "error")));
+            }, err => toast("Products listener error: " + err.message, "error"));
 
-            state.unsubs.push(onSnapshot(collection(db, "orders"), (snap) => {
+            onSnapshot(collection(db, "orders"), (snap) => {
                 state.orders = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                     .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
                 renderAll();
-            }, err => toast("Orders listener error: " + err.message, "error")));
+            }, err => toast("Orders listener error: " + err.message, "error"));
 
-            state.unsubs.push(onSnapshot(collection(db, "selling_submissions"), (snap) => {
+            onSnapshot(collection(db, "selling_submissions"), (snap) => {
                 state.applications = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                     .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
                 renderAll();
-            }, err => toast("Selling submissions listener error: " + err.message, "error")));
+            }, err => toast("Selling submissions listener error: " + err.message, "error"));
 
-            state.unsubs.push(onSnapshot(collection(db, "users"), (snap) => {
+            onSnapshot(collection(db, "users"), (snap) => {
                 state.customers = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                     .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
                 renderAll();
-            }, err => console.warn("Users listener:", err)));
+            }, err => console.warn("Users listener:", err));
 
-            state.unsubs.push(onSnapshot(collection(db, "contactMessages"), (snap) => {
+            onSnapshot(collection(db, "contactMessages"), (snap) => {
                 state.messages = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                     .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
                 renderMessagesTable();
                 updateBadges();
-            }, err => console.warn("Messages listener:", err)));
+            }, err => console.warn("Messages listener:", err));
 
-            state.unsubs.push(onSnapshot(collection(db, "adminNotifications"), (snap) => {
+            onSnapshot(collection(db, "adminNotifications"), (snap) => {
                 state.adminAlerts = snap.docs.map(d => ({ id: d.id, ...d.data() }))
                     .sort((a, b) => toMillis(b.createdAt) - toMillis(a.createdAt));
                 renderAdminAlerts();
                 updateBadges();
-            }, err => console.warn("Admin notifications listener:", err)));
+            }, err => console.warn("Admin notifications listener:", err));
 
-            state.unsubs.push(onSnapshot(query(collection(db, "adminActivityLogs"), orderBy("timestamp", "desc"), limit(30)), (snap) => {
+            onSnapshot(query(collection(db, "adminActivityLogs"), orderBy("timestamp", "desc"), limit(30)), (snap) => {
                 state.activityLogs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
                 renderActivityLog();
-            }, err => console.warn("Activity log listener:", err)));
+            }, err => console.warn("Activity log listener:", err));
 
             getDoc(doc(db, "storeSettings", "main")).then(snap => {
                 if (snap.exists()) {
@@ -1594,7 +1484,7 @@
                 <tr>
                     <td><strong>${esc(l.action)}</strong></td>
                     <td>${esc(l.relatedId || "-")}</td>
-                    <td style="color: var(--text-muted); font-size: 0.78rem;">${esc(l.adminUid || "-")}</td>
+                    <td style="color: var(--text-muted); font-size: 0.78rem;">${esc(l.actor || l.adminUid || "Admin")}</td>
                     <td>${fmtDate(l.timestamp)}</td>
                 </tr>
             `).join("") || `<tr><td colspan="4" style="color: var(--text-muted);">No logged actions yet.</td></tr>`;
@@ -1700,7 +1590,6 @@
 
         window.handlePublishProduct = async function (e) {
             e.preventDefault();
-            if (!state.adminUser) return;
 
             const title = document.getElementById("np-title").value.trim();
             const category = document.getElementById("np-category").value;
@@ -2050,7 +1939,6 @@
                 paymentStatus: approved ? "Verified" : "Rejected",
                 paymentRejectionReason: approved ? "" : reason,
                 paymentVerifiedAt: approved ? serverTimestamp() : null,
-                paymentVerifiedBy: state.adminUser.uid,
                 updatedAt: serverTimestamp()
             });
 
@@ -2170,7 +2058,6 @@
             await updateDoc(doc(db, "selling_submissions", appDocId), {
                 status: "approved",
                 approvedAt: serverTimestamp(),
-                approvedBy: state.adminUser.uid,
                 updatedAt: serverTimestamp()
             });
             await notifyCustomer(a.userId, "Application Approved", "Your product has been approved!", "selling", a.offerId || a.id);
@@ -2374,8 +2261,7 @@
                 deliveryFee: Number(document.getElementById("set-delivery-fee").value) || 0,
                 promoBanner: document.getElementById("set-banner").value.trim(),
                 featuredCategories: cats,
-                updatedAt: serverTimestamp(),
-                updatedBy: state.adminUser.uid
+                updatedAt: serverTimestamp()
             }, { merge: true });
             await logAdminAction("Store settings updated", "main");
             toast("Store settings saved.", "success");
@@ -2400,6 +2286,11 @@
             renderApplicationsTable();
             renderCustomersTable();
         }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            startRealtimeListeners();
+            lucide.createIcons();
+        });
     </script>
 </body>
 </html>
